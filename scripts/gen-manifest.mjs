@@ -25,6 +25,10 @@ const KIND_BY_PRESET = {
 const FPS = { idle: 8, attack: 14, hurt: 12, cast: 12, victory: 8, special: 10, walk: 10, rune: 12 };
 const LOOP = { idle: true, walk: true, rune: true };
 
+/* 行走圖 atlas 的實際列序：row1 = 右、row2 = 左（來源圖的排列）。
+   manifest 的語意仍是 left/right，這裡只負責對到正確的列。 */
+const WALK_ROW = { down: 0, right: 1, left: 2, up: 3 };
+
 const images = {};
 
 for (const a of ASSETS) {
@@ -55,8 +59,10 @@ for (const a of ASSETS) {
     if (a.motions) {
       for (const [k, arr] of Object.entries(a.motions)) {
         if (isWalk) {
-          // 行走圖：每個方向一列
-          entry.anims[k] = { frames: arr.length, fps: 10, loop: true, row: rowIdx++, offset: 0 };
+          // 行走圖：每個方向一列；列序以來源 atlas 為準（down/right/left/up）
+          const row = WALK_ROW[k] ?? rowIdx;
+          rowIdx++;
+          entry.anims[k] = { frames: arr.length, fps: 10, loop: true, row, offset: 0 };
         } else {
           // 其餘：單列橫排，動畫以 offset 串接
           entry.anims[k] = {
