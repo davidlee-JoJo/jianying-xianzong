@@ -1,6 +1,8 @@
 {
   "labels": {
     "ch03_enter": [
+      { "t": "say", "text": "蜀山在雲上。石階一級一級，像通往另一個世間。", "narr": true },
+      { "t": "say", "text": "你走到山門時，背上的劍忽然輕輕震了一下。", "narr": true },
       { "t": "card", "id": "ui_chapter_03", "title": "第三章", "sub": "蜀山劍冢" },
       { "t": "end" }
     ],
@@ -11,11 +13,13 @@
 
     "ch03_xuanzhen_first": [
       { "t": "say", "text": "蜀山山門前，一個老道士正抱著酒葫蘆打盹。", "narr": true },
+      { "t": "say", "text": "老道士的酒葫蘆倒在腳邊，酒香卻一點也沒散。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "嗝……又來一個送死的。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "前輩是蜀山的人？" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "算是吧。劍冢裡的東西最近醒了，掌門愁得頭髮都白了。" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "小子，你的劍……有點意思。讓老夫看看，你配不配進劍冢。" },
       { "t": "say", "text": "玄真伸出一根手指，輕輕一彈。你腰間的劍自己出鞘三寸，又落回去。", "narr": true },
+      { "t": "say", "text": "劍鳴很短，像一聲沒說完的話。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "……罷了。老夫陪你走一趟。" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺留在山門看著。你們小心。" },
       { "t": "leave", "id": "tieniu" },
@@ -31,8 +35,10 @@
     ],
 
     "ch03_sectmaster": [
+      { "t": "say", "text": "正殿裡供著一柄沒有劍鋒的斷劍。香煙繞著它，久久不散。", "narr": true },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "青石村的孩子？……村長的信，我收到了。" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "百年前，我們封印了一個東西。如今封印鬆動，牠的爪牙已經伸到山下。" },
+      { "t": "say", "text": "掌門的聲音很平，卻讓殿裡的燭火同時晃了一下。", "narr": true },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "那隻妖狼王、澤主蛟龍……都是牠的爪牙？" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "是。要查清楚，得進劍冢。歷代祖師的劍，都葬在那裡。" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "去吧。讓玄真帶你進正殿。劍冢之門，我已經開了。" },
@@ -45,11 +51,14 @@
     ],
 
     "ch03_trial_first": [
+      { "t": "say", "text": "掌門沒有拔劍。他只是看著你，像在看一柄還沒開鋒的劍。", "narr": true },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "你來得正好。劍冢的封印，昨夜又弱了一分。" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "要進劍冢，先過我這一關。不是比劍，是問心。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "問心？" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "你為什麼拿劍？想清楚了，劍冢的門自然會開。" },
-      { "t": "say", "text": "你沉默了很久。最後，掌門點了點頭。", "narr": true },
+      { "t": "say", "text": "你沉默了很久。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我不想再看著誰死在霧裡。" },
+      { "t": "say", "text": "掌門看著你，最後點了點頭。", "narr": true },
       { "t": "flag", "name": "ch03_trial" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "去吧。劍冢在正殿之後。" },
       { "t": "end" }
@@ -99,8 +108,10 @@
     ],
 
     "ch03_tomb_fight": [
+      { "t": "say", "text": "劍冢裡沒有一把完整的劍。每一把都斷在同樣的位置。", "narr": true },
       { "t": "say", "text": "劍冢深處，插滿了斷劍。劍鋒忽然一起震動。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "是劍靈。別用蠻力，找牠們的劍心。" },
+      { "t": "say", "text": "你踩過碎石，聽見劍鳴從腳底一路傳上來。", "narr": true },
       { "t": "battle", "id": "ch03_guardians", "win": "ch03_tomb_win", "lose": "ch03_tomb_lose" }
     ],
 
@@ -153,8 +164,10 @@
 
     "ch03_boss_first": [
       { "t": "cg", "id": "cg_ch03_trial", "caption": "萬劍之心，靜靜等著持劍的人。" },
+      { "t": "say", "text": "巨劍上的裂痕裡透出微光，像有什麼東西在裡面呼吸。", "narr": true },
       { "t": "say", "text": "萬劍之心是一柄插在石台上的巨劍。劍身佈滿裂痕，卻仍在呼吸。", "narr": true },
       { "t": "say", "who": "劍冢守護者", "portrait": "por_xuanzhen_serious", "text": "……持劍者，報上你的道。" },
+      { "t": "say", "text": "它的聲音不是從劍裡傳來，而是從你心裡。", "narr": true },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我沒有道。我只是想弄清楚，這一切到底是怎麼回事。" },
       { "t": "say", "who": "劍冢守護者", "portrait": "por_xuanzhen_serious", "text": "……好。那就用劍回答。" },
       { "t": "battle", "id": "ch03_boss", "win": "ch03_boss_win", "lose": "ch03_boss_lose" }
@@ -162,9 +175,11 @@
 
     "ch03_boss_win": [
       { "t": "say", "text": "巨劍寸寸碎裂。碎片沒有落地，而是化作一道光，沒入你的劍身。", "narr": true },
+      { "t": "say", "text": "劍意入體的那一刻，你聽見很多把劍同時歸鞘的聲音。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "……原來如此。牠選了你。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "選我？" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "劍冢的劍意，認你為主了。以後的路，會更難走。" },
+      { "t": "say", "text": "玄真看著你，眼神清醒得不像一個醉漢。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "老夫留在這裡守著。苗疆那邊，你得自己去了。" },
       { "t": "leave", "id": "xuanzhen" },
       { "t": "join", "id": "tieniu", "level": 7 },

@@ -1,8 +1,11 @@
 {
   "labels": {
     "ch02_enter": [
+      { "t": "say", "text": "離開青石村的那天，你沒有回頭。", "narr": true },
+      { "t": "say", "text": "山路走了三天。霧一直跟著你，像一件脫不下的濕衣。", "narr": true },
       { "t": "card", "id": "ui_chapter_02", "title": "第二章", "sub": "雲夢澤" },
       { "t": "cg", "id": "cg_ch02_boat", "caption": "一葉扁舟，載著兩個不該同路的人。" },
+      { "t": "say", "text": "船靠岸時，水面映出一個陌生的自己。", "narr": true },
       { "t": "end" }
     ],
 
@@ -12,10 +15,12 @@
 
     "ch02_suwan_first": [
       { "t": "say", "text": "雲夢澤的霧，比青石村更濃。水面上浮著一層細細的白氣。", "narr": true },
+      { "t": "say", "text": "她站在渡口的木樁旁，藥箱放在腳邊，像已經等了很久。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "你就是從青石村來的人？村長的信，我看到了。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你是……蜀山的人？" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_smile", "text": "不是。我只是個四處行醫的藥師。不過，這片水澤最近不太平。" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "澤裡的水鬼開始上岸，蘆葦裡還有東西在吃人。我一個人，撐不了太久。" },
+      { "t": "say", "text": "她說這句話時，沒有看你，而是看著水面。", "narr": true },
       {
         "t": "choice",
         "opts": [
@@ -27,10 +32,12 @@
 
     "ch02_suwan_yes": [
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_shy", "text": "……謝謝。我叫蘇綰。接下來，請多指教。" },
+      { "t": "say", "text": "她把藥箱往肩上提了提，動作很輕，像怕驚動什麼。", "narr": true },
       { "t": "join", "id": "suwan", "level": 3 },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "往東是蘆葦迷宮。澤主蛟龍就在最深處。牠怕土屬性的術法。" },
       { "t": "say", "text": "蘇綰把一枚小小的藥囊塞進你手裡。", "narr": true },
       { "t": "give", "item": "qi_pill", "qty": 2 },
+      { "t": "say", "text": "你接過藥囊。裡頭的藥丸還帶著體溫。", "narr": true },
       { "t": "end" }
     ],
 
@@ -71,9 +78,11 @@
 
     "ch02_tieniu_first": [
       { "t": "say", "text": "客棧門口，一個鐵塔般的大漢正被幾個潑皮圍著。", "narr": true },
+      { "t": "say", "text": "那幾個潑皮手裡拿著木棍，卻沒有一個人敢先上前。", "narr": true },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_angry", "text": "俺說了，俺沒錢！再過來，俺可不客氣了！" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "幾位，欺負一個老實人，不太好吧。" },
       { "t": "say", "text": "潑皮看了看你腰間的劍，罵了幾句，散了。", "narr": true },
+      { "t": "say", "text": "鐵牛撿起地上的包袱，拍了拍灰，笑得像什麼都沒發生。", "narr": true },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_laugh", "text": "好兄弟！俺叫鐵牛。你這是要去蘆葦迷宮？帶上俺！" },
       { "t": "join", "id": "tieniu", "level": 3 },
       { "t": "flag", "name": "tieniu_joined" },
@@ -117,8 +126,10 @@
     ],
 
     "ch02_reed_fight": [
+      { "t": "say", "text": "蘆葦高過人頭。風一吹，整片葦海都在低聲說話。", "narr": true },
       { "t": "say", "text": "蘆葦忽然向兩旁分開。水裡伸出幾隻蒼白的手。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "是水鬼！別讓牠們靠近水邊！" },
+      { "t": "say", "text": "蘇綰往後退了一步，指尖已經凝起一層白霜。", "narr": true },
       { "t": "battle", "id": "ch02_reed", "win": "ch02_reed_win", "lose": "ch02_reed_lose" }
     ],
 
@@ -179,20 +190,24 @@
     ],
 
     "ch02_boss_first": [
+      { "t": "say", "text": "水面很靜。靜得能看見自己的倒影，被霧一點點吃掉。", "narr": true },
       { "t": "say", "text": "霧散開。水面下，一雙金色的眼睛緩緩睜開。", "narr": true },
       { "t": "say", "who": "澤主蛟龍", "portrait": "por_cangwu_human", "text": "……又來了。帶著劍的，總是這麼年輕。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你會說話？" },
       { "t": "say", "who": "澤主蛟龍", "portrait": "por_cangwu_human", "text": "會說話的，從來不只是人。" },
+      { "t": "say", "text": "牠的聲音從水底傳來，像很多人在同時低語。", "narr": true },
       { "t": "battle", "id": "ch02_boss", "win": "ch02_boss_win", "lose": "ch02_boss_lose" }
     ],
 
     "ch02_boss_win": [
       { "t": "say", "text": "蛟龍沉入水底。霧氣像退潮一樣散去。", "narr": true },
+      { "t": "say", "text": "龍鱗上的劍紋在月光下泛著冷光。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "牠的鱗片上……有同樣的劍紋。和村長信上的封蠟一樣。" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺不懂那些。但俺知道，這事還沒完。" },
       { "t": "give", "item": "dragon_scale", "qty": 1 },
       { "t": "flag", "name": "ch02_clear" },
       { "t": "say", "text": "水鄉東邊的山道，通往蜀山。", "narr": true },
+      { "t": "say", "text": "鐵牛把龍鱗舉起來看了看，又默默塞回你手裡。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "去蜀山吧。掌門應該知道些什麼。" },
       { "t": "end" }
     ],

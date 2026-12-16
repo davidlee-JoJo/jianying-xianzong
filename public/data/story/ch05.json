@@ -1,6 +1,8 @@
 {
   "labels": {
     "ch05_enter": [
+      { "t": "say", "text": "地宮的入口沒有門。只有一道向下的石階，和從深處吹上來的冷風。", "narr": true },
+      { "t": "say", "text": "風裡有鐵鏽味。你腰間的劍，從進山以來第一次安靜得這麼徹底。", "narr": true },
       { "t": "card", "id": "ui_chapter_05", "title": "第五章", "sub": "天裂" },
       { "t": "end" }
     ],
@@ -10,9 +12,11 @@
     ],
 
     "ch05_xuanzhen_first": [
+      { "t": "say", "text": "玄真坐在石階上，酒葫蘆放在膝頭，卻沒有喝。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "你們來得比我預想的快。地宮裡的封印，已經全開了。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "前輩怎麼會在這裡？" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "劍冢的劍意告訴我，蒼梧醒了。百年前沒殺成他，這次不能再失手。" },
+      { "t": "say", "text": "他說這句話時，手指在葫蘆上停了很久。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "老夫守著入口。你們往裡走，別回頭。" },
       { "t": "give", "item": "supreme_pill", "qty": 1 },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "活著回來。老夫還想跟你喝一杯。" },
@@ -32,9 +36,11 @@
     ],
 
     "ch05_liuruyan_first": [
+      { "t": "say", "text": "柳如煙靠在石壁上，身上沒有雨，卻像剛從水裡撈出來。", "narr": true },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "我說過，天裂的時候我會出現。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "妳到底想要什麼？" },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "蒼梧殺了我全家。我追了他十年，追到這裡。" },
+      { "t": "say", "text": "她說「十年」的時候，語氣輕得像在說別人的事。", "narr": true },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "這顆魂晶拿著。關鍵時候，能擋一次致命傷。" },
       { "t": "give", "item": "soul_crystal", "qty": 1 },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "別死。死了，就沒人替我作證了。" },
@@ -48,7 +54,9 @@
     ],
 
     "ch05_blood_fight": [
+      { "t": "say", "text": "血池沒有風，水面卻一直在動。", "narr": true },
       { "t": "say", "text": "血池中央浮著一具具白骨。骨甲摩擦的聲音，從四面八方傳來。", "narr": true },
+      { "t": "say", "text": "白骨的手指向同一個方向——王座廳。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "是鬼卒。牠們被血池的力量驅使。" },
       { "t": "battle", "id": "ch05_guards", "win": "ch05_blood_win", "lose": "ch05_blood_lose" }
     ],
@@ -92,11 +100,13 @@
     ],
 
     "ch05_cangwu_first": [
+      { "t": "say", "text": "王座廳裡沒有燈。光從白骨本身滲出來，冷得像月光。", "narr": true },
       { "t": "say", "text": "王座廳的盡頭，一個男人坐在白骨堆成的王座上。他長著一張和人一模一樣的臉。", "narr": true },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "百年了。你們人類，還是這麼喜歡打擾別人睡覺。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "妖狼王、澤主蛟龍、蠱母……都是你放出來的？" },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "牠們只是先醒來的。真正該醒的，是我。" },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "你腰間那柄斷劍，本來就是我的。還給我，我可以讓你死得痛快些。" },
+      { "t": "say", "text": "蒼梧伸出手。你腰間的劍劇烈震動，卻沒有離開劍鞘。", "narr": true },
       { "t": "battle", "id": "ch05_boss", "win": "ch05_boss_win", "lose": "ch05_boss_lose" }
     ],
 
@@ -118,15 +128,19 @@
 
     "ch05_final_boss": [
       { "t": "cg", "id": "cg_ch05_final", "caption": "天裂之下，兩個持劍的人。" },
+      { "t": "say", "text": "虛空裡沒有上下，只有無數斷劍靜靜懸著，像一場停在半空的雨。", "narr": true },
       { "t": "say", "text": "天裂之下，蒼梧的真身盤踞在虛空裡。那是一團由無數斷劍組成的黑影。", "narr": true },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "來吧，持劍者。讓我看看，這百年你學到了什麼。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_saint", "text": "我學到的是——劍不是用來殺人的。" },
+      { "t": "say", "text": "你握住劍柄。這一次，掌心沒有發抖。", "narr": true },
       { "t": "battle", "id": "ch05_final_boss", "win": "ch05_final_win", "lose": "ch05_final_lose" }
     ],
 
     "ch05_final_win": [
       { "t": "say", "text": "最後一劍落下。蒼梧的真身碎成漫天光塵。天裂緩緩合攏。", "narr": true },
+      { "t": "say", "text": "天裂合攏時，你聽見很遠的地方傳來一聲鐘響。", "narr": true },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "……原來，劍也可以這樣用。" },
+      { "t": "say", "text": "蒼梧的身影散進光裡，像終於放下了什麼。", "narr": true },
       { "t": "say", "text": "光塵散去。你站在虛空邊緣，身後是蘇綰、鐵牛，還有遠遠趕來的玄真與柳如煙。", "narr": true },
       { "t": "flag", "name": "ch05_clear" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_smile", "text": "結束了。" },
@@ -152,7 +166,9 @@
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_a", "caption": "山高路遠，總有人等你回來。" },
       { "t": "say", "text": "你們回到青石村。村長在村口等著，菸斗已經熄了。", "narr": true },
+      { "t": "say", "text": "蘇綰在村口停下，回頭看了你一眼。她沒有說話，只是笑了。", "narr": true },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "回來就好。回來就好。" },
+      { "t": "say", "text": "鐵牛在後面嚷嚷著要喝酒，玄真說他請客。", "narr": true },
       { "t": "say", "text": "那年秋天，青石村的霧再也沒有濃過。", "narr": true },
       { "t": "say", "text": "結局 A・團圓", "narr": true },
       { "t": "end" }
@@ -162,8 +178,10 @@
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_b", "caption": "雪落無聲，他一個人往前走。" },
       { "t": "say", "text": "你沒有回青石村。劍還在背上，路還在腳下。", "narr": true },
+      { "t": "say", "text": "蘇綰把藥箱換到另一邊肩上，跟在你身後半步。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "下一站去哪？" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "不知道。走著走著，就知道了。" },
+      { "t": "say", "text": "雪落在劍鞘上，很快就化了。", "narr": true },
       { "t": "say", "text": "結局 B・獨行", "narr": true },
       { "t": "end" }
     ],
@@ -172,7 +190,9 @@
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_c", "caption": "樹下那個人，像是等了很久。" },
       { "t": "say", "text": "你追著那道劍光，走進了沒有人走過的地方。", "narr": true },
+      { "t": "say", "text": "你走過去。樹下的人抬起頭，眼裡映著一道很舊的劍光。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_fox", "text": "……你終於想起來了。" },
+      { "t": "say", "text": "這一次，你沒有問她是誰。", "narr": true },
       { "t": "say", "text": "劍光盡頭，是另一個開始。", "narr": true },
       { "t": "say", "text": "結局 C・輪迴", "narr": true },
       { "t": "end" }

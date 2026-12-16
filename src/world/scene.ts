@@ -556,7 +556,13 @@ export class Scene {
         this.pendingExit = null;
         return;
       }
-      const p = this.findPath(at.x, at.y);
+      let p = this.findPath(at.x, at.y);
+      if (!p.length) {
+        /* 出口與可走區重疊很窄時，A* 格子中心可能落在外面；
+           改走最近可走點，抵達後由 updatePendingExit 依距離觸發 */
+        const near = this.nearestWalkable(at.x, at.y);
+        if (near) p = this.findPath(near.x, near.y);
+      }
       if (p.length) this.path = p;
       else this.pendingExit = null;
       return;
