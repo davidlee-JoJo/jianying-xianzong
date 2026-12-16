@@ -95,6 +95,7 @@ async function boot() {
   });
 
   scene.onExit = (e) => void handleExit(e);
+  scene.onExitLocked = (e) => hud.toast(`${e.label}：現在還過不去`);
 
   /* 進度條 */
   bootSub.textContent = '載入資源⋯';
@@ -201,7 +202,7 @@ function showTitle() {
 
   menuBox.appendChild(mk('關於', () => showAbout()));
 
-  const foot = el('div', 'title-foot', 'WASD / 方向鍵移動　·　E 互動　·　滑鼠可點擊移動');
+  const foot = el('div', 'title-foot', '滑鼠可完成所有操作　·　WASD / 方向鍵亦可移動');
   root.append(inner, foot);
   inner.append(logo, sub, menuBox);
   uiLayer.appendChild(root);
@@ -670,6 +671,22 @@ sceneCanvas.addEventListener('click', (e) => {
   const nx = (e.clientX - r.left) / r.width;
   const ny = (e.clientY - r.top) / r.height;
   scene.click(nx, ny);
+});
+
+/* 滑鼠移到可互動物件上時顯示手指，讓玩家知道可以點 */
+sceneCanvas.addEventListener('mousemove', (e) => {
+  if (mode !== 'world' || scene.blocked) {
+    sceneCanvas.style.cursor = 'default';
+    return;
+  }
+  const r = sceneCanvas.getBoundingClientRect();
+  const nx = (e.clientX - r.left) / r.width;
+  const ny = (e.clientY - r.top) / r.height;
+  sceneCanvas.style.cursor = scene.hoverTarget(nx, ny) ? 'pointer' : 'default';
+});
+
+sceneCanvas.addEventListener('mouseleave', () => {
+  sceneCanvas.style.cursor = 'default';
 });
 
 /* ================================================================

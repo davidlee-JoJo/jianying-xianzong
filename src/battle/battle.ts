@@ -333,6 +333,11 @@ export class Battle {
       const fill = el('i');
       bar.appendChild(fill);
       plate.append(nm, bar);
+      plate.style.pointerEvents = 'auto';
+      plate.style.cursor = 'default';
+      plate.addEventListener('click', () => {
+        if (this.targeting && s.c.alive) this.resolveTarget(s);
+      });
       root.appendChild(plate);
       s.plate = plate;
       s.plateHp = fill;
@@ -349,6 +354,7 @@ export class Battle {
 
   private destroyUI() {
     this.canvas.removeEventListener('click', this.onCanvasClick);
+    this.canvas.style.cursor = 'default';
     this.root?.remove();
     this.root = null;
   }
@@ -361,19 +367,29 @@ export class Battle {
 
     for (const s of this.enemies) {
       if (!s.c.alive) continue;
-      if (Math.abs(x - s.x) < s.h * 0.45 && y > s.y - s.h && y < s.y + 10) {
-        const res = this.targetResolver;
-        this.targetResolver = null;
-        this.targeting = false;
-        this.clearTargetHighlight();
-        res(s);
+      /* 加大命中範圍，並把敵人名牌上方也算進去 */
+      if (Math.abs(x - s.x) < s.h * 0.58 && y > s.y - s.h * 1.3 && y < s.y + 14) {
+        this.resolveTarget(s);
         return;
       }
     }
   };
 
+  private resolveTarget(s: Slot) {
+    if (!this.targeting || !this.targetResolver) return;
+    const res = this.targetResolver;
+    this.targetResolver = null;
+    this.targeting = false;
+    this.canvas.style.cursor = 'default';
+    this.clearTargetHighlight();
+    res(s);
+  }
+
   private clearTargetHighlight() {
-    for (const s of this.enemies) s.plate?.classList.remove('targeted');
+    for (const s of this.enemies) {
+      s.plate?.classList.remove('targeted');
+      if (s.plate) s.plate.style.cursor = 'default';
+    }
   }
 
   private updatePlates() {
@@ -686,7 +702,11 @@ export class Battle {
 
       this.targeting = true;
       this.targetResolver = resolve;
-      for (const s of alive) s.plate?.classList.add('targeted');
+      this.canvas.style.cursor = 'crosshair';
+      for (const s of alive) {
+        s.plate?.classList.add('targeted');
+        if (s.plate) s.plate.style.cursor = 'pointer';
+      }
 
       if (this.cmdEl) {
         this.cmdEl.innerHTML = '<div class="sub" style="text-align:center;padding:18px 0">選擇目標</div>';

@@ -47,6 +47,8 @@ export class Scene {
   private stepTimer = 0;
 
   onExit: ((exit: ExitDef) => void) | null = null;
+  /** 點到需要旗標但尚未開放的出口 */
+  onExitLocked: ((exit: ExitDef) => void) | null = null;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -88,6 +90,8 @@ export class Scene {
     this.path = [];
     this.exitCooldown = 0.6;
     this.blocked = false;
+    this.pendingInteract = null;
+    this.pendingExit = null;
 
     this.buildGrid();
   }
@@ -323,6 +327,7 @@ export class Scene {
 
     this.updateFocus();
     this.checkExits();
+    this.updatePendingExit();
   }
 
   private move(dx: number, dy: number) {
@@ -358,11 +363,31 @@ export class Scene {
       if (e.needFlag && !hasFlag(e.needFlag)) continue;
       if (this.inRect(this.player.x, this.player.y, e)) {
         this.exitCooldown = 1.2;
+        this.pendingExit = null;
         audio.play('open');
         this.onExit?.(e);
         return;
       }
     }
+  }
+
+  /** 點擊出口後，若出口與可走區沒有重疊，走到附近也觸發 */
+  private updatePendingExit() {
+    const e = this.pendingExit;
+    if (!e) return;
+    if (this.exitCooldown > 0) return;
+    if (e.needFlag && !hasFlag(e.needFlag)) {
+      this.pendingExit = null;
+      return;
+    }
+    if (this.distToRect(this.player.x, this.player.y, e) < 0.035) {
+      this.pendingExit = null;
+      this.exitCooldown = 1.2;
+      audio.play('open');
+      this.onExit?.(e);
+      return;
+    }
+    if (!this.path.length) this.pendingExit = null;
   }
 
   /* ---------------- 輸入 ---------------- */
@@ -381,35 +406,180 @@ export class Scene {
     this.virtual.y = y;
   }
 
-  click(nx: number, ny: number) {
-    if (this.blocked || !this.map) return;
+  pendingInteract: Interactable | null = null;
+  private pendingExit: ExitDef | null = null;
 
-    /* 點擊互動點優先 */
-    const list = this.interactables().filter((i) => i.kind !== 'exit');
+  /** 滑鼠命中判定：NPC 用整個 sprite 範圍，物件用視覺範圍，出口用矩形 */
+  hitTest(i: Interactable, nx: number, ny: number): boolean {
+    if (i.kind === 'exit' && i.exit) {
+      const e = i.exit;
+      return (
+        nx >= e.x - 0.015 &&
+        nx <= e.x + e.w + 0.015 &&
+        ny >= e.y - 0.02 &&
+        ny <= e.y + e.h + 0.02
+      );
+    }
+    if (i.kind === 'npc') {
+      /* 行走圖高度約 0.24，寬度約 0.09（歸一化） */
+      return nx >= i.x - 0.06 && nx <= i.x + 0.06 && ny >= i.y - 0.26 && ny <= i.y + 0.04;
+    }
+    const o = i.object;
+    if (o?.kind === 'chest') {
+      return nx >= i.x - 0.055 && nx <= i.x + 0.055 && ny >= i.y - 0.09 && ny <= i.y + 0.035;
+    }
+    /* 妖氣點：光環較大 */
+    return Math.hypot(nx - i.x, ny - i.y) < 0.08;
+  }
+
+  /** 滑鼠目前是否停在可互動物件上（給 cursor 用） */
+  hoverTarget(nx: number, ny: number): Interactable | null {
+    const list = this.interactables();
     for (const i of list) {
-      if (dist(nx, ny, i.x, i.y) < 0.045) {
-        /* 走到附近再互動 */
-        if (dist(this.player.x, this.player.y, i.x, i.y) > 0.06) {
-          const p = this.findPath(i.x, i.y + 0.03);
-          if (p.length) this.path = p;
+      if (i.kind !== 'exit' && this.hitTest(i, nx, ny)) return i;
+    }
+    for (const i of list) {
+      if (i.kind === 'exit' && this.hitTest(i, nx, ny)) return i;
+    }
+    return null;
+  }
+
+  /** 出口的可站立點：出口矩形與可走區的交集中心 */
+  private exitApproachPoint(e: ExitDef): { x: number; y: number } | null {
+    let best: { x: number; y: number } | null = null;
+    let bestArea = 0;
+    for (const r of this.map?.walk ?? []) {
+      const x0 = Math.max(r.x, e.x);
+      const x1 = Math.min(r.x + r.w, e.x + e.w);
+      const y0 = Math.max(r.y, e.y);
+      const y1 = Math.min(r.y + r.h, e.y + e.h);
+      if (x1 - x0 > 0.005 && y1 - y0 > 0.005) {
+        const area = (x1 - x0) * (y1 - y0);
+        if (area > bestArea) {
+          bestArea = area;
+          best = { x: (x0 + x1) / 2, y: (y0 + y1) / 2 };
         }
-        this.pendingInteract = i;
+      }
+    }
+    if (best) return best;
+
+    /* 沒有交集：在出口附近找最近的可走點 */
+    let nearest: { x: number; y: number } | null = null;
+    let bestD = Infinity;
+    for (let i = 0; i <= 10; i++) {
+      for (let j = 0; j <= 10; j++) {
+        const x = e.x + (e.w * i) / 10;
+        const y = e.y + (e.h * j) / 10;
+        if (!this.isWalkable(x, y)) continue;
+        const d = Math.hypot(x - (e.x + e.w / 2), y - (e.y + e.h / 2));
+        if (d < bestD) {
+          bestD = d;
+          nearest = { x, y };
+        }
+      }
+    }
+    return nearest;
+  }
+
+  /** 找 NPC／物件旁邊可站的位置，避免尋路失敗 */
+  private pathToInteract(i: Interactable) {
+    const offsets: [number, number][] = [
+      [0, 0.035],
+      [0, 0.06],
+      [-0.04, 0.04],
+      [0.04, 0.04],
+      [0, -0.05],
+      [-0.05, 0],
+      [0.05, 0],
+    ];
+    for (const [dx, dy] of offsets) {
+      const p = this.findPath(i.x + dx, i.y + dy);
+      if (p.length) {
+        this.path = p;
         return;
       }
     }
-
-    this.pendingInteract = null;
-    const p = this.findPath(nx, ny);
-    if (p.length) this.path = p;
   }
 
-  pendingInteract: Interactable | null = null;
+  /** 點到不可走的位置時，走到最近的可行走點 */
+  private nearestWalkable(x: number, y: number): { x: number; y: number } | null {
+    let best: { x: number; y: number } | null = null;
+    let bestD = Infinity;
+    for (const r of this.map?.walk ?? []) {
+      const cx = clamp(x, r.x + 0.01, r.x + r.w - 0.01);
+      const cy = clamp(y, r.y + 0.01, r.y + r.h - 0.01);
+      if (!this.isWalkable(cx, cy)) continue;
+      const d = Math.hypot(cx - x, cy - y);
+      if (d < bestD) {
+        bestD = d;
+        best = { x: cx, y: cy };
+      }
+    }
+    return best;
+  }
+
+  private distToRect(x: number, y: number, r: Rect) {
+    const dx = Math.max(r.x - x, 0, x - (r.x + r.w));
+    const dy = Math.max(r.y - y, 0, y - (r.y + r.h));
+    return Math.hypot(dx, dy);
+  }
+
+  click(nx: number, ny: number) {
+    if (this.blocked || !this.map) return;
+
+    const list = this.interactables();
+
+    /* 1. NPC／物件：整個 sprite 都可以點 */
+    for (const i of list) {
+      if (i.kind === 'exit') continue;
+      if (!this.hitTest(i, nx, ny)) continue;
+      this.pendingExit = null;
+      this.pendingInteract = i;
+      if (dist(this.player.x, this.player.y, i.x, i.y) > 0.07) this.pathToInteract(i);
+      return;
+    }
+
+    /* 2. 出口：走到出口內，由 checkExits 自動觸發 */
+    for (const i of list) {
+      if (i.kind !== 'exit' || !i.exit) continue;
+      if (!this.hitTest(i, nx, ny)) continue;
+      if (i.exit.needFlag && !hasFlag(i.exit.needFlag)) {
+        this.onExitLocked?.(i.exit);
+        return;
+      }
+      this.pendingInteract = null;
+      this.pendingExit = i.exit;
+      const at = this.exitApproachPoint(i.exit);
+      if (!at) {
+        this.pendingExit = null;
+        return;
+      }
+      const p = this.findPath(at.x, at.y);
+      if (p.length) this.path = p;
+      else this.pendingExit = null;
+      return;
+    }
+
+    /* 3. 地面：直接尋路；點到不可走處就走到最近可走點 */
+    this.pendingInteract = null;
+    this.pendingExit = null;
+    const p = this.findPath(nx, ny);
+    if (p.length) {
+      this.path = p;
+      return;
+    }
+    const near = this.nearestWalkable(nx, ny);
+    if (near) {
+      const p2 = this.findPath(near.x, near.y);
+      if (p2.length) this.path = p2;
+    }
+  }
 
   /** 主迴圈每幀呼叫；若已抵達待互動目標則回傳它 */
   consumePending(): Interactable | null {
     if (!this.pendingInteract) return null;
     const i = this.pendingInteract;
-    if (dist(this.player.x, this.player.y, i.x, i.y) < 0.075) {
+    if (dist(this.player.x, this.player.y, i.x, i.y) < 0.09) {
       this.pendingInteract = null;
       return i;
     }
