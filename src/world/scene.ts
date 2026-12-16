@@ -544,6 +544,8 @@ export class Scene {
       if (i.kind !== 'exit' || !i.exit) continue;
       if (!this.hitTest(i, nx, ny)) continue;
       if (i.exit.needFlag && !hasFlag(i.exit.needFlag)) {
+        this.pendingInteract = null;
+        this.pendingExit = null;
         this.onExitLocked?.(i.exit);
         return;
       }
