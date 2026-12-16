@@ -1,0 +1,26 @@
+{
+  "bat_chuyunche_attack": {
+    "attack": 1.31
+  },
+  "bat_suwan_attack": {
+    "attack": 1.28
+  },
+  "bat_tieniu_attack": {
+    "attack": 1.08
+  },
+  "bat_tieniu_hurt": {
+    "hurt": 1.11
+  },
+  "bat_liuruyan_attack": {
+    "attack": 1.4
+  },
+  "bat_liuruyan_cast": {
+    "cast": 1.12
+  },
+  "bat_xuanzhen_attack": {
+    "attack": 1.38
+  },
+  "bat_xuanzhen_victory": {
+    "victory": 0.97
+  }
+}

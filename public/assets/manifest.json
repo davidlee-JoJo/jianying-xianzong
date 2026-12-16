@@ -1,0 +1,4879 @@
+{
+ "generated": "2026-12-16T04:27:31.978Z",
+ "count": 276,
+ "images": {
+  "design_chuyunche": {
+   "id": "design_chuyunche",
+   "code": "R01",
+   "path": "assets/char/design/design_chuyunche.webp",
+   "kind": "design",
+   "desc": "定裝稿・楚雲澈",
+   "w": 3072,
+   "h": 1024
+  },
+  "design_suwan": {
+   "id": "design_suwan",
+   "code": "R02",
+   "path": "assets/char/design/design_suwan.webp",
+   "kind": "design",
+   "desc": "定裝稿・蘇綰",
+   "w": 3072,
+   "h": 1024
+  },
+  "design_tieniu": {
+   "id": "design_tieniu",
+   "code": "R03",
+   "path": "assets/char/design/design_tieniu.webp",
+   "kind": "design",
+   "desc": "定裝稿・鐵牛",
+   "w": 3072,
+   "h": 1024
+  },
+  "design_liuruyan": {
+   "id": "design_liuruyan",
+   "code": "R04",
+   "path": "assets/char/design/design_liuruyan.webp",
+   "kind": "design",
+   "desc": "定裝稿・柳如煙",
+   "w": 3072,
+   "h": 1024
+  },
+  "design_xuanzhen": {
+   "id": "design_xuanzhen",
+   "code": "R05",
+   "path": "assets/char/design/design_xuanzhen.webp",
+   "kind": "design",
+   "desc": "定裝稿・玄真",
+   "w": 3072,
+   "h": 1024
+  },
+  "design_cangwu": {
+   "id": "design_cangwu",
+   "code": "R06",
+   "path": "assets/char/design/design_cangwu.webp",
+   "kind": "design",
+   "desc": "定裝稿・蒼梧",
+   "w": 3072,
+   "h": 1024
+  },
+  "bg_title": {
+   "id": "bg_title",
+   "code": "A01",
+   "path": "assets/bg/bg_title.webp",
+   "kind": "bg",
+   "desc": "標題畫面：雲海劍峰",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch01_village_day": {
+   "id": "bg_ch01_village_day",
+   "code": "A02",
+   "path": "assets/bg/ch01/bg_ch01_village_day.webp",
+   "kind": "bg",
+   "desc": "青石村・白天",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch01_village_dusk": {
+   "id": "bg_ch01_village_dusk",
+   "code": "A03",
+   "path": "assets/bg/ch01/bg_ch01_village_dusk.webp",
+   "kind": "bg",
+   "desc": "青石村・黃昏",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch01_village_fire": {
+   "id": "bg_ch01_village_fire",
+   "code": "A04",
+   "path": "assets/bg/ch01/bg_ch01_village_fire.webp",
+   "kind": "bg",
+   "desc": "青石村・夜・火災",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch01_well": {
+   "id": "bg_ch01_well",
+   "code": "A05",
+   "path": "assets/bg/ch01/bg_ch01_well.webp",
+   "kind": "bg",
+   "desc": "村口古井",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch01_chief_house": {
+   "id": "bg_ch01_chief_house",
+   "code": "A06",
+   "path": "assets/bg/ch01/bg_ch01_chief_house.webp",
+   "kind": "bg",
+   "desc": "村長家・內景",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch01_herb_shop": {
+   "id": "bg_ch01_herb_shop",
+   "code": "A07",
+   "path": "assets/bg/ch01/bg_ch01_herb_shop.webp",
+   "kind": "bg",
+   "desc": "藥鋪・內景",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch01_bamboo": {
+   "id": "bg_ch01_bamboo",
+   "code": "A08",
+   "path": "assets/bg/ch01/bg_ch01_bamboo.webp",
+   "kind": "bg",
+   "desc": "竹林小徑",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch02_dock": {
+   "id": "bg_ch02_dock",
+   "code": "A09",
+   "path": "assets/bg/ch02/bg_ch02_dock.webp",
+   "kind": "bg",
+   "desc": "雲夢澤・渡口",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch02_reed": {
+   "id": "bg_ch02_reed",
+   "code": "A10",
+   "path": "assets/bg/ch02/bg_ch02_reed.webp",
+   "kind": "bg",
+   "desc": "雲夢澤・蘆葦迷宮",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch02_town": {
+   "id": "bg_ch02_town",
+   "code": "A11",
+   "path": "assets/bg/ch02/bg_ch02_town.webp",
+   "kind": "bg",
+   "desc": "水鄉街道",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch02_inn": {
+   "id": "bg_ch02_inn",
+   "code": "A12",
+   "path": "assets/bg/ch02/bg_ch02_inn.webp",
+   "kind": "bg",
+   "desc": "客棧大廳",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch02_inn_room": {
+   "id": "bg_ch02_inn_room",
+   "code": "A13",
+   "path": "assets/bg/ch02/bg_ch02_inn_room.webp",
+   "kind": "bg",
+   "desc": "客棧客房",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch03_gate": {
+   "id": "bg_ch03_gate",
+   "code": "A14",
+   "path": "assets/bg/ch03/bg_ch03_gate.webp",
+   "kind": "bg",
+   "desc": "蜀山山門",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch03_hall": {
+   "id": "bg_ch03_hall",
+   "code": "A15",
+   "path": "assets/bg/ch03/bg_ch03_hall.webp",
+   "kind": "bg",
+   "desc": "蜀山正殿",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch03_tomb": {
+   "id": "bg_ch03_tomb",
+   "code": "A16",
+   "path": "assets/bg/ch03/bg_ch03_tomb.webp",
+   "kind": "bg",
+   "desc": "劍冢",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch03_library": {
+   "id": "bg_ch03_library",
+   "code": "A17",
+   "path": "assets/bg/ch03/bg_ch03_library.webp",
+   "kind": "bg",
+   "desc": "藏經閣",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch04_village": {
+   "id": "bg_ch04_village",
+   "code": "A18",
+   "path": "assets/bg/ch04/bg_ch04_village.webp",
+   "kind": "bg",
+   "desc": "苗寨廣場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch04_altar": {
+   "id": "bg_ch04_altar",
+   "code": "A19",
+   "path": "assets/bg/ch04/bg_ch04_altar.webp",
+   "kind": "bg",
+   "desc": "苗寨祭壇",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch04_cave": {
+   "id": "bg_ch04_cave",
+   "code": "A20",
+   "path": "assets/bg/ch04/bg_ch04_cave.webp",
+   "kind": "bg",
+   "desc": "蠱洞",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch05_entrance": {
+   "id": "bg_ch05_entrance",
+   "code": "A21",
+   "path": "assets/bg/ch05/bg_ch05_entrance.webp",
+   "kind": "bg",
+   "desc": "幽冥地宮入口",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch05_blood": {
+   "id": "bg_ch05_blood",
+   "code": "A22",
+   "path": "assets/bg/ch05/bg_ch05_blood.webp",
+   "kind": "bg",
+   "desc": "血池",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch05_throne": {
+   "id": "bg_ch05_throne",
+   "code": "A23",
+   "path": "assets/bg/ch05/bg_ch05_throne.webp",
+   "kind": "bg",
+   "desc": "王座廳",
+   "w": 2560,
+   "h": 1440
+  },
+  "bg_ch05_final": {
+   "id": "bg_ch05_final",
+   "code": "A24",
+   "path": "assets/bg/ch05/bg_ch05_final.webp",
+   "kind": "bg",
+   "desc": "天裂・最終戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_forest": {
+   "id": "bt_bg_forest",
+   "code": "A25",
+   "path": "assets/battle/bg/bt_bg_forest.webp",
+   "kind": "bg",
+   "desc": "竹林戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_water": {
+   "id": "bt_bg_water",
+   "code": "A26",
+   "path": "assets/battle/bg/bt_bg_water.webp",
+   "kind": "bg",
+   "desc": "水澤戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_mountain": {
+   "id": "bt_bg_mountain",
+   "code": "A27",
+   "path": "assets/battle/bg/bt_bg_mountain.webp",
+   "kind": "bg",
+   "desc": "山道戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_tomb": {
+   "id": "bt_bg_tomb",
+   "code": "A28",
+   "path": "assets/battle/bg/bt_bg_tomb.webp",
+   "kind": "bg",
+   "desc": "劍冢戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_cave": {
+   "id": "bt_bg_cave",
+   "code": "A29",
+   "path": "assets/battle/bg/bt_bg_cave.webp",
+   "kind": "bg",
+   "desc": "洞窟戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_temple": {
+   "id": "bt_bg_temple",
+   "code": "A30",
+   "path": "assets/battle/bg/bt_bg_temple.webp",
+   "kind": "bg",
+   "desc": "廢寺戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_palace": {
+   "id": "bt_bg_palace",
+   "code": "A31",
+   "path": "assets/battle/bg/bt_bg_palace.webp",
+   "kind": "bg",
+   "desc": "地宮戰場",
+   "w": 2560,
+   "h": 1440
+  },
+  "bt_bg_void": {
+   "id": "bt_bg_void",
+   "code": "A32",
+   "path": "assets/battle/bg/bt_bg_void.webp",
+   "kind": "bg",
+   "desc": "虛空戰場（終戰）",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch01_awaken": {
+   "id": "cg_ch01_awaken",
+   "code": "B01",
+   "path": "assets/cg/cg_ch01_awaken.webp",
+   "kind": "cg",
+   "desc": "斷劍覺醒（序章高潮）",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch02_boat": {
+   "id": "cg_ch02_boat",
+   "code": "B02",
+   "path": "assets/cg/cg_ch02_boat.webp",
+   "kind": "cg",
+   "desc": "澤上小舟・初見",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch03_trial": {
+   "id": "cg_ch03_trial",
+   "code": "B03",
+   "path": "assets/cg/cg_ch03_trial.webp",
+   "kind": "cg",
+   "desc": "劍冢試煉",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch04_altar": {
+   "id": "cg_ch04_altar",
+   "code": "B04",
+   "path": "assets/cg/cg_ch04_altar.webp",
+   "kind": "cg",
+   "desc": "蠱母現身",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch05_final": {
+   "id": "cg_ch05_final",
+   "code": "B05",
+   "path": "assets/cg/cg_ch05_final.webp",
+   "kind": "cg",
+   "desc": "最終對決",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ending_a": {
+   "id": "cg_ending_a",
+   "code": "B06",
+   "path": "assets/cg/cg_ending_a.webp",
+   "kind": "cg",
+   "desc": "結局 A・團圓",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ending_b": {
+   "id": "cg_ending_b",
+   "code": "B07",
+   "path": "assets/cg/cg_ending_b.webp",
+   "kind": "cg",
+   "desc": "結局 B・獨行",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ending_c": {
+   "id": "cg_ending_c",
+   "code": "B08",
+   "path": "assets/cg/cg_ending_c.webp",
+   "kind": "cg",
+   "desc": "結局 C・輪迴",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_chapter_title": {
+   "id": "cg_chapter_title",
+   "code": "B09",
+   "path": "assets/cg/cg_chapter_title.webp",
+   "kind": "cg",
+   "desc": "章節字卡底圖",
+   "w": 2560,
+   "h": 1440
+  },
+  "por_chuyunche_normal": {
+   "id": "por_chuyunche_normal",
+   "code": "C01",
+   "path": "assets/char/portrait/por_chuyunche_normal.webp",
+   "kind": "portrait",
+   "desc": "楚雲澈・普通",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_chuyunche_smile": {
+   "id": "por_chuyunche_smile",
+   "code": "C02",
+   "path": "assets/char/portrait/por_chuyunche_smile.webp",
+   "kind": "portrait",
+   "desc": "楚雲澈・微笑",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_chuyunche_angry": {
+   "id": "por_chuyunche_angry",
+   "code": "C03",
+   "path": "assets/char/portrait/por_chuyunche_angry.webp",
+   "kind": "portrait",
+   "desc": "楚雲澈・憤怒",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_chuyunche_sad": {
+   "id": "por_chuyunche_sad",
+   "code": "C04",
+   "path": "assets/char/portrait/por_chuyunche_sad.webp",
+   "kind": "portrait",
+   "desc": "楚雲澈・悲傷",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_suwan_normal": {
+   "id": "por_suwan_normal",
+   "code": "C05",
+   "path": "assets/char/portrait/por_suwan_normal.webp",
+   "kind": "portrait",
+   "desc": "蘇綰・普通",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_suwan_smile": {
+   "id": "por_suwan_smile",
+   "code": "C06",
+   "path": "assets/char/portrait/por_suwan_smile.webp",
+   "kind": "portrait",
+   "desc": "蘇綰・微笑",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_suwan_shy": {
+   "id": "por_suwan_shy",
+   "code": "C07",
+   "path": "assets/char/portrait/por_suwan_shy.webp",
+   "kind": "portrait",
+   "desc": "蘇綰・羞澀",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_suwan_sad": {
+   "id": "por_suwan_sad",
+   "code": "C08",
+   "path": "assets/char/portrait/por_suwan_sad.webp",
+   "kind": "portrait",
+   "desc": "蘇綰・悲傷",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_tieniu_normal": {
+   "id": "por_tieniu_normal",
+   "code": "C09",
+   "path": "assets/char/portrait/por_tieniu_normal.webp",
+   "kind": "portrait",
+   "desc": "鐵牛・普通",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_tieniu_laugh": {
+   "id": "por_tieniu_laugh",
+   "code": "C10",
+   "path": "assets/char/portrait/por_tieniu_laugh.webp",
+   "kind": "portrait",
+   "desc": "鐵牛・大笑",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_tieniu_angry": {
+   "id": "por_tieniu_angry",
+   "code": "C11",
+   "path": "assets/char/portrait/por_tieniu_angry.webp",
+   "kind": "portrait",
+   "desc": "鐵牛・怒吼",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_liuruyan_normal": {
+   "id": "por_liuruyan_normal",
+   "code": "C12",
+   "path": "assets/char/portrait/por_liuruyan_normal.webp",
+   "kind": "portrait",
+   "desc": "柳如煙・普通",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_liuruyan_smirk": {
+   "id": "por_liuruyan_smirk",
+   "code": "C13",
+   "path": "assets/char/portrait/por_liuruyan_smirk.webp",
+   "kind": "portrait",
+   "desc": "柳如煙・冷笑",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_liuruyan_serious": {
+   "id": "por_liuruyan_serious",
+   "code": "C14",
+   "path": "assets/char/portrait/por_liuruyan_serious.webp",
+   "kind": "portrait",
+   "desc": "柳如煙・認真",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_xuanzhen_drunk": {
+   "id": "por_xuanzhen_drunk",
+   "code": "C15",
+   "path": "assets/char/portrait/por_xuanzhen_drunk.webp",
+   "kind": "portrait",
+   "desc": "玄真・醉態",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_xuanzhen_serious": {
+   "id": "por_xuanzhen_serious",
+   "code": "C16",
+   "path": "assets/char/portrait/por_xuanzhen_serious.webp",
+   "kind": "portrait",
+   "desc": "玄真・劍仙真身",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_suwan_ritual": {
+   "id": "por_suwan_ritual",
+   "code": "C17",
+   "path": "assets/char/portrait/por_suwan_ritual.webp",
+   "kind": "portrait",
+   "desc": "蘇綰・祭服（終章）",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_chuyunche_saint": {
+   "id": "por_chuyunche_saint",
+   "code": "C18",
+   "path": "assets/char/portrait/por_chuyunche_saint.webp",
+   "kind": "portrait",
+   "desc": "楚雲澈・劍聖（終章）",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_cangwu_human": {
+   "id": "por_cangwu_human",
+   "code": "C19",
+   "path": "assets/char/portrait/por_cangwu_human.webp",
+   "kind": "portrait",
+   "desc": "蒼梧・人形",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_suwan_fox": {
+   "id": "por_suwan_fox",
+   "code": "C20",
+   "path": "assets/char/portrait/por_suwan_fox.webp",
+   "kind": "portrait",
+   "desc": "蘇綰・靈狐真身",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_chief": {
+   "id": "por_npc_chief",
+   "code": "D01",
+   "path": "assets/char/portrait/por_npc_chief.webp",
+   "kind": "portrait",
+   "desc": "村長",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_herbalist": {
+   "id": "por_npc_herbalist",
+   "code": "D02",
+   "path": "assets/char/portrait/por_npc_herbalist.webp",
+   "kind": "portrait",
+   "desc": "藥鋪老闆",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_innkeeper": {
+   "id": "por_npc_innkeeper",
+   "code": "D03",
+   "path": "assets/char/portrait/por_npc_innkeeper.webp",
+   "kind": "portrait",
+   "desc": "客棧掌櫃",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_sectmaster": {
+   "id": "por_npc_sectmaster",
+   "code": "D04",
+   "path": "assets/char/portrait/por_npc_sectmaster.webp",
+   "kind": "portrait",
+   "desc": "蜀山掌門",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_elder": {
+   "id": "por_npc_elder",
+   "code": "D05",
+   "path": "assets/char/portrait/por_npc_elder.webp",
+   "kind": "portrait",
+   "desc": "傳功長老",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_miao_chief": {
+   "id": "por_npc_miao_chief",
+   "code": "D06",
+   "path": "assets/char/portrait/por_npc_miao_chief.webp",
+   "kind": "portrait",
+   "desc": "苗寨族長",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_miao_girl": {
+   "id": "por_npc_miao_girl",
+   "code": "D07",
+   "path": "assets/char/portrait/por_npc_miao_girl.webp",
+   "kind": "portrait",
+   "desc": "苗女阿蠻",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_drunk": {
+   "id": "por_npc_drunk",
+   "code": "D08",
+   "path": "assets/char/portrait/por_npc_drunk.webp",
+   "kind": "portrait",
+   "desc": "酒館醉漢",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_merchant": {
+   "id": "por_npc_merchant",
+   "code": "D09",
+   "path": "assets/char/portrait/por_npc_merchant.webp",
+   "kind": "portrait",
+   "desc": "神秘商人",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_npc_spy": {
+   "id": "por_npc_spy",
+   "code": "D10",
+   "path": "assets/char/portrait/por_npc_spy.webp",
+   "kind": "portrait",
+   "desc": "天樞閣密探",
+   "w": 2048,
+   "h": 3072
+  },
+  "walk_chuyunche": {
+   "id": "walk_chuyunche",
+   "code": "E01",
+   "path": "assets/char/walk/walk_chuyunche.webp",
+   "kind": "walk",
+   "desc": "行走圖・楚雲澈",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_suwan": {
+   "id": "walk_suwan",
+   "code": "E02",
+   "path": "assets/char/walk/walk_suwan.webp",
+   "kind": "walk",
+   "desc": "行走圖・蘇綰",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_chief": {
+   "id": "walk_chief",
+   "code": "E03",
+   "path": "assets/char/walk/walk_chief.webp",
+   "kind": "walk",
+   "desc": "行走圖・村長",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_herbalist": {
+   "id": "walk_herbalist",
+   "code": "E04",
+   "path": "assets/char/walk/walk_herbalist.webp",
+   "kind": "walk",
+   "desc": "行走圖・藥鋪老闆",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_tieniu": {
+   "id": "walk_tieniu",
+   "code": "E05",
+   "path": "assets/char/walk/walk_tieniu.webp",
+   "kind": "walk",
+   "desc": "行走圖・鐵牛",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_liuruyan": {
+   "id": "walk_liuruyan",
+   "code": "E06",
+   "path": "assets/char/walk/walk_liuruyan.webp",
+   "kind": "walk",
+   "desc": "行走圖・柳如煙",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_xuanzhen": {
+   "id": "walk_xuanzhen",
+   "code": "E07",
+   "path": "assets/char/walk/walk_xuanzhen.webp",
+   "kind": "walk",
+   "desc": "行走圖・玄真",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_innkeeper": {
+   "id": "walk_innkeeper",
+   "code": "E08",
+   "path": "assets/char/walk/walk_innkeeper.webp",
+   "kind": "walk",
+   "desc": "行走圖・客棧掌櫃",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_sectmaster": {
+   "id": "walk_sectmaster",
+   "code": "E09",
+   "path": "assets/char/walk/walk_sectmaster.webp",
+   "kind": "walk",
+   "desc": "行走圖・蜀山掌門",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_elder": {
+   "id": "walk_elder",
+   "code": "E10",
+   "path": "assets/char/walk/walk_elder.webp",
+   "kind": "walk",
+   "desc": "行走圖・傳功長老",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_miao_chief": {
+   "id": "walk_miao_chief",
+   "code": "E11",
+   "path": "assets/char/walk/walk_miao_chief.webp",
+   "kind": "walk",
+   "desc": "行走圖・苗寨族長",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_miao_girl": {
+   "id": "walk_miao_girl",
+   "code": "E12",
+   "path": "assets/char/walk/walk_miao_girl.webp",
+   "kind": "walk",
+   "desc": "行走圖・苗女阿蠻",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_drunk": {
+   "id": "walk_drunk",
+   "code": "E13",
+   "path": "assets/char/walk/walk_drunk.webp",
+   "kind": "walk",
+   "desc": "行走圖・醉漢",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_merchant": {
+   "id": "walk_merchant",
+   "code": "E14",
+   "path": "assets/char/walk/walk_merchant.webp",
+   "kind": "walk",
+   "desc": "行走圖・神秘商人",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "walk_spy": {
+   "id": "walk_spy",
+   "code": "E15",
+   "path": "assets/char/walk/walk_spy.webp",
+   "kind": "walk",
+   "desc": "行走圖・密探",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 4,
+    "cols": 4,
+    "cellW": 128,
+    "cellH": 192,
+    "layout": "rows"
+   },
+   "frames": 16,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "down": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "left": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 1,
+     "offset": 0
+    },
+    "right": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 2,
+     "offset": 0
+    },
+    "up": {
+     "frames": 4,
+     "fps": 10,
+     "loop": true,
+     "row": 3,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "4 列 x 4 欄（每格 128x192）"
+  },
+  "bat_chuyunche_idle": {
+   "id": "bat_chuyunche_idle",
+   "code": "F01",
+   "path": "assets/char/battle/bat_chuyunche_idle.webp",
+   "kind": "battle",
+   "desc": "楚雲澈・待機",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_chuyunche_attack": {
+   "id": "bat_chuyunche_attack",
+   "code": "F02",
+   "path": "assets/char/battle/bat_chuyunche_attack.webp",
+   "kind": "battle",
+   "desc": "楚雲澈・攻擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_chuyunche_hurt": {
+   "id": "bat_chuyunche_hurt",
+   "code": "F03",
+   "path": "assets/char/battle/bat_chuyunche_hurt.webp",
+   "kind": "battle",
+   "desc": "楚雲澈・受擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 3,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 3,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 3 欄（每格 1024x1365）"
+  },
+  "bat_chuyunche_cast": {
+   "id": "bat_chuyunche_cast",
+   "code": "F04",
+   "path": "assets/char/battle/bat_chuyunche_cast.webp",
+   "kind": "battle",
+   "desc": "楚雲澈・施法",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "cast": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_chuyunche_victory": {
+   "id": "bat_chuyunche_victory",
+   "code": "F05",
+   "path": "assets/char/battle/bat_chuyunche_victory.webp",
+   "kind": "battle",
+   "desc": "楚雲澈・勝利",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "victory": {
+     "frames": 6,
+     "fps": 8,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_suwan_idle": {
+   "id": "bat_suwan_idle",
+   "code": "F06",
+   "path": "assets/char/battle/bat_suwan_idle.webp",
+   "kind": "battle",
+   "desc": "蘇綰・待機",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_suwan_attack": {
+   "id": "bat_suwan_attack",
+   "code": "F07",
+   "path": "assets/char/battle/bat_suwan_attack.webp",
+   "kind": "battle",
+   "desc": "蘇綰・攻擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_suwan_hurt": {
+   "id": "bat_suwan_hurt",
+   "code": "F08",
+   "path": "assets/char/battle/bat_suwan_hurt.webp",
+   "kind": "battle",
+   "desc": "蘇綰・受擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 3,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 3,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 3 欄（每格 1024x1365）"
+  },
+  "bat_suwan_cast": {
+   "id": "bat_suwan_cast",
+   "code": "F09",
+   "path": "assets/char/battle/bat_suwan_cast.webp",
+   "kind": "battle",
+   "desc": "蘇綰・施法",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "cast": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_suwan_victory": {
+   "id": "bat_suwan_victory",
+   "code": "F10",
+   "path": "assets/char/battle/bat_suwan_victory.webp",
+   "kind": "battle",
+   "desc": "蘇綰・勝利",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "victory": {
+     "frames": 6,
+     "fps": 8,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_tieniu_idle": {
+   "id": "bat_tieniu_idle",
+   "code": "F11",
+   "path": "assets/char/battle/bat_tieniu_idle.webp",
+   "kind": "battle",
+   "desc": "鐵牛・待機",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_tieniu_attack": {
+   "id": "bat_tieniu_attack",
+   "code": "F12",
+   "path": "assets/char/battle/bat_tieniu_attack.webp",
+   "kind": "battle",
+   "desc": "鐵牛・攻擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_tieniu_hurt": {
+   "id": "bat_tieniu_hurt",
+   "code": "F13",
+   "path": "assets/char/battle/bat_tieniu_hurt.webp",
+   "kind": "battle",
+   "desc": "鐵牛・受擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 3,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 3,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 3 欄（每格 1024x1365）"
+  },
+  "bat_tieniu_cast": {
+   "id": "bat_tieniu_cast",
+   "code": "F14",
+   "path": "assets/char/battle/bat_tieniu_cast.webp",
+   "kind": "battle",
+   "desc": "鐵牛・施法",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "cast": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_tieniu_victory": {
+   "id": "bat_tieniu_victory",
+   "code": "F15",
+   "path": "assets/char/battle/bat_tieniu_victory.webp",
+   "kind": "battle",
+   "desc": "鐵牛・勝利",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "victory": {
+     "frames": 6,
+     "fps": 8,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_liuruyan_idle": {
+   "id": "bat_liuruyan_idle",
+   "code": "F16",
+   "path": "assets/char/battle/bat_liuruyan_idle.webp",
+   "kind": "battle",
+   "desc": "柳如煙・待機",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_liuruyan_attack": {
+   "id": "bat_liuruyan_attack",
+   "code": "F17",
+   "path": "assets/char/battle/bat_liuruyan_attack.webp",
+   "kind": "battle",
+   "desc": "柳如煙・攻擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_liuruyan_hurt": {
+   "id": "bat_liuruyan_hurt",
+   "code": "F18",
+   "path": "assets/char/battle/bat_liuruyan_hurt.webp",
+   "kind": "battle",
+   "desc": "柳如煙・受擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 3,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 3,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 3 欄（每格 1024x1365）"
+  },
+  "bat_liuruyan_cast": {
+   "id": "bat_liuruyan_cast",
+   "code": "F19",
+   "path": "assets/char/battle/bat_liuruyan_cast.webp",
+   "kind": "battle",
+   "desc": "柳如煙・施法",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "cast": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_liuruyan_victory": {
+   "id": "bat_liuruyan_victory",
+   "code": "F20",
+   "path": "assets/char/battle/bat_liuruyan_victory.webp",
+   "kind": "battle",
+   "desc": "柳如煙・勝利",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "victory": {
+     "frames": 6,
+     "fps": 8,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_xuanzhen_idle": {
+   "id": "bat_xuanzhen_idle",
+   "code": "F21",
+   "path": "assets/char/battle/bat_xuanzhen_idle.webp",
+   "kind": "battle",
+   "desc": "玄真・待機",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "bat_xuanzhen_attack": {
+   "id": "bat_xuanzhen_attack",
+   "code": "F22",
+   "path": "assets/char/battle/bat_xuanzhen_attack.webp",
+   "kind": "battle",
+   "desc": "玄真・攻擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_xuanzhen_hurt": {
+   "id": "bat_xuanzhen_hurt",
+   "code": "F23",
+   "path": "assets/char/battle/bat_xuanzhen_hurt.webp",
+   "kind": "battle",
+   "desc": "玄真・受擊",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 3,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 3,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 3 欄（每格 1024x1365）"
+  },
+  "bat_xuanzhen_cast": {
+   "id": "bat_xuanzhen_cast",
+   "code": "F24",
+   "path": "assets/char/battle/bat_xuanzhen_cast.webp",
+   "kind": "battle",
+   "desc": "玄真・施法",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "cast": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 1024x1365）"
+  },
+  "bat_xuanzhen_victory": {
+   "id": "bat_xuanzhen_victory",
+   "code": "F25",
+   "path": "assets/char/battle/bat_xuanzhen_victory.webp",
+   "kind": "battle",
+   "desc": "玄真・勝利",
+   "w": 1024,
+   "h": 1365,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 1024,
+    "cellH": 1365,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "victory": {
+     "frames": 6,
+     "fps": 8,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 1024x1365）"
+  },
+  "enemy_wolf": {
+   "id": "enemy_wolf",
+   "code": "F26",
+   "path": "assets/enemy/enemy_wolf.webp",
+   "kind": "battle",
+   "desc": "野狼",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_boar": {
+   "id": "enemy_boar",
+   "code": "F27",
+   "path": "assets/enemy/enemy_boar.webp",
+   "kind": "battle",
+   "desc": "山豬妖",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_wisp": {
+   "id": "enemy_wisp",
+   "code": "F28",
+   "path": "assets/enemy/enemy_wisp.webp",
+   "kind": "battle",
+   "desc": "鬼火",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_drowned": {
+   "id": "enemy_drowned",
+   "code": "F29",
+   "path": "assets/enemy/enemy_drowned.webp",
+   "kind": "battle",
+   "desc": "水鬼",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_reed": {
+   "id": "enemy_reed",
+   "code": "F30",
+   "path": "assets/enemy/enemy_reed.webp",
+   "kind": "battle",
+   "desc": "蘆葦妖",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_gu_swarm": {
+   "id": "enemy_gu_swarm",
+   "code": "F31",
+   "path": "assets/enemy/enemy_gu_swarm.webp",
+   "kind": "battle",
+   "desc": "蠱蟲群",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_golem": {
+   "id": "enemy_golem",
+   "code": "F32",
+   "path": "assets/enemy/enemy_golem.webp",
+   "kind": "battle",
+   "desc": "石傀儡",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_sword_spirit": {
+   "id": "enemy_sword_spirit",
+   "code": "F33",
+   "path": "assets/enemy/enemy_sword_spirit.webp",
+   "kind": "battle",
+   "desc": "劍靈",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_spider": {
+   "id": "enemy_spider",
+   "code": "F34",
+   "path": "assets/enemy/enemy_spider.webp",
+   "kind": "battle",
+   "desc": "毒蛛",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_gu_master": {
+   "id": "enemy_gu_master",
+   "code": "F35",
+   "path": "assets/enemy/enemy_gu_master.webp",
+   "kind": "battle",
+   "desc": "蠱師",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_soldier": {
+   "id": "enemy_soldier",
+   "code": "F36",
+   "path": "assets/enemy/enemy_soldier.webp",
+   "kind": "battle",
+   "desc": "幽冥鬼卒",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_bat": {
+   "id": "enemy_bat",
+   "code": "F37",
+   "path": "assets/enemy/enemy_bat.webp",
+   "kind": "battle",
+   "desc": "血蝠",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_skeleton": {
+   "id": "enemy_skeleton",
+   "code": "F38",
+   "path": "assets/enemy/enemy_skeleton.webp",
+   "kind": "battle",
+   "desc": "骨甲兵",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_phantom": {
+   "id": "enemy_phantom",
+   "code": "F39",
+   "path": "assets/enemy/enemy_phantom.webp",
+   "kind": "battle",
+   "desc": "幻影",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "enemy_assassin": {
+   "id": "enemy_assassin",
+   "code": "F40",
+   "path": "assets/enemy/enemy_assassin.webp",
+   "kind": "battle",
+   "desc": "天樞殺手",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 13,
+    "cellW": 1024,
+    "cellH": 1024,
+    "layout": "grid"
+   },
+   "frames": 13,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 4,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 6,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 4
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 10
+    }
+   },
+   "layoutLabel": "1 列 x 13 欄（每格 1024x1024）"
+  },
+  "boss_wolf_king": {
+   "id": "boss_wolf_king",
+   "code": "F41",
+   "path": "assets/boss/boss_wolf_king.webp",
+   "kind": "battle",
+   "desc": "妖狼王",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 27,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 27,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 6
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 14
+    },
+    "special": {
+     "frames": 10,
+     "fps": 10,
+     "loop": false,
+     "row": 0,
+     "offset": 17
+    }
+   },
+   "layoutLabel": "1 列 x 27 欄（每格 512x512）"
+  },
+  "boss_dragon": {
+   "id": "boss_dragon",
+   "code": "F42",
+   "path": "assets/boss/boss_dragon.webp",
+   "kind": "battle",
+   "desc": "澤主蛟龍",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 27,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 27,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 6
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 14
+    },
+    "special": {
+     "frames": 10,
+     "fps": 10,
+     "loop": false,
+     "row": 0,
+     "offset": 17
+    }
+   },
+   "layoutLabel": "1 列 x 27 欄（每格 512x512）"
+  },
+  "boss_tomb_guardian": {
+   "id": "boss_tomb_guardian",
+   "code": "F43",
+   "path": "assets/boss/boss_tomb_guardian.webp",
+   "kind": "battle",
+   "desc": "劍冢守護者",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 27,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 27,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 6
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 14
+    },
+    "special": {
+     "frames": 10,
+     "fps": 10,
+     "loop": false,
+     "row": 0,
+     "offset": 17
+    }
+   },
+   "layoutLabel": "1 列 x 27 欄（每格 512x512）"
+  },
+  "boss_gu_mother": {
+   "id": "boss_gu_mother",
+   "code": "F44",
+   "path": "assets/boss/boss_gu_mother.webp",
+   "kind": "battle",
+   "desc": "蠱母",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 27,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 27,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 6
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 14
+    },
+    "special": {
+     "frames": 10,
+     "fps": 10,
+     "loop": false,
+     "row": 0,
+     "offset": 17
+    }
+   },
+   "layoutLabel": "1 列 x 27 欄（每格 512x512）"
+  },
+  "boss_cangwu": {
+   "id": "boss_cangwu",
+   "code": "F45",
+   "path": "assets/boss/boss_cangwu.webp",
+   "kind": "battle",
+   "desc": "蒼梧",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 27,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 27,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 6
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 14
+    },
+    "special": {
+     "frames": 10,
+     "fps": 10,
+     "loop": false,
+     "row": 0,
+     "offset": 17
+    }
+   },
+   "layoutLabel": "1 列 x 27 欄（每格 512x512）"
+  },
+  "boss_cangwu_true": {
+   "id": "boss_cangwu_true",
+   "code": "F46",
+   "path": "assets/boss/boss_cangwu_true.webp",
+   "kind": "battle",
+   "desc": "蒼梧・真身",
+   "w": 1024,
+   "h": 1024,
+   "sheet": {
+    "rows": 1,
+    "cols": 27,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 27,
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "anims": {
+    "idle": {
+     "frames": 6,
+     "fps": 8,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    },
+    "attack": {
+     "frames": 8,
+     "fps": 14,
+     "loop": false,
+     "row": 0,
+     "offset": 6
+    },
+    "hurt": {
+     "frames": 3,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 14
+    },
+    "special": {
+     "frames": 10,
+     "fps": 10,
+     "loop": false,
+     "row": 0,
+     "offset": 17
+    }
+   },
+   "layoutLabel": "1 列 x 27 欄（每格 512x512）"
+  },
+  "ico_wp_iron_sword": {
+   "id": "ico_wp_iron_sword",
+   "code": "G01",
+   "path": "assets/item/ico_wp_iron_sword.webp",
+   "kind": "icon",
+   "desc": "鐵劍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_qingfeng": {
+   "id": "ico_wp_qingfeng",
+   "code": "G02",
+   "path": "assets/item/ico_wp_qingfeng.webp",
+   "kind": "icon",
+   "desc": "青鋒劍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_duanshui": {
+   "id": "ico_wp_duanshui",
+   "code": "G03",
+   "path": "assets/item/ico_wp_duanshui.webp",
+   "kind": "icon",
+   "desc": "斷水劍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_chixiao": {
+   "id": "ico_wp_chixiao",
+   "code": "G04",
+   "path": "assets/item/ico_wp_chixiao.webp",
+   "kind": "icon",
+   "desc": "赤霄劍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_miao_dao": {
+   "id": "ico_wp_miao_dao",
+   "code": "G05",
+   "path": "assets/item/ico_wp_miao_dao.webp",
+   "kind": "icon",
+   "desc": "苗刀",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_axe": {
+   "id": "ico_wp_axe",
+   "code": "G06",
+   "path": "assets/item/ico_wp_axe.webp",
+   "kind": "icon",
+   "desc": "開山斧",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_dagger": {
+   "id": "ico_wp_dagger",
+   "code": "G07",
+   "path": "assets/item/ico_wp_dagger.webp",
+   "kind": "icon",
+   "desc": "柳葉匕",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_whisk": {
+   "id": "ico_wp_whisk",
+   "code": "G08",
+   "path": "assets/item/ico_wp_whisk.webp",
+   "kind": "icon",
+   "desc": "拂塵",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_bow": {
+   "id": "ico_wp_bow",
+   "code": "G09",
+   "path": "assets/item/ico_wp_bow.webp",
+   "kind": "icon",
+   "desc": "長弓",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_fan": {
+   "id": "ico_wp_fan",
+   "code": "G10",
+   "path": "assets/item/ico_wp_fan.webp",
+   "kind": "icon",
+   "desc": "折扇",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_flute": {
+   "id": "ico_wp_flute",
+   "code": "G11",
+   "path": "assets/item/ico_wp_flute.webp",
+   "kind": "icon",
+   "desc": "玉簫",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_heavy": {
+   "id": "ico_wp_heavy",
+   "code": "G12",
+   "path": "assets/item/ico_wp_heavy.webp",
+   "kind": "icon",
+   "desc": "玄鐵重劍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_cloth": {
+   "id": "ico_ar_cloth",
+   "code": "G13",
+   "path": "assets/item/ico_ar_cloth.webp",
+   "kind": "icon",
+   "desc": "粗布衣",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_leather": {
+   "id": "ico_ar_leather",
+   "code": "G14",
+   "path": "assets/item/ico_ar_leather.webp",
+   "kind": "icon",
+   "desc": "皮甲",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_daoist": {
+   "id": "ico_ar_daoist",
+   "code": "G15",
+   "path": "assets/item/ico_ar_daoist.webp",
+   "kind": "icon",
+   "desc": "道袍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_scale": {
+   "id": "ico_ar_scale",
+   "code": "G16",
+   "path": "assets/item/ico_ar_scale.webp",
+   "kind": "icon",
+   "desc": "鱗甲",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_robe": {
+   "id": "ico_ar_robe",
+   "code": "G17",
+   "path": "assets/item/ico_ar_robe.webp",
+   "kind": "icon",
+   "desc": "法衣",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_hedgehog": {
+   "id": "ico_ar_hedgehog",
+   "code": "G18",
+   "path": "assets/item/ico_ar_hedgehog.webp",
+   "kind": "icon",
+   "desc": "軟蝟甲",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_cloak": {
+   "id": "ico_ar_cloak",
+   "code": "G19",
+   "path": "assets/item/ico_ar_cloak.webp",
+   "kind": "icon",
+   "desc": "斗篷",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ar_warrobe": {
+   "id": "ico_ar_warrobe",
+   "code": "G20",
+   "path": "assets/item/ico_ar_warrobe.webp",
+   "kind": "icon",
+   "desc": "雲紋戰袍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ac_jade": {
+   "id": "ico_ac_jade",
+   "code": "G21",
+   "path": "assets/item/ico_ac_jade.webp",
+   "kind": "icon",
+   "desc": "玉珮",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ac_charm": {
+   "id": "ico_ac_charm",
+   "code": "G22",
+   "path": "assets/item/ico_ac_charm.webp",
+   "kind": "icon",
+   "desc": "護身符",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ac_bell": {
+   "id": "ico_ac_bell",
+   "code": "G23",
+   "path": "assets/item/ico_ac_bell.webp",
+   "kind": "icon",
+   "desc": "銀鈴",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ac_hairpin": {
+   "id": "ico_ac_hairpin",
+   "code": "G24",
+   "path": "assets/item/ico_ac_hairpin.webp",
+   "kind": "icon",
+   "desc": "髮簪",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ac_beads": {
+   "id": "ico_ac_beads",
+   "code": "G25",
+   "path": "assets/item/ico_ac_beads.webp",
+   "kind": "icon",
+   "desc": "念珠",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ac_tassel": {
+   "id": "ico_ac_tassel",
+   "code": "G26",
+   "path": "assets/item/ico_ac_tassel.webp",
+   "kind": "icon",
+   "desc": "劍穗",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_wound": {
+   "id": "ico_pt_wound",
+   "code": "G27",
+   "path": "assets/item/ico_pt_wound.webp",
+   "kind": "icon",
+   "desc": "金創藥",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_qi": {
+   "id": "ico_pt_qi",
+   "code": "G28",
+   "path": "assets/item/ico_pt_qi.webp",
+   "kind": "icon",
+   "desc": "回氣丹",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_antidote": {
+   "id": "ico_pt_antidote",
+   "code": "G29",
+   "path": "assets/item/ico_pt_antidote.webp",
+   "kind": "icon",
+   "desc": "解毒散",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_revive": {
+   "id": "ico_pt_revive",
+   "code": "G30",
+   "path": "assets/item/ico_pt_revive.webp",
+   "kind": "icon",
+   "desc": "還魂香",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_strength": {
+   "id": "ico_pt_strength",
+   "code": "G31",
+   "path": "assets/item/ico_pt_strength.webp",
+   "kind": "icon",
+   "desc": "大力丸",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_guard": {
+   "id": "ico_pt_guard",
+   "code": "G32",
+   "path": "assets/item/ico_pt_guard.webp",
+   "kind": "icon",
+   "desc": "龜息丹",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_calm": {
+   "id": "ico_pt_calm",
+   "code": "G33",
+   "path": "assets/item/ico_pt_calm.webp",
+   "kind": "icon",
+   "desc": "清心散",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_life": {
+   "id": "ico_pt_life",
+   "code": "G34",
+   "path": "assets/item/ico_pt_life.webp",
+   "kind": "icon",
+   "desc": "續命丹",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_tea": {
+   "id": "ico_pt_tea",
+   "code": "G35",
+   "path": "assets/item/ico_pt_tea.webp",
+   "kind": "icon",
+   "desc": "醒神茶",
+   "w": 512,
+   "h": 512
+  },
+  "ico_pt_supreme": {
+   "id": "ico_pt_supreme",
+   "code": "G36",
+   "path": "assets/item/ico_pt_supreme.webp",
+   "kind": "icon",
+   "desc": "九轉還魂丹",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_demon_core": {
+   "id": "ico_mt_demon_core",
+   "code": "G37",
+   "path": "assets/item/ico_mt_demon_core.webp",
+   "kind": "icon",
+   "desc": "妖丹",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_spider_silk": {
+   "id": "ico_mt_spider_silk",
+   "code": "G38",
+   "path": "assets/item/ico_mt_spider_silk.webp",
+   "kind": "icon",
+   "desc": "蛛絲",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_wolf_fang": {
+   "id": "ico_mt_wolf_fang",
+   "code": "G39",
+   "path": "assets/item/ico_mt_wolf_fang.webp",
+   "kind": "icon",
+   "desc": "狼牙",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_lingzhi": {
+   "id": "ico_mt_lingzhi",
+   "code": "G40",
+   "path": "assets/item/ico_mt_lingzhi.webp",
+   "kind": "icon",
+   "desc": "靈芝",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_cold_iron": {
+   "id": "ico_mt_cold_iron",
+   "code": "G41",
+   "path": "assets/item/ico_mt_cold_iron.webp",
+   "kind": "icon",
+   "desc": "寒鐵礦",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_snake_gall": {
+   "id": "ico_mt_snake_gall",
+   "code": "G42",
+   "path": "assets/item/ico_mt_snake_gall.webp",
+   "kind": "icon",
+   "desc": "蛇膽",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_gu_worm": {
+   "id": "ico_mt_gu_worm",
+   "code": "G43",
+   "path": "assets/item/ico_mt_gu_worm.webp",
+   "kind": "icon",
+   "desc": "蠱蟲",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_blood_jade": {
+   "id": "ico_mt_blood_jade",
+   "code": "G44",
+   "path": "assets/item/ico_mt_blood_jade.webp",
+   "kind": "icon",
+   "desc": "血玉",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_dragon_scale": {
+   "id": "ico_mt_dragon_scale",
+   "code": "G45",
+   "path": "assets/item/ico_mt_dragon_scale.webp",
+   "kind": "icon",
+   "desc": "龍鱗",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_he_shou_wu": {
+   "id": "ico_mt_he_shou_wu",
+   "code": "G46",
+   "path": "assets/item/ico_mt_he_shou_wu.webp",
+   "kind": "icon",
+   "desc": "千年何首烏",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_talisman_paper": {
+   "id": "ico_mt_talisman_paper",
+   "code": "G47",
+   "path": "assets/item/ico_mt_talisman_paper.webp",
+   "kind": "icon",
+   "desc": "符紙",
+   "w": 512,
+   "h": 512
+  },
+  "ico_mt_soul_crystal": {
+   "id": "ico_mt_soul_crystal",
+   "code": "G48",
+   "path": "assets/item/ico_mt_soul_crystal.webp",
+   "kind": "icon",
+   "desc": "魂晶",
+   "w": 512,
+   "h": 512
+  },
+  "ico_qs_letter": {
+   "id": "ico_qs_letter",
+   "code": "G49",
+   "path": "assets/item/ico_qs_letter.webp",
+   "kind": "icon",
+   "desc": "書信",
+   "w": 512,
+   "h": 512
+  },
+  "ico_qs_bronze_key": {
+   "id": "ico_qs_bronze_key",
+   "code": "G50",
+   "path": "assets/item/ico_qs_bronze_key.webp",
+   "kind": "icon",
+   "desc": "青銅鑰匙",
+   "w": 512,
+   "h": 512
+  },
+  "ico_qs_half_jade": {
+   "id": "ico_qs_half_jade",
+   "code": "G51",
+   "path": "assets/item/ico_qs_half_jade.webp",
+   "kind": "icon",
+   "desc": "半塊玉佩",
+   "w": 512,
+   "h": 512
+  },
+  "ico_qs_map": {
+   "id": "ico_qs_map",
+   "code": "G52",
+   "path": "assets/item/ico_qs_map.webp",
+   "kind": "icon",
+   "desc": "地圖殘卷",
+   "w": 512,
+   "h": 512
+  },
+  "ico_qs_token": {
+   "id": "ico_qs_token",
+   "code": "G53",
+   "path": "assets/item/ico_qs_token.webp",
+   "kind": "icon",
+   "desc": "苗寨令牌",
+   "w": 512,
+   "h": 512
+  },
+  "ico_qs_sword_shard": {
+   "id": "ico_qs_sword_shard",
+   "code": "G54",
+   "path": "assets/item/ico_qs_sword_shard.webp",
+   "kind": "icon",
+   "desc": "斷劍碎片",
+   "w": 512,
+   "h": 512
+  },
+  "skl_yujian": {
+   "id": "skl_yujian",
+   "code": "H01",
+   "path": "assets/skill/skl_yujian.webp",
+   "kind": "icon",
+   "desc": "御劍術",
+   "w": 512,
+   "h": 512
+  },
+  "skl_wanjian": {
+   "id": "skl_wanjian",
+   "code": "H02",
+   "path": "assets/skill/skl_wanjian.webp",
+   "kind": "icon",
+   "desc": "萬劍訣",
+   "w": 512,
+   "h": 512
+  },
+  "skl_pokong": {
+   "id": "skl_pokong",
+   "code": "H03",
+   "path": "assets/skill/skl_pokong.webp",
+   "kind": "icon",
+   "desc": "破空斬",
+   "w": 512,
+   "h": 512
+  },
+  "skl_meteor": {
+   "id": "skl_meteor",
+   "code": "H04",
+   "path": "assets/skill/skl_meteor.webp",
+   "kind": "icon",
+   "desc": "流星趕月",
+   "w": 512,
+   "h": 512
+  },
+  "skl_tiangang": {
+   "id": "skl_tiangang",
+   "code": "H05",
+   "path": "assets/skill/skl_tiangang.webp",
+   "kind": "icon",
+   "desc": "天罡劍陣",
+   "w": 512,
+   "h": 512
+  },
+  "skl_jianxin": {
+   "id": "skl_jianxin",
+   "code": "H06",
+   "path": "assets/skill/skl_jianxin.webp",
+   "kind": "icon",
+   "desc": "劍心通明",
+   "w": 512,
+   "h": 512
+  },
+  "skl_metal": {
+   "id": "skl_metal",
+   "code": "H07",
+   "path": "assets/skill/skl_metal.webp",
+   "kind": "icon",
+   "desc": "庚金劍氣",
+   "w": 512,
+   "h": 512
+  },
+  "skl_wood": {
+   "id": "skl_wood",
+   "code": "H08",
+   "path": "assets/skill/skl_wood.webp",
+   "kind": "icon",
+   "desc": "青藤纏繞",
+   "w": 512,
+   "h": 512
+  },
+  "skl_water": {
+   "id": "skl_water",
+   "code": "H09",
+   "path": "assets/skill/skl_water.webp",
+   "kind": "icon",
+   "desc": "寒冰咒",
+   "w": 512,
+   "h": 512
+  },
+  "skl_fire": {
+   "id": "skl_fire",
+   "code": "H10",
+   "path": "assets/skill/skl_fire.webp",
+   "kind": "icon",
+   "desc": "烈焰符",
+   "w": 512,
+   "h": 512
+  },
+  "skl_earth": {
+   "id": "skl_earth",
+   "code": "H11",
+   "path": "assets/skill/skl_earth.webp",
+   "kind": "icon",
+   "desc": "落石術",
+   "w": 512,
+   "h": 512
+  },
+  "skl_thunder": {
+   "id": "skl_thunder",
+   "code": "H12",
+   "path": "assets/skill/skl_thunder.webp",
+   "kind": "icon",
+   "desc": "五雷正法",
+   "w": 512,
+   "h": 512
+  },
+  "skl_wind": {
+   "id": "skl_wind",
+   "code": "H13",
+   "path": "assets/skill/skl_wind.webp",
+   "kind": "icon",
+   "desc": "罡風訣",
+   "w": 512,
+   "h": 512
+  },
+  "skl_light": {
+   "id": "skl_light",
+   "code": "H14",
+   "path": "assets/skill/skl_light.webp",
+   "kind": "icon",
+   "desc": "淨世梵音",
+   "w": 512,
+   "h": 512
+  },
+  "skl_heal": {
+   "id": "skl_heal",
+   "code": "H15",
+   "path": "assets/skill/skl_heal.webp",
+   "kind": "icon",
+   "desc": "回春術",
+   "w": 512,
+   "h": 512
+  },
+  "skl_revive": {
+   "id": "skl_revive",
+   "code": "H16",
+   "path": "assets/skill/skl_revive.webp",
+   "kind": "icon",
+   "desc": "復甦",
+   "w": 512,
+   "h": 512
+  },
+  "skl_shield": {
+   "id": "skl_shield",
+   "code": "H17",
+   "path": "assets/skill/skl_shield.webp",
+   "kind": "icon",
+   "desc": "金剛護體",
+   "w": 512,
+   "h": 512
+  },
+  "skl_haste": {
+   "id": "skl_haste",
+   "code": "H18",
+   "path": "assets/skill/skl_haste.webp",
+   "kind": "icon",
+   "desc": "疾風步",
+   "w": 512,
+   "h": 512
+  },
+  "skl_detox": {
+   "id": "skl_detox",
+   "code": "H19",
+   "path": "assets/skill/skl_detox.webp",
+   "kind": "icon",
+   "desc": "解毒咒",
+   "w": 512,
+   "h": 512
+  },
+  "skl_focus": {
+   "id": "skl_focus",
+   "code": "H20",
+   "path": "assets/skill/skl_focus.webp",
+   "kind": "icon",
+   "desc": "聚氣訣",
+   "w": 512,
+   "h": 512
+  },
+  "ui_dialog_box": {
+   "id": "ui_dialog_box",
+   "code": "I01",
+   "path": "assets/ui/ui_dialog_box.webp",
+   "kind": "ui",
+   "desc": "對話框（九宮格）",
+   "w": 1024,
+   "h": 384
+  },
+  "ui_panel": {
+   "id": "ui_panel",
+   "code": "I02",
+   "path": "assets/ui/ui_panel.webp",
+   "kind": "ui",
+   "desc": "選單面板（九宮格）",
+   "w": 1024,
+   "h": 1024
+  },
+  "ui_btn_normal": {
+   "id": "ui_btn_normal",
+   "code": "I03",
+   "path": "assets/ui/ui_btn_normal.webp",
+   "kind": "ui",
+   "desc": "按鈕・一般",
+   "w": 512,
+   "h": 160
+  },
+  "ui_btn_hover": {
+   "id": "ui_btn_hover",
+   "code": "I04",
+   "path": "assets/ui/ui_btn_hover.webp",
+   "kind": "ui",
+   "desc": "按鈕・懸停",
+   "w": 512,
+   "h": 160
+  },
+  "ui_btn_active": {
+   "id": "ui_btn_active",
+   "code": "I05",
+   "path": "assets/ui/ui_btn_active.webp",
+   "kind": "ui",
+   "desc": "按鈕・按下",
+   "w": 512,
+   "h": 160
+  },
+  "ui_bar_hp_bg": {
+   "id": "ui_bar_hp_bg",
+   "code": "I06",
+   "path": "assets/ui/ui_bar_hp_bg.webp",
+   "kind": "ui",
+   "desc": "血條底",
+   "w": 512,
+   "h": 64
+  },
+  "ui_bar_hp_fill": {
+   "id": "ui_bar_hp_fill",
+   "code": "I07",
+   "path": "assets/ui/ui_bar_hp_fill.webp",
+   "kind": "ui",
+   "desc": "血條填色",
+   "w": 512,
+   "h": 64
+  },
+  "ui_bar_qi_bg": {
+   "id": "ui_bar_qi_bg",
+   "code": "I08",
+   "path": "assets/ui/ui_bar_qi_bg.webp",
+   "kind": "ui",
+   "desc": "真氣條底",
+   "w": 512,
+   "h": 64
+  },
+  "ui_bar_qi_fill": {
+   "id": "ui_bar_qi_fill",
+   "code": "I09",
+   "path": "assets/ui/ui_bar_qi_fill.webp",
+   "kind": "ui",
+   "desc": "真氣條填色",
+   "w": 512,
+   "h": 64
+  },
+  "ui_bar_exp_fill": {
+   "id": "ui_bar_exp_fill",
+   "code": "I10",
+   "path": "assets/ui/ui_bar_exp_fill.webp",
+   "kind": "ui",
+   "desc": "經驗條填色",
+   "w": 512,
+   "h": 48
+  },
+  "ui_elem_metal": {
+   "id": "ui_elem_metal",
+   "code": "I11",
+   "path": "assets/ui/ui_elem_metal.webp",
+   "kind": "ui",
+   "desc": "五行・金",
+   "w": 256,
+   "h": 256
+  },
+  "ui_elem_wood": {
+   "id": "ui_elem_wood",
+   "code": "I12",
+   "path": "assets/ui/ui_elem_wood.webp",
+   "kind": "ui",
+   "desc": "五行・木",
+   "w": 256,
+   "h": 256
+  },
+  "ui_elem_water": {
+   "id": "ui_elem_water",
+   "code": "I13",
+   "path": "assets/ui/ui_elem_water.webp",
+   "kind": "ui",
+   "desc": "五行・水",
+   "w": 256,
+   "h": 256
+  },
+  "ui_elem_fire": {
+   "id": "ui_elem_fire",
+   "code": "I14",
+   "path": "assets/ui/ui_elem_fire.webp",
+   "kind": "ui",
+   "desc": "五行・火",
+   "w": 256,
+   "h": 256
+  },
+  "ui_elem_earth": {
+   "id": "ui_elem_earth",
+   "code": "I15",
+   "path": "assets/ui/ui_elem_earth.webp",
+   "kind": "ui",
+   "desc": "五行・土",
+   "w": 256,
+   "h": 256
+  },
+  "ui_st_poison": {
+   "id": "ui_st_poison",
+   "code": "I16",
+   "path": "assets/ui/ui_st_poison.webp",
+   "kind": "ui",
+   "desc": "狀態・中毒",
+   "w": 128,
+   "h": 128
+  },
+  "ui_st_paralyze": {
+   "id": "ui_st_paralyze",
+   "code": "I17",
+   "path": "assets/ui/ui_st_paralyze.webp",
+   "kind": "ui",
+   "desc": "狀態・麻痺",
+   "w": 128,
+   "h": 128
+  },
+  "ui_st_burn": {
+   "id": "ui_st_burn",
+   "code": "I18",
+   "path": "assets/ui/ui_st_burn.webp",
+   "kind": "ui",
+   "desc": "狀態・燃燒",
+   "w": 128,
+   "h": 128
+  },
+  "ui_st_freeze": {
+   "id": "ui_st_freeze",
+   "code": "I19",
+   "path": "assets/ui/ui_st_freeze.webp",
+   "kind": "ui",
+   "desc": "狀態・冰凍",
+   "w": 128,
+   "h": 128
+  },
+  "ui_st_seal": {
+   "id": "ui_st_seal",
+   "code": "I20",
+   "path": "assets/ui/ui_st_seal.webp",
+   "kind": "ui",
+   "desc": "狀態・封印",
+   "w": 128,
+   "h": 128
+  },
+  "ui_st_shield": {
+   "id": "ui_st_shield",
+   "code": "I21",
+   "path": "assets/ui/ui_st_shield.webp",
+   "kind": "ui",
+   "desc": "狀態・護盾",
+   "w": 128,
+   "h": 128
+  },
+  "ui_st_haste": {
+   "id": "ui_st_haste",
+   "code": "I22",
+   "path": "assets/ui/ui_st_haste.webp",
+   "kind": "ui",
+   "desc": "狀態・加速",
+   "w": 128,
+   "h": 128
+  },
+  "ui_st_weak": {
+   "id": "ui_st_weak",
+   "code": "I23",
+   "path": "assets/ui/ui_st_weak.webp",
+   "kind": "ui",
+   "desc": "狀態・虛弱",
+   "w": 128,
+   "h": 128
+  },
+  "ui_cursor": {
+   "id": "ui_cursor",
+   "code": "I24",
+   "path": "assets/ui/ui_cursor.webp",
+   "kind": "ui",
+   "desc": "滑鼠游標",
+   "w": 128,
+   "h": 128
+  },
+  "ui_cursor_touch": {
+   "id": "ui_cursor_touch",
+   "code": "I25",
+   "path": "assets/ui/ui_cursor_touch.webp",
+   "kind": "ui",
+   "desc": "觸控指示",
+   "w": 128,
+   "h": 128
+  },
+  "ui_cmd_attack": {
+   "id": "ui_cmd_attack",
+   "code": "I26",
+   "path": "assets/ui/ui_cmd_attack.webp",
+   "kind": "ui",
+   "desc": "指令・攻擊",
+   "w": 192,
+   "h": 192
+  },
+  "ui_cmd_skill": {
+   "id": "ui_cmd_skill",
+   "code": "I27",
+   "path": "assets/ui/ui_cmd_skill.webp",
+   "kind": "ui",
+   "desc": "指令・技能",
+   "w": 192,
+   "h": 192
+  },
+  "ui_cmd_item": {
+   "id": "ui_cmd_item",
+   "code": "I28",
+   "path": "assets/ui/ui_cmd_item.webp",
+   "kind": "ui",
+   "desc": "指令・道具",
+   "w": 192,
+   "h": 192
+  },
+  "ui_cmd_defend": {
+   "id": "ui_cmd_defend",
+   "code": "I29",
+   "path": "assets/ui/ui_cmd_defend.webp",
+   "kind": "ui",
+   "desc": "指令・防禦",
+   "w": 192,
+   "h": 192
+  },
+  "ui_cmd_flee": {
+   "id": "ui_cmd_flee",
+   "code": "I30",
+   "path": "assets/ui/ui_cmd_flee.webp",
+   "kind": "ui",
+   "desc": "指令・逃跑",
+   "w": 192,
+   "h": 192
+  },
+  "ui_cmd_link": {
+   "id": "ui_cmd_link",
+   "code": "I31",
+   "path": "assets/ui/ui_cmd_link.webp",
+   "kind": "ui",
+   "desc": "指令・連攜",
+   "w": 192,
+   "h": 192
+  },
+  "ui_save_slot": {
+   "id": "ui_save_slot",
+   "code": "I32",
+   "path": "assets/ui/ui_save_slot.webp",
+   "kind": "ui",
+   "desc": "存檔格框",
+   "w": 640,
+   "h": 360
+  },
+  "ui_logo": {
+   "id": "ui_logo",
+   "code": "I33",
+   "path": "assets/ui/ui_logo.webp",
+   "kind": "ui",
+   "desc": "遊戲 Logo",
+   "w": 1600,
+   "h": 600
+  },
+  "ui_chapter_01": {
+   "id": "ui_chapter_01",
+   "code": "I34",
+   "path": "assets/ui/ui_chapter_01.webp",
+   "kind": "ui",
+   "desc": "章節字卡 01",
+   "w": 1024,
+   "h": 256
+  },
+  "ui_chapter_02": {
+   "id": "ui_chapter_02",
+   "code": "I35",
+   "path": "assets/ui/ui_chapter_02.webp",
+   "kind": "ui",
+   "desc": "章節字卡 02",
+   "w": 1024,
+   "h": 256
+  },
+  "ui_chapter_03": {
+   "id": "ui_chapter_03",
+   "code": "I36",
+   "path": "assets/ui/ui_chapter_03.webp",
+   "kind": "ui",
+   "desc": "章節字卡 03",
+   "w": 1024,
+   "h": 256
+  },
+  "ui_chapter_04": {
+   "id": "ui_chapter_04",
+   "code": "I37",
+   "path": "assets/ui/ui_chapter_04.webp",
+   "kind": "ui",
+   "desc": "章節字卡 04",
+   "w": 1024,
+   "h": 256
+  },
+  "ui_chapter_05": {
+   "id": "ui_chapter_05",
+   "code": "I38",
+   "path": "assets/ui/ui_chapter_05.webp",
+   "kind": "ui",
+   "desc": "章節字卡 05",
+   "w": 1024,
+   "h": 256
+  },
+  "ui_minimap_frame": {
+   "id": "ui_minimap_frame",
+   "code": "I39",
+   "path": "assets/ui/ui_minimap_frame.webp",
+   "kind": "ui",
+   "desc": "小地圖框",
+   "w": 512,
+   "h": 512
+  },
+  "ui_dialog_arrow": {
+   "id": "ui_dialog_arrow",
+   "code": "I40",
+   "path": "assets/ui/ui_dialog_arrow.webp",
+   "kind": "ui",
+   "desc": "對話續行箭頭",
+   "w": 64,
+   "h": 64
+  },
+  "ui_heart_empty": {
+   "id": "ui_heart_empty",
+   "code": "I41",
+   "path": "assets/ui/ui_heart_empty.webp",
+   "kind": "ui",
+   "desc": "好感度・空",
+   "w": 96,
+   "h": 96
+  },
+  "ui_heart_full": {
+   "id": "ui_heart_full",
+   "code": "I42",
+   "path": "assets/ui/ui_heart_full.webp",
+   "kind": "ui",
+   "desc": "好感度・滿",
+   "w": 96,
+   "h": 96
+  },
+  "ui_coin": {
+   "id": "ui_coin",
+   "code": "I43",
+   "path": "assets/ui/ui_coin.webp",
+   "kind": "ui",
+   "desc": "銅錢",
+   "w": 128,
+   "h": 128
+  },
+  "ui_menu_ornament": {
+   "id": "ui_menu_ornament",
+   "code": "I44",
+   "path": "assets/ui/ui_menu_ornament.webp",
+   "kind": "ui",
+   "desc": "選單裝飾花紋",
+   "w": 512,
+   "h": 512
+  },
+  "ui_result_frame": {
+   "id": "ui_result_frame",
+   "code": "I45",
+   "path": "assets/ui/ui_result_frame.webp",
+   "kind": "ui",
+   "desc": "戰鬥結算框",
+   "w": 1024,
+   "h": 768
+  },
+  "ui_shop_shelf": {
+   "id": "ui_shop_shelf",
+   "code": "I46",
+   "path": "assets/ui/ui_shop_shelf.webp",
+   "kind": "ui",
+   "desc": "商店貨架框",
+   "w": 1024,
+   "h": 768
+  },
+  "fx_slash_a": {
+   "id": "fx_slash_a",
+   "code": "J01",
+   "path": "assets/fx/fx_slash_a.webp",
+   "kind": "fx",
+   "desc": "刀光 A",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "slash": {
+     "frames": 6,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 512x512）"
+  },
+  "fx_slash_b": {
+   "id": "fx_slash_b",
+   "code": "J02",
+   "path": "assets/fx/fx_slash_b.webp",
+   "kind": "fx",
+   "desc": "刀光 B",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "slash": {
+     "frames": 6,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 512x512）"
+  },
+  "fx_sword_qi": {
+   "id": "fx_sword_qi",
+   "code": "J03",
+   "path": "assets/fx/fx_sword_qi.webp",
+   "kind": "fx",
+   "desc": "劍氣",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "slash": {
+     "frames": 6,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 512x512）"
+  },
+  "fx_rune_metal": {
+   "id": "fx_rune_metal",
+   "code": "J04",
+   "path": "assets/fx/fx_rune_metal.webp",
+   "kind": "fx",
+   "desc": "法陣・金",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 12,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 12,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "rune": {
+     "frames": 12,
+     "fps": 12,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 12 欄（每格 512x512）"
+  },
+  "fx_rune_wood": {
+   "id": "fx_rune_wood",
+   "code": "J05",
+   "path": "assets/fx/fx_rune_wood.webp",
+   "kind": "fx",
+   "desc": "法陣・木",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 12,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 12,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "rune": {
+     "frames": 12,
+     "fps": 12,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 12 欄（每格 512x512）"
+  },
+  "fx_rune_water": {
+   "id": "fx_rune_water",
+   "code": "J06",
+   "path": "assets/fx/fx_rune_water.webp",
+   "kind": "fx",
+   "desc": "法陣・水",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 12,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 12,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "rune": {
+     "frames": 12,
+     "fps": 12,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 12 欄（每格 512x512）"
+  },
+  "fx_rune_fire": {
+   "id": "fx_rune_fire",
+   "code": "J07",
+   "path": "assets/fx/fx_rune_fire.webp",
+   "kind": "fx",
+   "desc": "法陣・火",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 12,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 12,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "rune": {
+     "frames": 12,
+     "fps": 12,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 12 欄（每格 512x512）"
+  },
+  "fx_rune_earth": {
+   "id": "fx_rune_earth",
+   "code": "J08",
+   "path": "assets/fx/fx_rune_earth.webp",
+   "kind": "fx",
+   "desc": "法陣・土",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 12,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 12,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "rune": {
+     "frames": 12,
+     "fps": 12,
+     "loop": true,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 12 欄（每格 512x512）"
+  },
+  "fx_explosion": {
+   "id": "fx_explosion",
+   "code": "J09",
+   "path": "assets/fx/fx_explosion.webp",
+   "kind": "fx",
+   "desc": "爆炸",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "explosion": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 512x512）"
+  },
+  "fx_smoke": {
+   "id": "fx_smoke",
+   "code": "J10",
+   "path": "assets/fx/fx_smoke.webp",
+   "kind": "fx",
+   "desc": "煙霧",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "smoke": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 512x512）"
+  },
+  "fx_spark": {
+   "id": "fx_spark",
+   "code": "J11",
+   "path": "assets/fx/fx_spark.webp",
+   "kind": "fx",
+   "desc": "火花",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "spark": {
+     "frames": 6,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 512x512）"
+  },
+  "fx_water_splash": {
+   "id": "fx_water_splash",
+   "code": "J12",
+   "path": "assets/fx/fx_water_splash.webp",
+   "kind": "fx",
+   "desc": "水花",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "splash": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 512x512）"
+  },
+  "fx_leaves": {
+   "id": "fx_leaves",
+   "code": "J13",
+   "path": "assets/fx/fx_leaves.webp",
+   "kind": "fx",
+   "desc": "落葉",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "leaves": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 512x512）"
+  },
+  "fx_snow": {
+   "id": "fx_snow",
+   "code": "J14",
+   "path": "assets/fx/fx_snow.webp",
+   "kind": "fx",
+   "desc": "落雪",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "snow": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 512x512）"
+  },
+  "fx_heal": {
+   "id": "fx_heal",
+   "code": "J15",
+   "path": "assets/fx/fx_heal.webp",
+   "kind": "fx",
+   "desc": "治療光",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 10,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 10,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "heal": {
+     "frames": 10,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 10 欄（每格 512x512）"
+  },
+  "fx_shadow": {
+   "id": "fx_shadow",
+   "code": "J16",
+   "path": "assets/fx/fx_shadow.webp",
+   "kind": "fx",
+   "desc": "暗影",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "shadow": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 512x512）"
+  },
+  "fx_lightning": {
+   "id": "fx_lightning",
+   "code": "J17",
+   "path": "assets/fx/fx_lightning.webp",
+   "kind": "fx",
+   "desc": "雷電",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 6,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 6,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "lightning": {
+     "frames": 6,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 6 欄（每格 512x512）"
+  },
+  "fx_ice": {
+   "id": "fx_ice",
+   "code": "J18",
+   "path": "assets/fx/fx_ice.webp",
+   "kind": "fx",
+   "desc": "冰晶",
+   "w": 512,
+   "h": 512,
+   "sheet": {
+    "rows": 1,
+    "cols": 8,
+    "cellW": 512,
+    "cellH": 512,
+    "layout": "grid"
+   },
+   "frames": 8,
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "anims": {
+    "ice": {
+     "frames": 8,
+     "fps": 12,
+     "loop": false,
+     "row": 0,
+     "offset": 0
+    }
+   },
+   "layoutLabel": "1 列 x 8 欄（每格 512x512）"
+  }
+ }
+}

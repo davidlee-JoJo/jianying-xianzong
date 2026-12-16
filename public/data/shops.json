@@ -1,0 +1,104 @@
+{
+  "ch01_herbalist": {
+    "id": "ch01_herbalist",
+    "name": "青石藥鋪",
+    "greeting": "山裡的東西不認人，藥得多備一些。",
+    "items": [
+      "wound_salve",
+      "qi_pill",
+      "antidote",
+      "tea",
+      "iron_sword",
+      "cloth_robe",
+      "leather_armor",
+      "qingfeng",
+      "jade_pendant",
+      "tassel"
+    ],
+    "sellRate": 0.5
+  },
+  "ch02_innkeeper": {
+    "id": "ch02_innkeeper",
+    "name": "臨水客棧",
+    "greeting": "住店打尖都行，櫃上這些也賣。",
+    "items": [
+      "wound_salve",
+      "qi_pill",
+      "tea",
+      "calm_powder",
+      "revive_incense"
+    ],
+    "sellRate": 0.5
+  },
+  "ch02_merchant": {
+    "id": "ch02_merchant",
+    "name": "神秘商人的貨擔",
+    "greeting": "活著回來，才有下一筆生意。",
+    "items": [
+      "strength_pill",
+      "guard_pill",
+      "calm_powder",
+      "scale_armor",
+      "duanshui",
+      "qingfeng",
+      "axe",
+      "fan",
+      "dagger",
+      "robe",
+      "cloak",
+      "jade_pendant"
+    ],
+    "sellRate": 0.55
+  },
+  "ch03_elder": {
+    "id": "ch03_elder",
+    "name": "蜀山丹房",
+    "greeting": "劍要養，人也要養。",
+    "items": [
+      "talisman_paper",
+      "calm_powder",
+      "qi_pill",
+      "daoist_robe",
+      "whisk",
+      "robe",
+      "beads",
+      "hairpin",
+      "flute"
+    ],
+    "sellRate": 0.5
+  },
+  "ch04_miao": {
+    "id": "ch04_miao",
+    "name": "苗寨行商",
+    "greeting": "蠱洞裡的東西，比價錢凶多了。",
+    "items": [
+      "life_pill",
+      "antidote",
+      "guard_pill",
+      "bell",
+      "miao_dao",
+      "dagger",
+      "warrobe",
+      "hairpin",
+      "bow"
+    ],
+    "sellRate": 0.55
+  },
+  "ch05_xuanzhen": {
+    "id": "ch05_xuanzhen",
+    "name": "玄真的酒葫蘆",
+    "greeting": "老夫身上就這些，拿去。活著回來再算帳。",
+    "items": [
+      "supreme_pill",
+      "guard_pill",
+      "revive_incense",
+      "life_pill",
+      "heavy_sword",
+      "hedgehog_armor",
+      "warrobe",
+      "tassel",
+      "beads"
+    ],
+    "sellRate": 0.5
+  }
+}

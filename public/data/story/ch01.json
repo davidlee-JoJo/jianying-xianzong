@@ -1,0 +1,142 @@
+{
+  "labels": {
+    "intro": [
+      { "t": "cg", "id": "cg_ch01_awaken", "caption": "灰燼裡，他第一次握緊了劍。" },
+      { "t": "card", "id": "ui_chapter_01", "title": "第一章", "sub": "青石村" },
+      { "t": "say", "text": "青石村，秋。天還沒亮，霧已經先醒了。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "又是採藥的一天。" },
+      { "t": "say", "text": "你背起竹簍，推開門。門軸發出很輕的一聲響，像有人在遠處嘆氣。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……最近山裡，總覺得不太對。" },
+      { "t": "flag", "name": "intro_done" },
+      { "t": "end" }
+    ],
+
+    "chief": [
+      { "t": "if", "flag": "chief_quest", "then": "chief_after", "else": "chief_first" }
+    ],
+
+    "chief_first": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "雲澈啊，你來得正好。" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "昨夜後山又有妖物出沒。張家、李家、王家，三戶的雞全被叼走了。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "妖物？這幾年不是一直很太平嗎？" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "誰知道呢……近來山裡的霧，不太對勁。太濃了，濃得不像霧。" },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "我去山裡看看。", "goto": "chief_accept", "setFlag": "chief_quest" },
+          { "text": "讓我想想。", "goto": "chief_wait" }
+        ]
+      }
+    ],
+
+    "chief_accept": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "好孩子。……不過，你千萬小心。" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "這封信你帶著。若在山裡遇上蜀山的人，交給他們。" },
+      { "t": "give", "item": "letter", "qty": 1 },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "蜀山……？我們這小村子，哪來的蜀山。" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "會來的。時候到了，就會來。" },
+      { "t": "flag", "name": "has_letter" },
+      { "t": "end" }
+    ],
+
+    "chief_wait": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "不急。想清楚了再來找我。" },
+      { "t": "say", "text": "村長轉身，把菸斗在門框上敲了兩下。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "chief_after": [
+      { "t": "if", "flag": "ch01_clear", "then": "chief_clear", "else": "chief_remind" }
+    ],
+
+    "chief_remind": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "往東走就是竹林。霧裡頭，別走散了。" },
+      { "t": "end" }
+    ],
+
+    "chief_clear": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "你回來了……而且還是你贏了。" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "那東西不是野獸。牠眼睛裡有人話。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_sad", "text": "我知道。牠看著我的時候，好像在認人。" },
+      { "t": "say", "text": "村長沉默了很久，久到霧都散了一些。", "narr": true },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "……雲澈。你也該離開這個村子了。" },
+      { "t": "goto", "label": "ending_ch01" }
+    ],
+
+    "herbalist": [
+      { "t": "if", "flag": "ch01_herb_gift", "then": "herbalist_shop", "else": "herbalist_first" }
+    ],
+
+    "herbalist_first": [
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "小夥子，臉色不太好啊。" },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "這瓶金創藥拿著，別客氣。就當……預付的診金。" },
+      { "t": "give", "item": "wound_salve", "qty": 2 },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "預付？我還沒病。" },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "山裡那東西，不是普通野獸。你信我。" },
+      { "t": "say", "text": "他把藥推過來，手有點抖。", "narr": true },
+      { "t": "flag", "name": "ch01_herb_gift" },
+      { "t": "goto", "label": "herbalist_shop" }
+    ],
+
+    "herbalist_shop": [
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "先坐下，我幫你把傷口處理一下。" },
+      { "t": "heal" },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "還缺什麼，櫃上自己挑。" },
+      { "t": "shop", "id": "ch01_herbalist" },
+      { "t": "end" }
+    ],
+
+    "bamboo_boss": [
+      { "t": "say", "text": "霧越來越濃。空氣裡有一股腥味，像鐵鏽。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……什麼人？" },
+      { "t": "say", "text": "霧裡亮起三隻眼睛。不是兩隻。", "narr": true },
+      { "t": "say", "who": "？？？", "portrait": "por_cangwu_human", "text": "（低吼）" },
+      { "t": "battle", "id": "ch01_boss", "win": "boss_win", "lose": "boss_lose" }
+    ],
+
+    "boss_win": [
+      { "t": "say", "text": "妖狼王倒下。霧像被誰吸走一樣，退得乾乾淨淨。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_sad", "text": "這不是普通的妖……" },
+      { "t": "say", "text": "你從牠頸骨上取下一片刻著紋路的骨片。紋路你認得——在村長那封信的封蠟上。", "narr": true },
+      { "t": "give", "item": "demon_core", "qty": 2 },
+      { "t": "flag", "name": "ch01_clear" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "得把這件事告訴村長。" },
+      { "t": "end" }
+    ],
+
+    "boss_lose": [
+      { "t": "say", "text": "視線模糊。你最後看見的，是三隻眼睛慢慢靠近。", "narr": true },
+      { "t": "fade", "ms": 900 },
+      { "t": "say", "text": "……再睜開眼時，你躺在村口的古井旁。有人把你拖了回來。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch01_grind_wolves": [
+      { "t": "say", "text": "竹林深處傳來低沉的喘息。兩雙綠眼在霧裡亮起。", "narr": true },
+      { "t": "battle", "id": "ch01_wolves", "win": "ch01_grind_win", "lose": "ch01_grind_lose" }
+    ],
+
+    "ch01_grind_boar": [
+      { "t": "say", "text": "竹叢被什麼東西撞斷了。一頭山豬妖正低頭刨土，身後飄著鬼火。", "narr": true },
+      { "t": "battle", "id": "ch01_boar", "win": "ch01_grind_win", "lose": "ch01_grind_lose" }
+    ],
+
+    "ch01_grind_win": [
+      { "t": "say", "text": "妖物退去。你抹了把汗，把能用的東西收進竹簍。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch01_grind_lose": [
+      { "t": "say", "text": "你且戰且退，狼狽地回到小徑上。傷口還在滲血。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ending_ch01": [
+      { "t": "fade", "ms": 900 },
+      { "t": "say", "text": "那一年，青石村的霧散了。", "narr": true },
+      { "t": "say", "text": "而山外的世界，才剛剛開始起霧。", "narr": true },
+      { "t": "say", "text": "第一章・青石村　完", "narr": true },
+      { "t": "end" }
+    ]
+  }
+}

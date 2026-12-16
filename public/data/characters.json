@@ -1,0 +1,174 @@
+{
+  "chuyunche": {
+    "id": "chuyunche",
+    "name": "楚雲澈",
+    "title": "青石村少年",
+    "element": "metal",
+    "base": {
+      "hp": 120,
+      "qi": 40,
+      "atk": 22,
+      "def": 14,
+      "spd": 18
+    },
+    "growth": {
+      "hp": 22,
+      "qi": 8,
+      "atk": 4.2,
+      "def": 2.6,
+      "spd": 1.4
+    },
+    "skills": [
+      "yujian",
+      "pokong",
+      "metal_qi",
+      "wanjian"
+    ],
+    "portrait": "por_chuyunche_normal",
+    "battle": "bat_chuyunche",
+    "walk": "walk_chuyunche",
+    "joinLevel": 1,
+    "bio": "青石村的採藥少年。撿到一把會說話的斷劍後，人生被徹底改寫。",
+    "defaultEquip": {
+      "weapon": "iron_sword",
+      "armor": "cloth_robe"
+    }
+  },
+  "suwan": {
+    "id": "suwan",
+    "name": "蘇綰",
+    "title": "流浪藥師",
+    "element": "water",
+    "base": {
+      "hp": 95,
+      "qi": 60,
+      "atk": 16,
+      "def": 11,
+      "spd": 20
+    },
+    "growth": {
+      "hp": 16,
+      "qi": 12,
+      "atk": 2.8,
+      "def": 2,
+      "spd": 1.8
+    },
+    "skills": [
+      "heal",
+      "ice",
+      "detox",
+      "revive"
+    ],
+    "portrait": "por_suwan_normal",
+    "battle": "bat_suwan",
+    "walk": "walk_suwan",
+    "joinLevel": 3,
+    "bio": "醫術高明卻怕血的少女。總在別人有難時出現。",
+    "defaultEquip": {
+      "weapon": "fan",
+      "armor": "robe"
+    }
+  },
+  "tieniu": {
+    "id": "tieniu",
+    "name": "鐵牛",
+    "title": "山賊出身",
+    "element": "earth",
+    "base": {
+      "hp": 175,
+      "qi": 25,
+      "atk": 26,
+      "def": 22,
+      "spd": 12
+    },
+    "growth": {
+      "hp": 30,
+      "qi": 4,
+      "atk": 4.6,
+      "def": 3.4,
+      "spd": 0.8
+    },
+    "skills": [
+      "earth_spike",
+      "shield",
+      "heavy_smash"
+    ],
+    "portrait": "por_tieniu_normal",
+    "battle": "bat_tieniu",
+    "walk": "walk_tieniu",
+    "joinLevel": 3,
+    "bio": "力大無窮的憨厚大漢。認定的朋友，命都可以給。",
+    "defaultEquip": {
+      "weapon": "axe",
+      "armor": "leather_armor"
+    }
+  },
+  "liuruyan": {
+    "id": "liuruyan",
+    "name": "柳如煙",
+    "title": "魔教叛徒",
+    "element": "wood",
+    "base": {
+      "hp": 105,
+      "qi": 45,
+      "atk": 24,
+      "def": 12,
+      "spd": 26
+    },
+    "growth": {
+      "hp": 17,
+      "qi": 9,
+      "atk": 4.4,
+      "def": 2.1,
+      "spd": 2.2
+    },
+    "skills": [
+      "poison_mist",
+      "wind_step",
+      "dagger_flurry"
+    ],
+    "portrait": "por_liuruyan_normal",
+    "battle": "bat_liuruyan",
+    "walk": "walk_liuruyan",
+    "joinLevel": 8,
+    "bio": "嘴很壞的刺客。總在關鍵時刻出現，然後說是剛好路過。",
+    "defaultEquip": {
+      "weapon": "dagger",
+      "armor": "robe"
+    }
+  },
+  "xuanzhen": {
+    "id": "xuanzhen",
+    "name": "玄真",
+    "title": "蜀山長老",
+    "element": "metal",
+    "base": {
+      "hp": 110,
+      "qi": 80,
+      "atk": 28,
+      "def": 15,
+      "spd": 22
+    },
+    "growth": {
+      "hp": 18,
+      "qi": 14,
+      "atk": 5,
+      "def": 2.4,
+      "spd": 1.6
+    },
+    "skills": [
+      "wanjian",
+      "fire_talisman",
+      "shield"
+    ],
+    "portrait": "por_xuanzhen_drunk",
+    "battle": "bat_xuanzhen",
+    "walk": "walk_xuanzhen",
+    "joinLevel": 7,
+    "bio": "終日醉醺醺的劍仙。百年前封印妖神的人，也是他。",
+    "defaultEquip": {
+      "weapon": "whisk",
+      "armor": "daoist_robe"
+    }
+  }
+}

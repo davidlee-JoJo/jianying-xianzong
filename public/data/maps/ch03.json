@@ -1,0 +1,291 @@
+{
+  "ch03_gate": {
+    "id": "ch03_gate",
+    "name": "蜀山山門",
+    "chapter": "第三章・蜀山劍冢",
+    "bg": "bg_ch03_gate",
+    "spawn": [
+      0.1,
+      0.6
+    ],
+    "enter": { "script": "ch03_enter", "flag": "ch03_entered" },
+    "walk": [
+      {
+        "x": 0.03,
+        "y": 0.36,
+        "w": 0.94,
+        "h": 0.36
+      }
+    ],
+    "exits": [
+      {
+        "x": 0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch02_town",
+        "label": "回水鄉",
+        "at": [
+          0.9,
+          0.6
+        ]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch03_hall",
+        "label": "往正殿",
+        "at": [
+          0.08,
+          0.6
+        ]
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xuanzhen",
+        "name": "玄真",
+        "x": 0.3,
+        "y": 0.55,
+        "sprite": "walk_xuanzhen",
+        "script": "ch03_xuanzhen"
+      },
+      {
+        "id": "sectmaster",
+        "name": "蜀山掌門",
+        "x": 0.68,
+        "y": 0.52,
+        "sprite": "walk_sectmaster",
+        "script": "ch03_sectmaster"
+      }
+    ],
+    "objects": [
+      {
+        "id": "chest_gate",
+        "x": 0.82,
+        "y": 0.6,
+        "kind": "chest",
+        "label": "山門旁的石匣",
+        "item": "talisman_paper",
+        "qty": 2,
+        "once": true
+      }
+    ]
+  },
+  "ch03_hall": {
+    "id": "ch03_hall",
+    "name": "蜀山正殿",
+    "chapter": "第三章・蜀山劍冢",
+    "bg": "bg_ch03_hall",
+    "spawn": [
+      0.5,
+      0.66
+    ],
+    "walk": [
+      {
+        "x": 0.03,
+        "y": 0.38,
+        "w": 0.94,
+        "h": 0.32
+      }
+    ],
+    "exits": [
+      {
+        "x": 0.46,
+        "y": 0.68,
+        "w": 0.08,
+        "h": 0.04,
+        "to": "ch03_gate",
+        "label": "回山門",
+        "at": [
+          0.5,
+          0.62
+        ]
+      },
+      {
+        "x": 0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch03_library",
+        "label": "藏經閣",
+        "at": [
+          0.9,
+          0.6
+        ]
+      },
+      {
+        "x": 0.46,
+        "y": 0.38,
+        "w": 0.08,
+        "h": 0.05,
+        "to": "ch03_tomb",
+        "label": "劍冢",
+        "at": [
+          0.5,
+          0.66
+        ],
+        "needFlag": "ch03_trial"
+      }
+    ],
+    "npcs": [
+      {
+        "id": "sectmaster_hall",
+        "name": "蜀山掌門",
+        "x": 0.35,
+        "y": 0.55,
+        "sprite": "walk_sectmaster",
+        "script": "ch03_trial"
+      },
+      {
+        "id": "elder_hall",
+        "name": "傳功長老",
+        "x": 0.65,
+        "y": 0.55,
+        "sprite": "walk_elder",
+        "script": "ch03_elder"
+      }
+    ],
+    "objects": []
+  },
+  "ch03_library": {
+    "id": "ch03_library",
+    "name": "藏經閣",
+    "chapter": "第三章・蜀山劍冢",
+    "bg": "bg_ch03_library",
+    "spawn": [
+      0.5,
+      0.66
+    ],
+    "walk": [
+      {
+        "x": 0.05,
+        "y": 0.4,
+        "w": 0.9,
+        "h": 0.3
+      }
+    ],
+    "exits": [
+      {
+        "x": 0.46,
+        "y": 0.68,
+        "w": 0.08,
+        "h": 0.04,
+        "to": "ch03_hall",
+        "label": "回正殿",
+        "at": [
+          0.5,
+          0.62
+        ]
+      }
+    ],
+    "npcs": [
+      {
+        "id": "elder_library",
+        "name": "傳功長老",
+        "x": 0.6,
+        "y": 0.55,
+        "sprite": "walk_elder",
+        "script": "ch03_library"
+      }
+    ],
+    "objects": [
+      {
+        "id": "chest_library",
+        "x": 0.3,
+        "y": 0.55,
+        "kind": "chest",
+        "label": "書架後的木匣",
+        "item": "map_fragment",
+        "qty": 1,
+        "once": true
+      },
+      {
+        "id": "chest_library2",
+        "x": 0.75,
+        "y": 0.6,
+        "kind": "chest",
+        "label": "丹藥櫃",
+        "item": "calm_powder",
+        "qty": 2,
+        "once": true
+      }
+    ]
+  },
+  "ch03_tomb": {
+    "id": "ch03_tomb",
+    "name": "劍冢",
+    "chapter": "第三章・蜀山劍冢",
+    "bg": "bg_ch03_tomb",
+    "spawn": [
+      0.08,
+      0.6
+    ],
+    "walk": [
+      {
+        "x": 0.03,
+        "y": 0.36,
+        "w": 0.94,
+        "h": 0.36
+      }
+    ],
+    "exits": [
+      {
+        "x": 0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch03_hall",
+        "label": "回正殿",
+        "at": [
+          0.9,
+          0.6
+        ]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch04_village",
+        "label": "往苗疆",
+        "at": [
+          0.08,
+          0.6
+        ],
+        "needFlag": "ch03_clear"
+      }
+    ],
+    "npcs": [],
+    "objects": [
+      {
+        "id": "tomb_fight",
+        "x": 0.4,
+        "y": 0.52,
+        "kind": "point",
+        "label": "劍塚深處",
+        "script": "ch03_tomb_fight",
+        "hideIf": "ch03_tomb_clear"
+      },
+      {
+        "id": "tomb_wander",
+        "x": 0.62,
+        "y": 0.58,
+        "kind": "point",
+        "label": "斷劍震動",
+        "script": "ch03_grind_tomb"
+      },
+      {
+        "id": "boss_point",
+        "x": 0.84,
+        "y": 0.5,
+        "kind": "point",
+        "label": "萬劍之心",
+        "script": "ch03_boss",
+        "hideIf": "ch03_clear"
+      }
+    ]
+  }
+}

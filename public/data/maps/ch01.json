@@ -1,0 +1,121 @@
+{
+  "ch01_village": {
+    "id": "ch01_village",
+    "name": "青石村",
+    "chapter": "序章・青石村",
+    "bg": "bg_ch01_village_day",
+    "spawn": [0.5, 0.62],
+    "walk": [
+      { "x": 0.04, "y": 0.4, "w": 0.92, "h": 0.32 },
+      { "x": 0.4, "y": 0.32, "w": 0.2, "h": 0.1 }
+    ],
+    "exits": [
+      {
+        "x": 0.93,
+        "y": 0.42,
+        "w": 0.07,
+        "h": 0.26,
+        "to": "ch01_bamboo",
+        "label": "往竹林",
+        "at": [0.08, 0.6]
+      },
+      {
+        "x": 0.0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.26,
+        "to": "ch02_dock",
+        "label": "往雲夢澤",
+        "at": [0.9, 0.6],
+        "needFlag": "ch01_clear"
+      }
+    ],
+    "npcs": [
+      {
+        "id": "chief",
+        "name": "村長",
+        "x": 0.3,
+        "y": 0.5,
+        "sprite": "walk_chief",
+        "script": "chief"
+      },
+      {
+        "id": "herbalist",
+        "name": "藥鋪老闆",
+        "x": 0.68,
+        "y": 0.48,
+        "sprite": "walk_herbalist",
+        "script": "herbalist"
+      }
+    ],
+    "objects": [
+      {
+        "id": "chest_village",
+        "x": 0.62,
+        "y": 0.55,
+        "kind": "chest",
+        "label": "舊木箱",
+        "item": "wound_salve",
+        "qty": 2,
+        "once": true
+      }
+    ]
+  },
+  "ch01_bamboo": {
+    "id": "ch01_bamboo",
+    "name": "竹林小徑",
+    "chapter": "序章・青石村",
+    "bg": "bg_ch01_bamboo",
+    "spawn": [0.08, 0.6],
+    "walk": [{ "x": 0.03, "y": 0.36, "w": 0.94, "h": 0.36 }],
+    "exits": [
+      {
+        "x": 0.0,
+        "y": 0.38,
+        "w": 0.05,
+        "h": 0.3,
+        "to": "ch01_village",
+        "label": "回村",
+        "at": [0.9, 0.58]
+      }
+    ],
+    "npcs": [],
+    "objects": [
+      {
+        "id": "chest_bamboo",
+        "x": 0.28,
+        "y": 0.52,
+        "kind": "chest",
+        "label": "被落葉掩住的箱子",
+        "item": "bronze_key",
+        "qty": 1,
+        "once": true
+      },
+      {
+        "id": "bamboo_wolves",
+        "x": 0.52,
+        "y": 0.57,
+        "kind": "point",
+        "label": "竹林騷動",
+        "script": "ch01_grind_wolves"
+      },
+      {
+        "id": "bamboo_boar",
+        "x": 0.68,
+        "y": 0.6,
+        "kind": "point",
+        "label": "折斷的竹叢",
+        "script": "ch01_grind_boar"
+      },
+      {
+        "id": "boss_point",
+        "x": 0.84,
+        "y": 0.5,
+        "kind": "point",
+        "label": "濃霧深處",
+        "script": "bamboo_boss",
+        "hideIf": "ch01_clear"
+      }
+    ]
+  }
+}

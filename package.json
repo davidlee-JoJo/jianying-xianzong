@@ -1,0 +1,31 @@
+{
+  "name": "jianying-xianzong",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "《劍影仙蹤》仙俠回合制 RPG",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "sheet": "node scripts/gen-asset-sheet.mjs",
+    "manifest": "node scripts/gen-manifest.mjs",
+    "atlas": "node scripts/build-atlas.mjs",
+    "atlas:single": "node scripts/convert-single-to-atlas.mjs",
+    "alpha": "node scripts/remove-white-bg.mjs",
+    "webp": "node scripts/convert-to-webp.mjs",
+    "bbox": "node scripts/measure-battle-bbox.mjs",
+    "sim": "node scripts/sim-battles.mjs",
+    "validate": "node scripts/validate-data.mjs",
+    "check": "node scripts/check-assets.mjs"
+  },
+  "devDependencies": {
+    "exceljs": "^4.4.0",
+    "sharp": "^0.35.6",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  },
+  "dependencies": {
+    "pngjs": "^7.0.0"
+  }
+}

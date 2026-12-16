@@ -1,0 +1,88 @@
+{
+  "brew_wound_salve": {
+    "id": "brew_wound_salve",
+    "name": "金創藥",
+    "result": "wound_salve",
+    "qty": 2,
+    "mats": [
+      { "item": "lingzhi", "qty": 1 },
+      { "item": "snake_gall", "qty": 1 }
+    ],
+    "gold": 10
+  },
+  "brew_qi_pill": {
+    "id": "brew_qi_pill",
+    "name": "回氣丹",
+    "result": "qi_pill",
+    "qty": 2,
+    "mats": [{ "item": "lingzhi", "qty": 2 }],
+    "gold": 10
+  },
+  "brew_strength_pill": {
+    "id": "brew_strength_pill",
+    "name": "大力丸",
+    "result": "strength_pill",
+    "qty": 1,
+    "mats": [
+      { "item": "snake_gall", "qty": 1 },
+      { "item": "demon_core", "qty": 1 }
+    ],
+    "gold": 20
+  },
+  "brew_guard_pill": {
+    "id": "brew_guard_pill",
+    "name": "龜息丹",
+    "result": "guard_pill",
+    "qty": 1,
+    "mats": [
+      { "item": "demon_core", "qty": 1 },
+      { "item": "cold_iron", "qty": 1 }
+    ],
+    "gold": 30
+  },
+  "brew_calm_powder": {
+    "id": "brew_calm_powder",
+    "name": "清心散",
+    "result": "calm_powder",
+    "qty": 2,
+    "mats": [
+      { "item": "talisman_paper", "qty": 1 },
+      { "item": "lingzhi", "qty": 1 }
+    ],
+    "gold": 10
+  },
+  "brew_revive_incense": {
+    "id": "brew_revive_incense",
+    "name": "還魂香",
+    "result": "revive_incense",
+    "qty": 1,
+    "mats": [
+      { "item": "lingzhi", "qty": 2 },
+      { "item": "snake_gall", "qty": 1 }
+    ],
+    "gold": 40
+  },
+  "brew_life_pill": {
+    "id": "brew_life_pill",
+    "name": "續命丹",
+    "result": "life_pill",
+    "qty": 1,
+    "mats": [
+      { "item": "he_shou_wu", "qty": 1 },
+      { "item": "gu_worm", "qty": 1 }
+    ],
+    "gold": 60
+  },
+  "brew_supreme_pill": {
+    "id": "brew_supreme_pill",
+    "name": "九轉還魂丹",
+    "result": "supreme_pill",
+    "qty": 1,
+    "mats": [
+      { "item": "he_shou_wu", "qty": 2 },
+      { "item": "blood_jade", "qty": 1 },
+      { "item": "soul_crystal", "qty": 1 }
+    ],
+    "gold": 150
+  }
+}

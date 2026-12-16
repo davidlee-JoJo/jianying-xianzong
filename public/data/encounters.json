@@ -1,0 +1,152 @@
+{
+  "ch01_wolves": {
+    "id": "ch01_wolves",
+    "name": "竹林遇襲",
+    "enemies": [
+      "wolf",
+      "wolf"
+    ],
+    "bg": "bt_bg_forest",
+    "exp": 34,
+    "gold": 16,
+    "flee": true
+  },
+  "ch01_boar": {
+    "id": "ch01_boar",
+    "name": "山豬與鬼火",
+    "enemies": [
+      "boar",
+      "wisp"
+    ],
+    "bg": "bt_bg_forest",
+    "exp": 46,
+    "gold": 22,
+    "flee": true
+  },
+  "ch01_boss": {
+    "id": "ch01_boss",
+    "name": "妖狼王",
+    "enemies": [
+      "wolf_king"
+    ],
+    "bg": "bt_bg_forest",
+    "exp": 160,
+    "gold": 100,
+    "flee": false
+  },
+  "ch02_reed": {
+    "id": "ch02_reed",
+    "name": "蘆葦伏擊",
+    "enemies": [
+      "drowned",
+      "reed"
+    ],
+    "bg": "bt_bg_water",
+    "exp": 85,
+    "gold": 32,
+    "flee": true
+  },
+  "ch02_boss": {
+    "id": "ch02_boss",
+    "name": "澤主蛟龍",
+    "enemies": [
+      "dragon"
+    ],
+    "bg": "bt_bg_water",
+    "exp": 600,
+    "gold": 360,
+    "flee": false
+  },
+  "ch03_guardians": {
+    "id": "ch03_guardians",
+    "name": "劍靈攔路",
+    "enemies": [
+      "sword_spirit",
+      "phantom"
+    ],
+    "bg": "bt_bg_tomb",
+    "exp": 220,
+    "gold": 80,
+    "flee": true
+  },
+  "ch03_boss": {
+    "id": "ch03_boss",
+    "name": "劍冢守護者",
+    "enemies": [
+      "tomb_guardian"
+    ],
+    "bg": "bt_bg_tomb",
+    "exp": 900,
+    "gold": 600,
+    "flee": false
+  },
+  "ch04_swarm": {
+    "id": "ch04_swarm",
+    "name": "蠱蟲湧出",
+    "enemies": [
+      "gu_swarm",
+      "gu_swarm"
+    ],
+    "bg": "bt_bg_cave",
+    "exp": 260,
+    "gold": 80,
+    "flee": true
+  },
+  "ch04_spider": {
+    "id": "ch04_spider",
+    "name": "毒蛛與蠱師",
+    "enemies": [
+      "spider",
+      "gu_master"
+    ],
+    "bg": "bt_bg_cave",
+    "exp": 330,
+    "gold": 110,
+    "flee": true
+  },
+  "ch04_boss": {
+    "id": "ch04_boss",
+    "name": "蠱母",
+    "enemies": [
+      "gu_mother"
+    ],
+    "bg": "bt_bg_cave",
+    "exp": 1200,
+    "gold": 850,
+    "flee": false
+  },
+  "ch05_guards": {
+    "id": "ch05_guards",
+    "name": "血池鬼卒",
+    "enemies": [
+      "soldier",
+      "skeleton"
+    ],
+    "bg": "bt_bg_palace",
+    "exp": 420,
+    "gold": 140,
+    "flee": true
+  },
+  "ch05_boss": {
+    "id": "ch05_boss",
+    "name": "蒼梧",
+    "enemies": [
+      "cangwu"
+    ],
+    "bg": "bt_bg_temple",
+    "exp": 1500,
+    "gold": 1100,
+    "flee": false
+  },
+  "ch05_final_boss": {
+    "id": "ch05_final_boss",
+    "name": "蒼梧・真身",
+    "enemies": [
+      "cangwu_true"
+    ],
+    "bg": "bt_bg_void",
+    "exp": 1500,
+    "gold": 1200,
+    "flee": false
+  }
+}

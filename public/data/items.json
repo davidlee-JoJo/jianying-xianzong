@@ -1,0 +1,445 @@
+{
+  "wound_salve": {
+    "id": "wound_salve",
+    "name": "金創藥",
+    "type": "consumable",
+    "icon": "ico_pt_wound",
+    "price": 20,
+    "desc": "尋常外傷藥，恢復 80 點生命。",
+    "effect": { "hp": 80 }
+  },
+  "qi_pill": {
+    "id": "qi_pill",
+    "name": "回氣丹",
+    "type": "consumable",
+    "icon": "ico_pt_qi",
+    "price": 25,
+    "desc": "恢復 30 點真氣。",
+    "effect": { "qi": 30 }
+  },
+  "antidote": {
+    "id": "antidote",
+    "name": "解毒散",
+    "type": "consumable",
+    "icon": "ico_pt_antidote",
+    "price": 15,
+    "desc": "解除中毒。",
+    "effect": { "cure": ["poison"] }
+  },
+  "revive_incense": {
+    "id": "revive_incense",
+    "name": "還魂香",
+    "type": "consumable",
+    "icon": "ico_pt_revive",
+    "price": 120,
+    "desc": "讓倒下的同伴以四成生命復甦。",
+    "effect": { "revive": 0.4 }
+  },
+  "tea": {
+    "id": "tea",
+    "name": "醒神茶",
+    "type": "consumable",
+    "icon": "ico_pt_tea",
+    "price": 10,
+    "desc": "恢復 15 點真氣。",
+    "effect": { "qi": 15 }
+  },
+  "iron_sword": {
+    "id": "iron_sword",
+    "name": "鐵劍",
+    "type": "weapon",
+    "icon": "ico_wp_iron_sword",
+    "price": 60,
+    "desc": "尋常鐵劍，聊勝於無。",
+    "mod": { "atk": 4 }
+  },
+  "qingfeng": {
+    "id": "qingfeng",
+    "name": "青鋒劍",
+    "type": "weapon",
+    "icon": "ico_wp_qingfeng",
+    "price": 220,
+    "desc": "劍身泛青，鋒利異常。",
+    "mod": { "atk": 11 }
+  },
+  "cloth_robe": {
+    "id": "cloth_robe",
+    "name": "粗布衣",
+    "type": "armor",
+    "icon": "ico_ar_cloth",
+    "price": 40,
+    "desc": "至少能擋風。",
+    "mod": { "def": 3 }
+  },
+  "leather_armor": {
+    "id": "leather_armor",
+    "name": "皮甲",
+    "type": "armor",
+    "icon": "ico_ar_leather",
+    "price": 140,
+    "desc": "鞣製硬皮，護住要害。",
+    "mod": { "def": 9 }
+  },
+  "jade_pendant": {
+    "id": "jade_pendant",
+    "name": "玉珮",
+    "type": "accessory",
+    "icon": "ico_ac_jade",
+    "price": 80,
+    "desc": "溫潤的玉，讓腳步輕盈些。",
+    "mod": { "spd": 2 }
+  },
+  "demon_core": {
+    "id": "demon_core",
+    "name": "妖丹",
+    "type": "material",
+    "icon": "ico_mt_demon_core",
+    "price": 30,
+    "desc": "妖物體內凝結的濁氣結晶。"
+  },
+  "letter": {
+    "id": "letter",
+    "name": "書信",
+    "type": "quest",
+    "icon": "ico_qs_letter",
+    "price": 0,
+    "desc": "村長託付的信。封蠟上印著模糊的劍紋。"
+  },
+  "bronze_key": {
+    "id": "bronze_key",
+    "name": "青銅鑰匙",
+    "type": "quest",
+    "icon": "ico_qs_bronze_key",
+    "price": 0,
+    "desc": "在竹林裡撿到的鑰匙。不知能開什麼。"
+  },
+  "strength_pill": {
+    "id": "strength_pill",
+    "name": "大力丸",
+    "type": "consumable",
+    "icon": "ico_pt_strength",
+    "price": 40,
+    "desc": "藥力猛烈，恢復 120 點生命。",
+    "effect": { "hp": 120 }
+  },
+  "life_pill": {
+    "id": "life_pill",
+    "name": "續命丹",
+    "type": "consumable",
+    "icon": "ico_pt_life",
+    "price": 180,
+    "desc": "讓倒下的同伴以六成生命復甦。",
+    "effect": { "revive": 0.6 }
+  },
+  "guard_pill": {
+    "id": "guard_pill",
+    "name": "龜息丹",
+    "type": "consumable",
+    "icon": "ico_pt_guard",
+    "price": 80,
+    "desc": "斂息凝神，恢復 150 點生命。",
+    "effect": { "hp": 150 }
+  },
+  "calm_powder": {
+    "id": "calm_powder",
+    "name": "清心散",
+    "type": "consumable",
+    "icon": "ico_pt_calm",
+    "price": 30,
+    "desc": "解除麻痺與燃燒。",
+    "effect": { "cure": ["paralyze", "burn"] }
+  },
+  "supreme_pill": {
+    "id": "supreme_pill",
+    "name": "九轉還魂丹",
+    "type": "consumable",
+    "icon": "ico_pt_supreme",
+    "price": 500,
+    "desc": "九轉煉製，讓倒下的同伴以八成生命復甦。",
+    "effect": { "revive": 0.8 }
+  },
+  "duanshui": {
+    "id": "duanshui",
+    "name": "斷水劍",
+    "type": "weapon",
+    "icon": "ico_wp_duanshui",
+    "price": 320,
+    "desc": "劍身如水，斷流無聲。",
+    "mod": { "atk": 16 }
+  },
+  "axe": {
+    "id": "axe",
+    "name": "開山斧",
+    "type": "weapon",
+    "icon": "ico_wp_axe",
+    "price": 420,
+    "desc": "沉重厚實，一斧下去山石俱裂。",
+    "mod": { "atk": 20 }
+  },
+  "chixiao": {
+    "id": "chixiao",
+    "name": "赤霄劍",
+    "type": "weapon",
+    "icon": "ico_wp_chixiao",
+    "price": 600,
+    "desc": "劍冢古劍，劍氣赤如朝霞。",
+    "mod": { "atk": 24 }
+  },
+  "whisk": {
+    "id": "whisk",
+    "name": "拂塵",
+    "type": "weapon",
+    "icon": "ico_wp_whisk",
+    "price": 380,
+    "desc": "道門法器，拂去塵埃也拂去性命。",
+    "mod": { "atk": 18 }
+  },
+  "bow": {
+    "id": "bow",
+    "name": "長弓",
+    "type": "weapon",
+    "icon": "ico_wp_bow",
+    "price": 460,
+    "desc": "射程極遠的硬弓。",
+    "mod": { "atk": 20, "spd": 2 }
+  },
+  "fan": {
+    "id": "fan",
+    "name": "折扇",
+    "type": "weapon",
+    "icon": "ico_wp_fan",
+    "price": 300,
+    "desc": "扇骨藏刃，輕巧靈動。",
+    "mod": { "atk": 14, "spd": 3 }
+  },
+  "flute": {
+    "id": "flute",
+    "name": "玉簫",
+    "type": "weapon",
+    "icon": "ico_wp_flute",
+    "price": 320,
+    "desc": "簫聲清越，能亂人心神。",
+    "mod": { "atk": 12, "spd": 4 }
+  },
+  "heavy_sword": {
+    "id": "heavy_sword",
+    "name": "玄鐵重劍",
+    "type": "weapon",
+    "icon": "ico_wp_heavy",
+    "price": 800,
+    "desc": "重劍無鋒，大巧不工。",
+    "mod": { "atk": 30, "spd": -3 }
+  },
+  "miao_dao": {
+    "id": "miao_dao",
+    "name": "苗刀",
+    "type": "weapon",
+    "icon": "ico_wp_miao_dao",
+    "price": 500,
+    "desc": "苗疆刀客的長刀，刀身微彎。",
+    "mod": { "atk": 22 }
+  },
+  "dagger": {
+    "id": "dagger",
+    "name": "柳葉匕",
+    "type": "weapon",
+    "icon": "ico_wp_dagger",
+    "price": 360,
+    "desc": "薄如柳葉，出手無聲。",
+    "mod": { "atk": 18, "spd": 3 }
+  },
+  "scale_armor": {
+    "id": "scale_armor",
+    "name": "鱗甲",
+    "type": "armor",
+    "icon": "ico_ar_scale",
+    "price": 300,
+    "desc": "以妖獸鱗片編成，輕而堅韌。",
+    "mod": { "def": 14 }
+  },
+  "daoist_robe": {
+    "id": "daoist_robe",
+    "name": "道袍",
+    "type": "armor",
+    "icon": "ico_ar_daoist",
+    "price": 360,
+    "desc": "蜀山道袍，暗藏護身符陣。",
+    "mod": { "def": 16 }
+  },
+  "robe": {
+    "id": "robe",
+    "name": "法衣",
+    "type": "armor",
+    "icon": "ico_ar_robe",
+    "price": 300,
+    "desc": "織有雲紋的法衣。",
+    "mod": { "def": 14 }
+  },
+  "warrobe": {
+    "id": "warrobe",
+    "name": "雲紋戰袍",
+    "type": "armor",
+    "icon": "ico_ar_warrobe",
+    "price": 480,
+    "desc": "繡著雲紋的戰袍，攻守兼備。",
+    "mod": { "def": 18 }
+  },
+  "hedgehog_armor": {
+    "id": "hedgehog_armor",
+    "name": "軟蝟甲",
+    "type": "armor",
+    "icon": "ico_ar_hedgehog",
+    "price": 520,
+    "desc": "柔軟如布，卻能反傷來敵。",
+    "mod": { "def": 20 }
+  },
+  "cloak": {
+    "id": "cloak",
+    "name": "斗篷",
+    "type": "accessory",
+    "icon": "ico_ar_cloak",
+    "price": 150,
+    "desc": "舊斗篷，擋風也擋視線。",
+    "mod": { "spd": 3 }
+  },
+  "hairpin": {
+    "id": "hairpin",
+    "name": "髮簪",
+    "type": "accessory",
+    "icon": "ico_ac_hairpin",
+    "price": 120,
+    "desc": "素雅的木簪，讓人心靜。",
+    "mod": { "spd": 2 }
+  },
+  "beads": {
+    "id": "beads",
+    "name": "念珠",
+    "type": "accessory",
+    "icon": "ico_ac_beads",
+    "price": 220,
+    "desc": "高僧加持過的念珠。",
+    "mod": { "def": 4 }
+  },
+  "tassel": {
+    "id": "tassel",
+    "name": "劍穗",
+    "type": "accessory",
+    "icon": "ico_ac_tassel",
+    "price": 180,
+    "desc": "舊劍穗，握劍時不易脫手。",
+    "mod": { "atk": 3 }
+  },
+  "bell": {
+    "id": "bell",
+    "name": "銀鈴",
+    "type": "accessory",
+    "icon": "ico_ac_bell",
+    "price": 200,
+    "desc": "苗寨的銀鈴，聲響清亮。",
+    "mod": { "spd": 3 }
+  },
+  "dragon_scale": {
+    "id": "dragon_scale",
+    "name": "龍鱗",
+    "type": "material",
+    "icon": "ico_mt_dragon_scale",
+    "price": 120,
+    "desc": "澤主蛟龍的鱗片，泛著水光。"
+  },
+  "lingzhi": {
+    "id": "lingzhi",
+    "name": "靈芝",
+    "type": "material",
+    "icon": "ico_mt_lingzhi",
+    "price": 40,
+    "desc": "澤畔生長的百年靈芝。"
+  },
+  "snake_gall": {
+    "id": "snake_gall",
+    "name": "蛇膽",
+    "type": "material",
+    "icon": "ico_mt_snake_gall",
+    "price": 35,
+    "desc": "水蛇的膽囊，藥性猛烈。"
+  },
+  "cold_iron": {
+    "id": "cold_iron",
+    "name": "寒鐵礦",
+    "type": "material",
+    "icon": "ico_mt_cold_iron",
+    "price": 60,
+    "desc": "劍冢深處的寒鐵，觸手冰涼。"
+  },
+  "he_shou_wu": {
+    "id": "he_shou_wu",
+    "name": "千年何首烏",
+    "type": "material",
+    "icon": "ico_mt_he_shou_wu",
+    "price": 150,
+    "desc": "成形千年的何首烏，藥力驚人。"
+  },
+  "talisman_paper": {
+    "id": "talisman_paper",
+    "name": "符紙",
+    "type": "material",
+    "icon": "ico_mt_talisman_paper",
+    "price": 25,
+    "desc": "蜀山繪製的空白符紙。"
+  },
+  "gu_worm": {
+    "id": "gu_worm",
+    "name": "蠱蟲",
+    "type": "material",
+    "icon": "ico_mt_gu_worm",
+    "price": 50,
+    "desc": "苗疆蠱師培育的毒蟲。"
+  },
+  "blood_jade": {
+    "id": "blood_jade",
+    "name": "血玉",
+    "type": "material",
+    "icon": "ico_mt_blood_jade",
+    "price": 200,
+    "desc": "浸在血池中的玉，溫熱不散。"
+  },
+  "soul_crystal": {
+    "id": "soul_crystal",
+    "name": "魂晶",
+    "type": "material",
+    "icon": "ico_mt_soul_crystal",
+    "price": 300,
+    "desc": "凝結著殘魂的晶石。"
+  },
+  "half_jade": {
+    "id": "half_jade",
+    "name": "半塊玉佩",
+    "type": "quest",
+    "icon": "ico_qs_half_jade",
+    "price": 0,
+    "desc": "斷口平整，像是被劍削開的。"
+  },
+  "map_fragment": {
+    "id": "map_fragment",
+    "name": "地圖殘卷",
+    "type": "quest",
+    "icon": "ico_qs_map",
+    "price": 0,
+    "desc": "記載著百年前封印之戰的殘卷。"
+  },
+  "token": {
+    "id": "token",
+    "name": "苗寨令牌",
+    "type": "quest",
+    "icon": "ico_qs_token",
+    "price": 0,
+    "desc": "苗寨族長的信物。"
+  },
+  "sword_shard": {
+    "id": "sword_shard",
+    "name": "斷劍碎片",
+    "type": "quest",
+    "icon": "ico_qs_sword_shard",
+    "price": 0,
+    "desc": "散落在天裂深處的斷劍碎片。"
+  }
+}

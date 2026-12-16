@@ -1,0 +1,252 @@
+{
+  "ch05_entrance": {
+    "id": "ch05_entrance",
+    "name": "幽冥地宮入口",
+    "chapter": "第五章・天裂",
+    "bg": "bg_ch05_entrance",
+    "spawn": [
+      0.1,
+      0.6
+    ],
+    "enter": { "script": "ch05_enter", "flag": "ch05_entered" },
+    "walk": [
+      {
+        "x": 0.03,
+        "y": 0.36,
+        "w": 0.94,
+        "h": 0.36
+      }
+    ],
+    "exits": [
+      {
+        "x": 0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch04_cave",
+        "label": "回蠱洞",
+        "at": [
+          0.9,
+          0.6
+        ]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch05_blood",
+        "label": "往血池",
+        "at": [
+          0.08,
+          0.6
+        ]
+      }
+    ],
+    "npcs": [
+      {
+        "id": "xuanzhen_entrance",
+        "name": "玄真",
+        "x": 0.32,
+        "y": 0.55,
+        "sprite": "walk_xuanzhen",
+        "script": "ch05_xuanzhen"
+      },
+      {
+        "id": "liuruyan_entrance",
+        "name": "柳如煙",
+        "x": 0.68,
+        "y": 0.52,
+        "sprite": "walk_liuruyan",
+        "script": "ch05_liuruyan"
+      }
+    ],
+    "objects": [
+      {
+        "id": "chest_entrance",
+        "x": 0.82,
+        "y": 0.6,
+        "kind": "chest",
+        "label": "石壁上的暗格",
+        "item": "supreme_pill",
+        "qty": 1,
+        "once": true
+      }
+    ]
+  },
+  "ch05_blood": {
+    "id": "ch05_blood",
+    "name": "血池",
+    "chapter": "第五章・天裂",
+    "bg": "bg_ch05_blood",
+    "spawn": [
+      0.08,
+      0.6
+    ],
+    "walk": [
+      {
+        "x": 0.03,
+        "y": 0.36,
+        "w": 0.94,
+        "h": 0.36
+      }
+    ],
+    "exits": [
+      {
+        "x": 0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch05_entrance",
+        "label": "回入口",
+        "at": [
+          0.9,
+          0.6
+        ]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch05_throne",
+        "label": "往王座廳",
+        "at": [
+          0.08,
+          0.6
+        ]
+      }
+    ],
+    "npcs": [],
+    "objects": [
+      {
+        "id": "blood_fight",
+        "x": 0.42,
+        "y": 0.52,
+        "kind": "point",
+        "label": "血池中央",
+        "script": "ch05_blood_fight",
+        "hideIf": "ch05_blood_clear"
+      },
+      {
+        "id": "blood_wander",
+        "x": 0.6,
+        "y": 0.58,
+        "kind": "point",
+        "label": "白骨浮沉",
+        "script": "ch05_grind_blood"
+      },
+      {
+        "id": "chest_blood",
+        "x": 0.78,
+        "y": 0.6,
+        "kind": "chest",
+        "label": "血池邊的石盒",
+        "item": "blood_jade",
+        "qty": 1,
+        "once": true
+      }
+    ]
+  },
+  "ch05_throne": {
+    "id": "ch05_throne",
+    "name": "王座廳",
+    "chapter": "第五章・天裂",
+    "bg": "bg_ch05_throne",
+    "spawn": [
+      0.5,
+      0.66
+    ],
+    "walk": [
+      {
+        "x": 0.05,
+        "y": 0.38,
+        "w": 0.9,
+        "h": 0.32
+      }
+    ],
+    "exits": [
+      {
+        "x": 0.46,
+        "y": 0.68,
+        "w": 0.08,
+        "h": 0.04,
+        "to": "ch05_blood",
+        "label": "回血池",
+        "at": [
+          0.5,
+          0.62
+        ]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch05_final",
+        "label": "往天裂",
+        "at": [
+          0.08,
+          0.6
+        ],
+        "needFlag": "ch05_cangwu_down"
+      }
+    ],
+    "npcs": [],
+    "objects": [
+      {
+        "id": "cangwu_point",
+        "x": 0.66,
+        "y": 0.52,
+        "kind": "point",
+        "label": "王座上的身影",
+        "script": "ch05_cangwu",
+        "hideIf": "ch05_cangwu_down"
+      }
+    ]
+  },
+  "ch05_final": {
+    "id": "ch05_final",
+    "name": "天裂・最終戰場",
+    "chapter": "第五章・天裂",
+    "bg": "bg_ch05_final",
+    "spawn": [
+      0.08,
+      0.6
+    ],
+    "walk": [
+      {
+        "x": 0.03,
+        "y": 0.36,
+        "w": 0.94,
+        "h": 0.36
+      }
+    ],
+    "exits": [
+      {
+        "x": 0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch05_throne",
+        "label": "回王座廳",
+        "at": [
+          0.9,
+          0.6
+        ]
+      }
+    ],
+    "npcs": [],
+    "objects": [
+      {
+        "id": "final_boss",
+        "x": 0.84,
+        "y": 0.5,
+        "kind": "point",
+        "label": "天裂之處",
+        "script": "ch05_final_boss",
+        "hideIf": "ch05_clear"
+      }
+    ]
+  }
+}

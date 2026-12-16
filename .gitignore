@@ -1,0 +1,11 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+backup/
+dist/
+.vite/
+*.tsbuildinfo
+.env
+.env.*
+public/assets/_src/

@@ -1,0 +1,267 @@
+{
+  "ch02_dock": {
+    "id": "ch02_dock",
+    "name": "雲夢澤・渡口",
+    "chapter": "第二章・雲夢澤",
+    "bg": "bg_ch02_dock",
+    "spawn": [0.12, 0.6],
+    "walk": [{ "x": 0.03, "y": 0.38, "w": 0.94, "h": 0.32 }],
+    "enter": { "script": "ch02_enter", "flag": "ch02_entered" },
+    "exits": [
+      {
+        "x": 0.0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch01_village",
+        "label": "回青石村",
+        "at": [0.9, 0.6]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch02_reed",
+        "label": "蘆葦迷宮",
+        "at": [0.08, 0.6]
+      }
+    ],
+    "npcs": [
+      {
+        "id": "suwan",
+        "name": "蘇綰",
+        "x": 0.35,
+        "y": 0.55,
+        "sprite": "walk_suwan",
+        "script": "ch02_suwan"
+      },
+      {
+        "id": "merchant",
+        "name": "神秘商人",
+        "x": 0.68,
+        "y": 0.52,
+        "sprite": "walk_merchant",
+        "script": "ch02_merchant"
+      }
+    ],
+    "objects": [
+      {
+        "id": "chest_dock",
+        "x": 0.8,
+        "y": 0.6,
+        "kind": "chest",
+        "label": "船邊的木箱",
+        "item": "strength_pill",
+        "qty": 1,
+        "once": true
+      }
+    ]
+  },
+  "ch02_reed": {
+    "id": "ch02_reed",
+    "name": "蘆葦迷宮",
+    "chapter": "第二章・雲夢澤",
+    "bg": "bg_ch02_reed",
+    "spawn": [0.08, 0.6],
+    "walk": [{ "x": 0.03, "y": 0.36, "w": 0.94, "h": 0.36 }],
+    "exits": [
+      {
+        "x": 0.0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch02_dock",
+        "label": "回渡口",
+        "at": [0.9, 0.6]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch02_town",
+        "label": "往水鄉",
+        "at": [0.08, 0.6]
+      }
+    ],
+    "npcs": [],
+    "objects": [
+      {
+        "id": "chest_reed",
+        "x": 0.24,
+        "y": 0.55,
+        "kind": "chest",
+        "label": "蘆葦叢裡的包袱",
+        "item": "scale_armor",
+        "qty": 1,
+        "once": true
+      },
+      {
+        "id": "reed_fight",
+        "x": 0.48,
+        "y": 0.52,
+        "kind": "point",
+        "label": "蘆葦深處",
+        "script": "ch02_reed_fight",
+        "hideIf": "ch02_reed_clear"
+      },
+      {
+        "id": "reed_wander",
+        "x": 0.62,
+        "y": 0.58,
+        "kind": "point",
+        "label": "蘆葦騷動",
+        "script": "ch02_grind_reed"
+      },
+      {
+        "id": "boss_point",
+        "x": 0.84,
+        "y": 0.5,
+        "kind": "point",
+        "label": "濃霧深處",
+        "script": "ch02_boss",
+        "hideIf": "ch02_clear"
+      }
+    ]
+  },
+  "ch02_town": {
+    "id": "ch02_town",
+    "name": "水鄉街道",
+    "chapter": "第二章・雲夢澤",
+    "bg": "bg_ch02_town",
+    "spawn": [0.08, 0.6],
+    "walk": [{ "x": 0.03, "y": 0.36, "w": 0.94, "h": 0.36 }],
+    "exits": [
+      {
+        "x": 0.0,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch02_reed",
+        "label": "回蘆葦迷宮",
+        "at": [0.9, 0.6]
+      },
+      {
+        "x": 0.46,
+        "y": 0.36,
+        "w": 0.08,
+        "h": 0.06,
+        "to": "ch02_inn",
+        "label": "臨水客棧",
+        "at": [0.5, 0.66]
+      },
+      {
+        "x": 0.95,
+        "y": 0.42,
+        "w": 0.05,
+        "h": 0.24,
+        "to": "ch03_gate",
+        "label": "往蜀山",
+        "at": [0.08, 0.6],
+        "needFlag": "ch02_clear"
+      }
+    ],
+    "npcs": [
+      {
+        "id": "tieniu",
+        "name": "鐵牛",
+        "x": 0.32,
+        "y": 0.55,
+        "sprite": "walk_tieniu",
+        "script": "ch02_tieniu"
+      },
+      {
+        "id": "drunk",
+        "name": "醉漢",
+        "x": 0.7,
+        "y": 0.52,
+        "sprite": "walk_drunk",
+        "script": "ch02_drunk"
+      }
+    ],
+    "objects": [
+      {
+        "id": "chest_town",
+        "x": 0.2,
+        "y": 0.6,
+        "kind": "chest",
+        "label": "屋簷下的木箱",
+        "item": "cloak",
+        "qty": 1,
+        "once": true
+      }
+    ]
+  },
+  "ch02_inn": {
+    "id": "ch02_inn",
+    "name": "臨水客棧",
+    "chapter": "第二章・雲夢澤",
+    "bg": "bg_ch02_inn",
+    "spawn": [0.5, 0.66],
+    "walk": [{ "x": 0.1, "y": 0.4, "w": 0.8, "h": 0.3 }],
+    "exits": [
+      {
+        "x": 0.46,
+        "y": 0.68,
+        "w": 0.08,
+        "h": 0.04,
+        "to": "ch02_town",
+        "label": "回街道",
+        "at": [0.5, 0.62]
+      },
+      {
+        "x": 0.46,
+        "y": 0.38,
+        "w": 0.08,
+        "h": 0.05,
+        "to": "ch02_inn_room",
+        "label": "上樓",
+        "at": [0.5, 0.66]
+      }
+    ],
+    "npcs": [
+      {
+        "id": "innkeeper",
+        "name": "客棧掌櫃",
+        "x": 0.35,
+        "y": 0.55,
+        "sprite": "walk_innkeeper",
+        "script": "ch02_inn"
+      }
+    ],
+    "objects": []
+  },
+  "ch02_inn_room": {
+    "id": "ch02_inn_room",
+    "name": "客棧客房",
+    "chapter": "第二章・雲夢澤",
+    "bg": "bg_ch02_inn_room",
+    "spawn": [0.5, 0.66],
+    "walk": [{ "x": 0.2, "y": 0.4, "w": 0.6, "h": 0.3 }],
+    "exits": [
+      {
+        "x": 0.46,
+        "y": 0.68,
+        "w": 0.08,
+        "h": 0.04,
+        "to": "ch02_inn",
+        "label": "下樓",
+        "at": [0.5, 0.62]
+      }
+    ],
+    "npcs": [],
+    "objects": [
+      {
+        "id": "chest_room",
+        "x": 0.7,
+        "y": 0.55,
+        "kind": "chest",
+        "label": "床邊的行囊",
+        "item": "revive_incense",
+        "qty": 1,
+        "once": true
+      }
+    ]
+  }
+}

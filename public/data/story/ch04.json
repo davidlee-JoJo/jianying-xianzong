@@ -1,0 +1,178 @@
+{
+  "labels": {
+    "ch04_enter": [
+      { "t": "card", "id": "ui_chapter_04", "title": "第四章", "sub": "苗疆蠱禍" },
+      { "t": "end" }
+    ],
+
+    "ch04_chief": [
+      { "t": "if", "flag": "ch04_joined", "then": "ch04_chief_after", "else": "ch04_chief_first" }
+    ],
+
+    "ch04_chief_first": [
+      { "t": "say", "text": "苗寨廣場上燃著火把。族長臉色鐵青，阿蠻在一旁哭。", "narr": true },
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "你們來晚了。蠱母抓走了那位白衣姑娘。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_sad", "text": "蘇綰？！" },
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "蠱母要用她的血，解開百年前的封印。祭壇已經開始了。" },
+      { "t": "say", "text": "一個黑衣女子從屋簷上落下，落地時沒有聲音。", "narr": true },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "蠱母的老巢在蠱洞。我帶路，你們負責打。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你是誰？為什麼幫我們？" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "我欠蘇綰一條命。就這麼簡單。" },
+      { "t": "leave", "id": "suwan" },
+      { "t": "join", "id": "liuruyan", "level": 8 },
+      { "t": "flag", "name": "ch04_joined" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "祭壇在東邊。動作快，蠱母不等人的。" },
+      { "t": "end" }
+    ],
+
+    "ch04_chief_after": [
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "祭壇往東，蠱洞在祭壇之後。小心蠱蟲。" },
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "寨裡的行商還沒走，缺什麼就跟他換。" },
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "先喝碗藥湯，歇口氣。" },
+      { "t": "heal" },
+      { "t": "shop", "id": "ch04_miao" },
+      { "t": "end" }
+    ],
+
+    "ch04_girl": [
+      { "t": "if", "flag": "ch04_girl_gift", "then": "ch04_girl_after", "else": "ch04_girl_first" }
+    ],
+
+    "ch04_girl_first": [
+      { "t": "say", "who": "阿蠻", "portrait": "por_npc_miao_girl", "text": "大哥哥，蘇姐姐是好人……你一定要救她。" },
+      { "t": "say", "who": "阿蠻", "portrait": "por_npc_miao_girl", "text": "這是阿爹留的續命丹。娘說，快死的時候吃一顆。" },
+      { "t": "give", "item": "life_pill", "qty": 2 },
+      { "t": "flag", "name": "ch04_girl_gift" },
+      { "t": "say", "who": "阿蠻", "portrait": "por_npc_miao_girl", "text": "蠱母怕火。柳姐姐的毒，對她沒用。" },
+      { "t": "end" }
+    ],
+
+    "ch04_girl_after": [
+      { "t": "say", "who": "阿蠻", "portrait": "por_npc_miao_girl", "text": "祭壇在東邊。阿蠻在這裡等你們回來。" },
+      { "t": "end" }
+    ],
+
+    "ch04_altar": [
+      { "t": "if", "flag": "ch04_altar_seen", "then": "ch04_altar_after", "else": "ch04_altar_first" }
+    ],
+
+    "ch04_altar_first": [
+      { "t": "cg", "id": "cg_ch04_altar", "caption": "祭壇中央，蠱陣已經開始轉動。" },
+      { "t": "say", "text": "祭壇中央畫著巨大的蠱陣。蘇綰被綁在陣眼，臉色蒼白。", "narr": true },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "別衝動。陣還沒完成，硬闖會觸發蠱蟲。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_sad", "text": "那怎麼辦？" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "先拆陣眼。看到那些爬來爬去的蟲了嗎？" },
+      { "t": "flag", "name": "ch04_altar_seen" },
+      { "t": "say", "text": "你握緊劍，走向祭壇中央。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch04_altar_after": [
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "陣眼在祭壇中央。清掉蠱蟲，才能進蠱洞。" },
+      { "t": "end" }
+    ],
+
+    "ch04_altar_fight": [
+      { "t": "say", "text": "腳下的石板忽然裂開，黑壓壓的蠱蟲湧了出來。", "narr": true },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "別讓牠們近身！" },
+      { "t": "battle", "id": "ch04_swarm", "win": "ch04_altar_win", "lose": "ch04_altar_lose" }
+    ],
+
+    "ch04_altar_win": [
+      { "t": "say", "text": "蠱蟲化為黑灰。祭壇的陣法黯淡下去。", "narr": true },
+      { "t": "flag", "name": "ch04_altar_clear" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "蠱洞在祭壇後面。蠱母就在最深處。" },
+      { "t": "end" }
+    ],
+
+    "ch04_altar_lose": [
+      { "t": "say", "text": "蠱蟲爬上你的手臂。你眼前一黑。", "narr": true },
+      { "t": "fade", "ms": 900 },
+      { "t": "say", "text": "醒來時，你躺在苗寨的竹樓裡。阿蠻正在換藥。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch04_cave_fight": [
+      { "t": "say", "text": "蠱洞深處掛滿了蛛網。黑暗中，八隻眼睛亮了起來。", "narr": true },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "毒蛛。別被牠的絲纏住。" },
+      { "t": "battle", "id": "ch04_spider", "win": "ch04_cave_win", "lose": "ch04_cave_lose" }
+    ],
+
+    "ch04_cave_win": [
+      { "t": "say", "text": "毒蛛倒下。洞穴更深處，傳來女人的笑聲。", "narr": true },
+      { "t": "flag", "name": "ch04_cave_clear" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "找到她了。" },
+      { "t": "end" }
+    ],
+
+    "ch04_cave_lose": [
+      { "t": "say", "text": "蛛絲纏住你的手腳。你聽見柳如煙在遠處罵了一句。", "narr": true },
+      { "t": "fade", "ms": 900 },
+      { "t": "say", "text": "再醒來時，你躺在祭壇邊。柳如煙靠在牆上，身上都是血。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch04_grind_cave": [
+      { "t": "say", "text": "牆縫裡傳出細碎的爬動聲。黑壓壓的蠱蟲湧了出來。", "narr": true },
+      { "t": "battle", "id": "ch04_swarm", "win": "ch04_grind_win", "lose": "ch04_grind_lose" }
+    ],
+
+    "ch04_grind_win": [
+      { "t": "say", "text": "蠱蟲化為黑灰。洞裡暫時安靜下來。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch04_grind_lose": [
+      { "t": "say", "text": "你踩著滿地蟲殼退回洞口，身上多了幾道細小的傷口。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch04_boss": [
+      { "t": "if", "flag": "ch04_cave_clear", "then": "ch04_boss_ready", "else": "ch04_boss_warn" }
+    ],
+
+    "ch04_boss_ready": [
+      { "t": "if", "flag": "ch04_joined", "then": "ch04_boss_first", "else": "ch04_boss_need_liuruyan" }
+    ],
+
+    "ch04_boss_need_liuruyan": [
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "蠱母太強了。先回苗寨找族長，問清楚柳如煙的下落。" },
+      { "t": "end" }
+    ],
+
+    "ch04_boss_warn": [
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "先清掉洞裡的毒蛛。否則她會從背後下手。" },
+      { "t": "end" }
+    ],
+
+    "ch04_boss_first": [
+      { "t": "say", "text": "洞穴盡頭，一個由無數蠱蟲組成的女人緩緩站起。", "narr": true },
+      { "t": "say", "who": "蠱母", "portrait": "por_npc_miao_chief", "text": "百年前，你們把我封在地底。現在，該輪到我了。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "雲澈……別管我……快走……" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我來帶妳回去。" },
+      { "t": "battle", "id": "ch04_boss", "win": "ch04_boss_win", "lose": "ch04_boss_lose" }
+    ],
+
+    "ch04_boss_win": [
+      { "t": "say", "text": "蠱母的身體崩解成漫天黑蟲，又一片片落下。", "narr": true },
+      { "t": "say", "text": "你割斷蘇綰身上的繩子。她的手很冷，但還在發抖。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "你……怎麼這麼慢。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "路上有點堵。" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "行了，別在我面前演。蠱母死了，封印也撐不了多久。" },
+      { "t": "leave", "id": "liuruyan" },
+      { "t": "join", "id": "suwan", "level": 9 },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "我還有自己的帳要算。天裂的時候，我會再出現。" },
+      { "t": "give", "item": "gu_worm", "qty": 2 },
+      { "t": "flag", "name": "ch04_clear" },
+      { "t": "say", "text": "蠱洞東側，一條向下的石階通往幽冥地宮。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch04_boss_lose": [
+      { "t": "say", "text": "黑蟲遮住了視線。你最後看見的，是蘇綰閉上的眼睛。", "narr": true },
+      { "t": "fade", "ms": 900 },
+      { "t": "say", "text": "醒來時，你躺在苗寨廣場。族長說，蠱母帶著蘇綰退回了洞底。", "narr": true },
+      { "t": "end" }
+    ]
+  }
+}

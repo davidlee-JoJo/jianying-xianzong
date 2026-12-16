@@ -1,0 +1,207 @@
+{
+  "labels": {
+    "ch02_enter": [
+      { "t": "card", "id": "ui_chapter_02", "title": "第二章", "sub": "雲夢澤" },
+      { "t": "cg", "id": "cg_ch02_boat", "caption": "一葉扁舟，載著兩個不該同路的人。" },
+      { "t": "end" }
+    ],
+
+    "ch02_suwan": [
+      { "t": "if", "flag": "suwan_joined", "then": "ch02_suwan_after", "else": "ch02_suwan_first" }
+    ],
+
+    "ch02_suwan_first": [
+      { "t": "say", "text": "雲夢澤的霧，比青石村更濃。水面上浮著一層細細的白氣。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "你就是從青石村來的人？村長的信，我看到了。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你是……蜀山的人？" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_smile", "text": "不是。我只是個四處行醫的藥師。不過，這片水澤最近不太平。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "澤裡的水鬼開始上岸，蘆葦裡還有東西在吃人。我一個人，撐不了太久。" },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "我幫你。", "goto": "ch02_suwan_yes", "setFlag": "suwan_joined" },
+          { "text": "我先四處看看。", "goto": "ch02_suwan_no" }
+        ]
+      }
+    ],
+
+    "ch02_suwan_yes": [
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_shy", "text": "……謝謝。我叫蘇綰。接下來，請多指教。" },
+      { "t": "join", "id": "suwan", "level": 3 },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "往東是蘆葦迷宮。澤主蛟龍就在最深處。牠怕土屬性的術法。" },
+      { "t": "say", "text": "蘇綰把一枚小小的藥囊塞進你手裡。", "narr": true },
+      { "t": "give", "item": "qi_pill", "qty": 2 },
+      { "t": "end" }
+    ],
+
+    "ch02_suwan_no": [
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "也好。想清楚了，再來渡口找我。" },
+      { "t": "end" }
+    ],
+
+    "ch02_suwan_after": [
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "蘆葦迷宮往東。水鬼怕火，蘆葦妖怕金。別硬撐。" },
+      { "t": "end" }
+    ],
+
+    "ch02_merchant": [
+      { "t": "if", "flag": "ch02_merchant_gift", "then": "ch02_merchant_after", "else": "ch02_merchant_first" }
+    ],
+
+    "ch02_merchant_first": [
+      { "t": "say", "who": "神秘商人", "portrait": "por_npc_merchant", "text": "小兄弟，買藥嗎？不買也沒關係，我這人最喜歡送人東西。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……你有這麼好心？" },
+      { "t": "say", "who": "神秘商人", "portrait": "por_npc_merchant", "text": "當然不是。你活著回來，我才好做下一筆生意。" },
+      { "t": "give", "item": "strength_pill", "qty": 2 },
+      { "t": "flag", "name": "ch02_merchant_gift" },
+      { "t": "say", "who": "神秘商人", "portrait": "por_npc_merchant", "text": "澤主蛟龍是水屬。土剋水，找個扛得住的大個子吧。" },
+      { "t": "shop", "id": "ch02_merchant" },
+      { "t": "end" }
+    ],
+
+    "ch02_merchant_after": [
+      { "t": "say", "who": "神秘商人", "portrait": "por_npc_merchant", "text": "水鄉的客棧裡有個大個子，正為難呢。" },
+      { "t": "shop", "id": "ch02_merchant" },
+      { "t": "end" }
+    ],
+
+    "ch02_tieniu": [
+      { "t": "if", "flag": "tieniu_joined", "then": "ch02_tieniu_after", "else": "ch02_tieniu_first" }
+    ],
+
+    "ch02_tieniu_first": [
+      { "t": "say", "text": "客棧門口，一個鐵塔般的大漢正被幾個潑皮圍著。", "narr": true },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_angry", "text": "俺說了，俺沒錢！再過來，俺可不客氣了！" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "幾位，欺負一個老實人，不太好吧。" },
+      { "t": "say", "text": "潑皮看了看你腰間的劍，罵了幾句，散了。", "narr": true },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_laugh", "text": "好兄弟！俺叫鐵牛。你這是要去蘆葦迷宮？帶上俺！" },
+      { "t": "join", "id": "tieniu", "level": 3 },
+      { "t": "flag", "name": "tieniu_joined" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺力氣大，皮也厚。水裡那條長蟲，交給俺來擋！" },
+      { "t": "end" }
+    ],
+
+    "ch02_tieniu_after": [
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "走！俺已經等不及了！" },
+      { "t": "end" }
+    ],
+
+    "ch02_drunk": [
+      { "t": "say", "who": "醉漢", "portrait": "por_npc_drunk", "text": "嗝……年輕人，別去蘆葦深處。那條蛟龍……會學人說話。" },
+      { "t": "say", "who": "醉漢", "portrait": "por_npc_drunk", "text": "牠上一回開口，說的是『下一個』。你說，下一個是誰？" },
+      { "t": "say", "text": "醉漢說完，伏在桌上睡著了。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_inn": [
+      { "t": "if", "flag": "ch02_inn_gift", "then": "ch02_inn_after", "else": "ch02_inn_first" }
+    ],
+
+    "ch02_inn_first": [
+      { "t": "say", "who": "客棧掌櫃", "portrait": "por_npc_innkeeper", "text": "客官，住店還是打尖？……看你這身打扮，是要去蘆葦迷宮吧。" },
+      { "t": "say", "who": "客棧掌櫃", "portrait": "por_npc_innkeeper", "text": "這瓶金創藥拿著。活著回來，再結帳。" },
+      { "t": "give", "item": "wound_salve", "qty": 3 },
+      { "t": "flag", "name": "ch02_inn_gift" },
+      { "t": "say", "who": "客棧掌櫃", "portrait": "por_npc_innkeeper", "text": "二樓客房可以歇腳。樓梯在裡頭。" },
+      { "t": "say", "who": "客棧掌櫃", "portrait": "por_npc_innkeeper", "text": "先歇一歇吧。熱水在樓上。" },
+      { "t": "heal" },
+      { "t": "shop", "id": "ch02_innkeeper" },
+      { "t": "end" }
+    ],
+
+    "ch02_inn_after": [
+      { "t": "say", "who": "客棧掌櫃", "portrait": "por_npc_innkeeper", "text": "樓上客房空著，隨時可以上去。" },
+      { "t": "heal" },
+      { "t": "shop", "id": "ch02_innkeeper" },
+      { "t": "end" }
+    ],
+
+    "ch02_reed_fight": [
+      { "t": "say", "text": "蘆葦忽然向兩旁分開。水裡伸出幾隻蒼白的手。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "是水鬼！別讓牠們靠近水邊！" },
+      { "t": "battle", "id": "ch02_reed", "win": "ch02_reed_win", "lose": "ch02_reed_lose" }
+    ],
+
+    "ch02_reed_win": [
+      { "t": "say", "text": "水鬼沉回澤底。蘆葦重新合攏，像什麼都沒發生。", "narr": true },
+      { "t": "flag", "name": "ch02_reed_clear" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "牠們不是野獸……是被什麼東西驅使的。" },
+      { "t": "end" }
+    ],
+
+    "ch02_reed_lose": [
+      { "t": "say", "text": "你被水鬼拖進蘆葦叢。最後看見的，是蘇綰伸過來的手。", "narr": true },
+      { "t": "fade", "ms": 900 },
+      { "t": "say", "text": "再醒來時，你躺在客棧客房裡。窗外天已經黑了。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_grind_reed": [
+      { "t": "say", "text": "蘆葦叢裡又有了動靜。水面浮起一層白氣。", "narr": true },
+      { "t": "battle", "id": "ch02_reed", "win": "ch02_grind_win", "lose": "ch02_grind_lose" }
+    ],
+
+    "ch02_grind_win": [
+      { "t": "say", "text": "水鬼沉回澤底。蘆葦重新合攏。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_grind_lose": [
+      { "t": "say", "text": "你被水氣嗆得連連後退，好不容易才爬回岸上。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_boss": [
+      { "t": "if", "flag": "ch02_reed_clear", "then": "ch02_boss_ready", "else": "ch02_boss_warn" }
+    ],
+
+    "ch02_boss_ready": [
+      { "t": "if", "flag": "suwan_joined", "then": "ch02_boss_ready2", "else": "ch02_boss_need_suwan" }
+    ],
+
+    "ch02_boss_ready2": [
+      { "t": "if", "flag": "tieniu_joined", "then": "ch02_boss_first", "else": "ch02_boss_need_tieniu" }
+    ],
+
+    "ch02_boss_need_suwan": [
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "渡口那位藥師……先去找她吧。水裡的東西，不好對付。" },
+      { "t": "end" }
+    ],
+
+    "ch02_boss_need_tieniu": [
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "客棧那個大個子力氣大。先找他一起來。" },
+      { "t": "end" }
+    ],
+
+    "ch02_boss_warn": [
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "先清掉蘆葦裡的水鬼。否則我們會被前後夾擊。" },
+      { "t": "end" }
+    ],
+
+    "ch02_boss_first": [
+      { "t": "say", "text": "霧散開。水面下，一雙金色的眼睛緩緩睜開。", "narr": true },
+      { "t": "say", "who": "澤主蛟龍", "portrait": "por_cangwu_human", "text": "……又來了。帶著劍的，總是這麼年輕。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你會說話？" },
+      { "t": "say", "who": "澤主蛟龍", "portrait": "por_cangwu_human", "text": "會說話的，從來不只是人。" },
+      { "t": "battle", "id": "ch02_boss", "win": "ch02_boss_win", "lose": "ch02_boss_lose" }
+    ],
+
+    "ch02_boss_win": [
+      { "t": "say", "text": "蛟龍沉入水底。霧氣像退潮一樣散去。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "牠的鱗片上……有同樣的劍紋。和村長信上的封蠟一樣。" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺不懂那些。但俺知道，這事還沒完。" },
+      { "t": "give", "item": "dragon_scale", "qty": 1 },
+      { "t": "flag", "name": "ch02_clear" },
+      { "t": "say", "text": "水鄉東邊的山道，通往蜀山。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "去蜀山吧。掌門應該知道些什麼。" },
+      { "t": "end" }
+    ],
+
+    "ch02_boss_lose": [
+      { "t": "say", "text": "水面翻湧。你被巨浪拍上岸，眼前一黑。", "narr": true },
+      { "t": "fade", "ms": 900 },
+      { "t": "say", "text": "醒來時，你躺在客棧客房裡。蘇綰坐在床邊，沒有說話。", "narr": true },
+      { "t": "end" }
+    ]
+  }
+}

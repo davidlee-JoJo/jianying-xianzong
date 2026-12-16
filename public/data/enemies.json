@@ -1,0 +1,517 @@
+{
+  "wolf": {
+    "id": "wolf",
+    "name": "野狼",
+    "hp": 70,
+    "atk": 16,
+    "def": 8,
+    "spd": 16,
+    "element": "wood",
+    "exp": 14,
+    "gold": 6,
+    "sprite": "enemy_wolf",
+    "scale": 1,
+    "skills": [
+      "bite"
+    ],
+    "drops": [
+      {
+        "item": "demon_core",
+        "chance": 0.25
+      }
+    ]
+  },
+  "boar": {
+    "id": "boar",
+    "name": "山豬妖",
+    "hp": 115,
+    "atk": 20,
+    "def": 14,
+    "spd": 9,
+    "element": "earth",
+    "exp": 22,
+    "gold": 10,
+    "sprite": "enemy_boar",
+    "scale": 1.15,
+    "skills": [
+      "bite"
+    ],
+    "drops": [
+      {
+        "item": "demon_core",
+        "chance": 0.35
+      }
+    ]
+  },
+  "wisp": {
+    "id": "wisp",
+    "name": "鬼火",
+    "hp": 55,
+    "atk": 19,
+    "def": 6,
+    "spd": 22,
+    "element": "fire",
+    "exp": 16,
+    "gold": 8,
+    "sprite": "enemy_wisp",
+    "scale": 0.9,
+    "skills": [
+      "fire_talisman"
+    ],
+    "drops": [
+      {
+        "item": "demon_core",
+        "chance": 0.3
+      }
+    ]
+  },
+  "wolf_king": {
+    "id": "wolf_king",
+    "name": "妖狼王",
+    "hp": 360,
+    "atk": 25,
+    "def": 16,
+    "spd": 18,
+    "element": "wood",
+    "exp": 140,
+    "gold": 90,
+    "sprite": "boss_wolf_king",
+    "scale": 1.55,
+    "skills": [
+      "king_claw",
+      "king_roar",
+      "howl"
+    ],
+    "boss": true,
+    "drops": [
+      {
+        "item": "demon_core",
+        "chance": 1
+      }
+    ]
+  },
+  "drowned": {
+    "id": "drowned",
+    "name": "水鬼",
+    "hp": 270,
+    "atk": 38,
+    "def": 12,
+    "spd": 16,
+    "element": "water",
+    "exp": 28,
+    "gold": 12,
+    "sprite": "enemy_drowned",
+    "scale": 1,
+    "skills": [
+      "ice"
+    ],
+    "drops": [
+      {
+        "item": "snake_gall",
+        "chance": 0.3
+      },
+      {
+        "item": "lingzhi",
+        "chance": 0.2
+      }
+    ]
+  },
+  "reed": {
+    "id": "reed",
+    "name": "蘆葦妖",
+    "hp": 230,
+    "atk": 36,
+    "def": 10,
+    "spd": 18,
+    "element": "wood",
+    "exp": 24,
+    "gold": 10,
+    "sprite": "enemy_reed",
+    "scale": 1,
+    "skills": [
+      "vine_whip"
+    ],
+    "drops": [
+      {
+        "item": "lingzhi",
+        "chance": 0.35
+      }
+    ]
+  },
+  "dragon": {
+    "id": "dragon",
+    "name": "澤主蛟龍",
+    "hp": 1800,
+    "atk": 48,
+    "def": 20,
+    "spd": 18,
+    "element": "water",
+    "exp": 260,
+    "gold": 180,
+    "sprite": "boss_dragon",
+    "scale": 1.6,
+    "skills": [
+      "dragon_breath",
+      "tide",
+      "king_roar"
+    ],
+    "boss": true,
+    "drops": [
+      {
+        "item": "dragon_scale",
+        "chance": 1
+      }
+    ]
+  },
+  "golem": {
+    "id": "golem",
+    "name": "石傀儡",
+    "hp": 260,
+    "atk": 30,
+    "def": 28,
+    "spd": 8,
+    "element": "earth",
+    "exp": 55,
+    "gold": 20,
+    "sprite": "enemy_golem",
+    "scale": 1.1,
+    "skills": [
+      "heavy_smash",
+      "shield"
+    ],
+    "drops": [
+      {
+        "item": "cold_iron",
+        "chance": 0.35
+      }
+    ]
+  },
+  "sword_spirit": {
+    "id": "sword_spirit",
+    "name": "劍靈",
+    "hp": 1150,
+    "atk": 66,
+    "def": 16,
+    "spd": 26,
+    "element": "metal",
+    "exp": 60,
+    "gold": 22,
+    "sprite": "enemy_sword_spirit",
+    "scale": 1,
+    "skills": [
+      "yujian",
+      "pokong"
+    ],
+    "drops": [
+      {
+        "item": "cold_iron",
+        "chance": 0.4
+      }
+    ]
+  },
+  "phantom": {
+    "id": "phantom",
+    "name": "幻影",
+    "hp": 1050,
+    "atk": 64,
+    "def": 14,
+    "spd": 30,
+    "element": "none",
+    "exp": 58,
+    "gold": 20,
+    "sprite": "enemy_phantom",
+    "scale": 1,
+    "skills": [
+      "wind_step",
+      "dagger_flurry"
+    ],
+    "drops": [
+      {
+        "item": "talisman_paper",
+        "chance": 0.3
+      }
+    ]
+  },
+  "tomb_guardian": {
+    "id": "tomb_guardian",
+    "name": "劍冢守護者",
+    "hp": 3200,
+    "atk": 56,
+    "def": 26,
+    "spd": 20,
+    "element": "metal",
+    "exp": 420,
+    "gold": 300,
+    "sprite": "boss_tomb_guardian",
+    "scale": 1.7,
+    "skills": [
+      "tiangang",
+      "meteor",
+      "shield"
+    ],
+    "boss": true,
+    "drops": [
+      {
+        "item": "cold_iron",
+        "chance": 1
+      },
+      {
+        "item": "he_shou_wu",
+        "chance": 0.3
+      }
+    ]
+  },
+  "gu_swarm": {
+    "id": "gu_swarm",
+    "name": "蠱蟲群",
+    "hp": 1000,
+    "atk": 70,
+    "def": 16,
+    "spd": 30,
+    "element": "wood",
+    "exp": 70,
+    "gold": 24,
+    "sprite": "enemy_gu_swarm",
+    "scale": 1,
+    "skills": [
+      "poison_mist"
+    ],
+    "drops": [
+      {
+        "item": "gu_worm",
+        "chance": 0.4
+      }
+    ]
+  },
+  "spider": {
+    "id": "spider",
+    "name": "毒蛛",
+    "hp": 1000,
+    "atk": 64,
+    "def": 18,
+    "spd": 22,
+    "element": "wood",
+    "exp": 72,
+    "gold": 26,
+    "sprite": "enemy_spider",
+    "scale": 1.1,
+    "skills": [
+      "poison_mist",
+      "bite"
+    ],
+    "drops": [
+      {
+        "item": "gu_worm",
+        "chance": 0.3
+      },
+      {
+        "item": "snake_gall",
+        "chance": 0.3
+      }
+    ]
+  },
+  "gu_master": {
+    "id": "gu_master",
+    "name": "蠱師",
+    "hp": 1440,
+    "atk": 70,
+    "def": 20,
+    "spd": 20,
+    "element": "wood",
+    "exp": 110,
+    "gold": 50,
+    "sprite": "enemy_gu_master",
+    "scale": 1,
+    "skills": [
+      "poison_mist",
+      "gu_burst",
+      "heal"
+    ],
+    "drops": [
+      {
+        "item": "gu_worm",
+        "chance": 0.5
+      }
+    ]
+  },
+  "gu_mother": {
+    "id": "gu_mother",
+    "name": "蠱母",
+    "hp": 3500,
+    "atk": 64,
+    "def": 30,
+    "spd": 22,
+    "element": "wood",
+    "exp": 600,
+    "gold": 450,
+    "sprite": "boss_gu_mother",
+    "scale": 1.8,
+    "skills": [
+      "poison_mist",
+      "gu_burst",
+      "heal",
+      "dark_slash"
+    ],
+    "boss": true,
+    "drops": [
+      {
+        "item": "gu_worm",
+        "chance": 1
+      },
+      {
+        "item": "blood_jade",
+        "chance": 0.5
+      }
+    ]
+  },
+  "soldier": {
+    "id": "soldier",
+    "name": "幽冥鬼卒",
+    "hp": 1050,
+    "atk": 78,
+    "def": 26,
+    "spd": 18,
+    "element": "none",
+    "exp": 120,
+    "gold": 40,
+    "sprite": "enemy_soldier",
+    "scale": 1,
+    "skills": [
+      "heavy_smash"
+    ],
+    "drops": [
+      {
+        "item": "blood_jade",
+        "chance": 0.2
+      }
+    ]
+  },
+  "bat": {
+    "id": "bat",
+    "name": "血蝠",
+    "hp": 280,
+    "atk": 42,
+    "def": 18,
+    "spd": 36,
+    "element": "wood",
+    "exp": 110,
+    "gold": 36,
+    "sprite": "enemy_bat",
+    "scale": 1,
+    "skills": [
+      "bite",
+      "wind_step"
+    ],
+    "drops": [
+      {
+        "item": "blood_jade",
+        "chance": 0.2
+      }
+    ]
+  },
+  "skeleton": {
+    "id": "skeleton",
+    "name": "骨甲兵",
+    "hp": 1250,
+    "atk": 80,
+    "def": 34,
+    "spd": 12,
+    "element": "earth",
+    "exp": 140,
+    "gold": 46,
+    "sprite": "enemy_skeleton",
+    "scale": 1.1,
+    "skills": [
+      "heavy_smash",
+      "shield"
+    ],
+    "drops": [
+      {
+        "item": "soul_crystal",
+        "chance": 0.25
+      }
+    ]
+  },
+  "assassin": {
+    "id": "assassin",
+    "name": "天樞殺手",
+    "hp": 310,
+    "atk": 52,
+    "def": 20,
+    "spd": 42,
+    "element": "metal",
+    "exp": 150,
+    "gold": 55,
+    "sprite": "enemy_assassin",
+    "scale": 1,
+    "skills": [
+      "dagger_flurry",
+      "wind_step"
+    ],
+    "drops": [
+      {
+        "item": "soul_crystal",
+        "chance": 0.3
+      }
+    ]
+  },
+  "cangwu": {
+    "id": "cangwu",
+    "name": "蒼梧",
+    "hp": 3600,
+    "atk": 86,
+    "def": 34,
+    "spd": 28,
+    "element": "none",
+    "exp": 800,
+    "gold": 600,
+    "sprite": "boss_cangwu",
+    "scale": 1.8,
+    "skills": [
+      "dark_slash",
+      "shadow_bolt",
+      "king_roar"
+    ],
+    "boss": true,
+    "drops": [
+      {
+        "item": "soul_crystal",
+        "chance": 1
+      },
+      {
+        "item": "sword_shard",
+        "chance": 0.5
+      }
+    ]
+  },
+  "cangwu_true": {
+    "id": "cangwu_true",
+    "name": "蒼梧・真身",
+    "hp": 3400,
+    "atk": 62,
+    "def": 36,
+    "spd": 32,
+    "element": "none",
+    "exp": 1200,
+    "gold": 1000,
+    "sprite": "boss_cangwu_true",
+    "scale": 2,
+    "skills": [
+      "void_rend",
+      "dark_nova",
+      "heal",
+      "shadow_bolt"
+    ],
+    "boss": true,
+    "drops": [
+      {
+        "item": "sword_shard",
+        "chance": 1
+      },
+      {
+        "item": "soul_crystal",
+        "chance": 1
+      }
+    ]
+  }
+}
