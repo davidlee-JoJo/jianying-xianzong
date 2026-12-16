@@ -25,9 +25,12 @@ const KIND_BY_PRESET = {
 const FPS = { idle: 8, attack: 14, hurt: 12, cast: 12, victory: 8, special: 10, walk: 10, rune: 12 };
 const LOOP = { idle: true, walk: true, rune: true };
 
-/* 行走圖 atlas 的實際列序：row1 = 右、row2 = 左（來源圖的排列）。
-   manifest 的語意仍是 left/right，這裡只負責對到正確的列。 */
-const WALK_ROW = { down: 0, right: 1, left: 2, up: 3 };
+/* 行走圖 atlas 的列序依來源而不同：
+   - 真正的 4×4 grid：down / left / right / up
+   - 單張圖 fallback（只有正面，左右是鏡像）：down / right / left / up */
+const WALK_ROW_GRID = { down: 0, left: 1, right: 2, up: 3 };
+const WALK_ROW_FALLBACK = { down: 0, right: 1, left: 2, up: 3 };
+const WALK_FALLBACK = new Set(['walk_chuyunche', 'walk_chief', 'walk_herbalist']);
 
 const images = {};
 
@@ -59,8 +62,9 @@ for (const a of ASSETS) {
     if (a.motions) {
       for (const [k, arr] of Object.entries(a.motions)) {
         if (isWalk) {
-          // 行走圖：每個方向一列；列序以來源 atlas 為準（down/right/left/up）
-          const row = WALK_ROW[k] ?? rowIdx;
+          // 行走圖：每個方向一列；列序依 atlas 來源（4×4 grid / 單張 fallback）
+          const table = WALK_FALLBACK.has(a.file) ? WALK_ROW_FALLBACK : WALK_ROW_GRID;
+          const row = table[k] ?? rowIdx;
           rowIdx++;
           entry.anims[k] = { frames: arr.length, fps: 10, loop: true, row, offset: 0 };
         } else {

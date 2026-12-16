@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T05:25:19.739Z",
+ "generated": "2026-12-16T05:33:18.943Z",
  "count": 276,
  "images": {
   "design_chuyunche": {
@@ -779,14 +779,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -935,14 +935,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -987,14 +987,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1039,14 +1039,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1091,14 +1091,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1143,14 +1143,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1195,14 +1195,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1247,14 +1247,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1299,14 +1299,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1351,14 +1351,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1403,14 +1403,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
@@ -1455,14 +1455,14 @@
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 2,
+     "row": 1,
      "offset": 0
     },
     "right": {
      "frames": 4,
      "fps": 10,
      "loop": true,
-     "row": 1,
+     "row": 2,
      "offset": 0
     },
     "up": {
