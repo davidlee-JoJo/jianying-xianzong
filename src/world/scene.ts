@@ -70,6 +70,15 @@ export class Scene {
     this.bgOverride = id;
   }
 
+  /** 目前應繪製的背景（劇情覆寫 → 旗標替換 → 地圖預設） */
+  displayBg(): string {
+    if (this.bgOverride) return this.bgOverride;
+    const map = this.map;
+    if (!map) return 'bg_title';
+    if (map.bgByFlag && hasFlag(map.bgByFlag.flag)) return map.bgByFlag.bg;
+    return map.bg;
+  }
+
   get w() {
     return this.canvas.width / Math.min(window.devicePixelRatio || 1, 2);
   }
@@ -614,7 +623,7 @@ export class Scene {
       return;
     }
 
-    assets.drawCover(g, this.bgOverride ?? this.map.bg, 0, 0, W, H);
+    assets.drawCover(g, this.displayBg(), 0, 0, W, H);
 
     /* 場景暗角，讓角色更突出 */
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95);
@@ -622,6 +631,9 @@ export class Scene {
     vg.addColorStop(1, 'rgba(0,0,0,0.24)');
     g.fillStyle = vg;
     g.fillRect(0, 0, W, H);
+
+    /* 劇情背景覆寫時只顯示該場景，不畫地圖 NPC、寶箱、玩家與出口提示 */
+    if (this.bgOverride) return;
 
     const drawList: { y: number; fn: () => void }[] = [];
 

@@ -4,6 +4,7 @@
     "name": "青石村",
     "chapter": "序章・青石村",
     "bg": "bg_ch01_village_day",
+    "bgByFlag": { "flag": "ch01_ending_seen", "bg": "bg_ch01_village_dusk" },
     "spawn": [0.5, 0.62],
     "walk": [
       { "x": 0.04, "y": 0.4, "w": 0.92, "h": 0.32 },

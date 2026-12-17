@@ -249,12 +249,13 @@ async function startNewGame() {
 
   await fadeTo(1, 300);
   scene.load('ch01_village');
+  /* 開場先顯示屋內場景，避免淡入時先閃出村莊 NPC 與寶箱 */
+  scene.setBgOverride('bg_ch01_home');
   audio.playBgm(bgmForMap('ch01_village'));
   await preloadScene();
   hud.setChapter(state.chapter);
   mode = 'world';
-  scene.blocked = false;
-  hud.show();
+  scene.blocked = true;
   await fadeTo(0, 400);
 
   await runScript('intro');
@@ -295,7 +296,8 @@ function bgmForMap(mapId: string) {
 async function preloadScene() {
   const map = scene.map;
   if (!map) return;
-  const ids: string[] = [map.bg, 'walk_chuyunche'];
+  const ids: string[] = [scene.displayBg(), map.bg, 'walk_chuyunche'];
+  if (map.bgByFlag) ids.push(map.bgByFlag.bg);
   for (const n of map.npcs) ids.push(n.sprite);
   for (const m of state.party) {
     const d = getChar(m.id);
@@ -383,6 +385,7 @@ async function runScript(label: string): Promise<void> {
   } finally {
     /* 不論成功或失敗，都必須解除封鎖，否則玩家會卡死 */
     dialog.hide();
+    scene.setBgOverride(null);
     hud.show();
     hud.refresh();
     scene.blocked = false;

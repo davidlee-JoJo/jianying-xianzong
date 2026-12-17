@@ -231,6 +231,8 @@ export interface MapDef {
   name: string;
   chapter: string;
   bg: string;
+  /** 滿足旗標時替換地圖背景（例如第一章結局後村莊轉為黃昏） */
+  bgByFlag?: { flag: string; bg: string };
   spawn: [number, number];
   walk: Rect[];
   exits: ExitDef[];

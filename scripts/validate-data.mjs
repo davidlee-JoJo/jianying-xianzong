@@ -145,6 +145,10 @@ for (const [label, cmds] of Object.entries(story)) {
 
 for (const [id, m] of Object.entries(maps)) {
   if (!assetIds.has(m.bg)) err(`地圖 ${id}: 背景素材不存在「${m.bg}」`);
+  if (m.bgByFlag) {
+    if (!assetIds.has(m.bgByFlag.bg)) err(`地圖 ${id}: 旗標替換背景不存在「${m.bgByFlag.bg}」`);
+    addUsed(m.bgByFlag.flag);
+  }
   for (const e of m.exits ?? []) {
     if (!has(maps, e.to)) err(`地圖 ${id}: 出口指向不存在的地圖「${e.to}」`);
     addUsed(e.needFlag);
