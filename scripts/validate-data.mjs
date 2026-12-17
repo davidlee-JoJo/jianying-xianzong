@@ -101,7 +101,7 @@ for (const [label, cmds] of Object.entries(story)) {
         if (!has(manifest.images, c.id)) err(`${label}: bg 不存在的素材「${c.id}」`);
         break;
       case 'bgm':
-        if (!['title', 'village', 'water', 'sword', 'gu', 'void', 'battle'].includes(c.name)) {
+        if (!['title', 'village', 'water', 'sword', 'gu', 'void', 'battle', 'theme'].includes(c.name)) {
           err(`${label}: bgm 不存在的曲目「${c.name}」`);
         }
         break;

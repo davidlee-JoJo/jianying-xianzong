@@ -1,253 +1,193 @@
 /* ================================================================
-   極簡音效：用 WebAudio 合成，不需要音檔。
-   等正式 BGM / SE 到位後，把 play() 換成 buffer 播放即可。
+   音訊系統
+   - 優先播放 ACE-Step 生成的 BGM／音效檔案（public/assets/audio/*.mp3）
+   - 檔案尚未載入或失敗時，才退回 WebAudio 合成音，確保遊戲不無聲
    ================================================================ */
 
 type SeName = 'click' | 'confirm' | 'cancel' | 'hit' | 'crit' | 'heal' | 'levelup' | 'open' | 'step';
 
-let ctx: AudioContext | null = null;
-let master: GainNode | null = null;
-let muted = false;
+const BASE = import.meta.env.BASE_URL;
+const AUDIO_DIR = `${BASE}assets/audio/`;
 
-/* ---------------- BGM ---------------- */
-
-interface BgmTheme {
-  /** 基礎頻率（Hz） */
-  root: number;
-  /** 音階（半音） */
-  scale: number[];
-  /** 每步秒數 */
-  step: number;
-  /** 旋律級數，-1 = 休止 */
-  pattern: number[];
-  wave: OscillatorType;
-  gain: number;
-  /** 低音持續音（半音偏移），null = 不要 */
-  drone?: number | null;
-  /** 是否加簡單鼓點 */
-  drum?: boolean;
-}
-
-const THEMES: Record<string, BgmTheme> = {
-  title: {
-    root: 196,
-    scale: [0, 2, 4, 7, 9, 12],
-    step: 1.0,
-    pattern: [0, -1, 2, -1, 4, -1, 3, -1, 2, -1, 0, -1],
-    wave: 'sine',
-    gain: 0.2,
-    drone: 0,
-  },
-  village: {
-    root: 261.6,
-    scale: [0, 2, 4, 7, 9, 12],
-    step: 0.62,
-    pattern: [0, 2, 4, 2, 0, -1, 4, 2],
-    wave: 'triangle',
-    gain: 0.15,
-    drone: -12,
-  },
-  water: {
-    root: 220,
-    scale: [0, 3, 5, 7, 10, 12],
-    step: 0.72,
-    pattern: [0, 2, 4, 3, 2, -1, 0, -1],
-    wave: 'sine',
-    gain: 0.16,
-    drone: 0,
-  },
-  sword: {
-    root: 293.7,
-    scale: [0, 2, 3, 7, 10, 12],
-    step: 0.45,
-    pattern: [0, 2, 4, 2, 0, 4, 2, 0],
-    wave: 'triangle',
-    gain: 0.13,
-    drone: -12,
-  },
-  gu: {
-    root: 146.8,
-    scale: [0, 1, 5, 7, 8, 12],
-    step: 0.55,
-    pattern: [0, -1, 2, 1, 0, -1, 3, 2],
-    wave: 'sawtooth',
-    gain: 0.05,
-    drone: 0,
-  },
-  void: {
-    root: 130.8,
-    scale: [0, 1, 3, 6, 8, 12],
-    step: 0.7,
-    pattern: [0, 2, 3, 2, 0, -1, 3, -1],
-    wave: 'sine',
-    gain: 0.17,
-    drone: 0,
-  },
-  battle: {
-    root: 196,
-    scale: [0, 3, 5, 7, 10, 12],
-    step: 0.3,
-    pattern: [0, 0, 2, 0, 4, 2, 0, 2],
-    wave: 'square',
-    gain: 0.045,
-    drone: -12,
-    drum: true,
-  },
+const BGM_FILES: Record<string, string> = {
+  title: 'bgm_title.mp3',
+  village: 'bgm_village.mp3',
+  water: 'bgm_water.mp3',
+  sword: 'bgm_sword.mp3',
+  gu: 'bgm_gu.mp3',
+  void: 'bgm_void.mp3',
+  battle: 'bgm_battle.mp3',
+  theme: 'bgm_theme_song.mp3',
 };
 
-let bgmGain: GainNode | null = null;
+const SE_FILES: Record<SeName, string> = {
+  click: 'se_click.mp3',
+  confirm: 'se_confirm.mp3',
+  cancel: 'se_cancel.mp3',
+  hit: 'se_hit.mp3',
+  crit: 'se_crit.mp3',
+  heal: 'se_heal.mp3',
+  levelup: 'se_levelup.mp3',
+  open: 'se_open.mp3',
+  step: 'se_step.mp3',
+};
+
+const SE_GAIN: Record<SeName, number> = {
+  click: 0.7,
+  confirm: 0.85,
+  cancel: 0.75,
+  hit: 0.9,
+  crit: 1,
+  heal: 0.85,
+  levelup: 0.9,
+  open: 0.75,
+  step: 0.55,
+};
+
+const MASTER_VOL = 1;
+const BGM_VOL = 0.72;
+const SE_VOL = 0.8;
+const BGM_FADE_IN = 0.9;
+const BGM_FADE_OUT = 0.55;
+
+let ctx: AudioContext | null = null;
+let master: GainNode | null = null;
+let bgmBus: GainNode | null = null;
+let seBus: GainNode | null = null;
+let muted = false;
+
+const buffers = new Map<string, AudioBuffer>();
+const loading = new Map<string, Promise<AudioBuffer | null>>();
+
+interface ActiveBgm {
+  name: string;
+  src: AudioBufferSourceNode;
+  gain: GainNode;
+}
+
+let activeBgm: ActiveBgm | null = null;
 let bgmName = '';
-let bgmTheme: BgmTheme | null = null;
-let bgmTimer = 0;
-let bgmStep = 0;
-let bgmNext = 0;
 let pendingBgm = '';
-let droneOsc: OscillatorNode | null = null;
+let bgmToken = 0;
 
 function ensure(): AudioContext | null {
   if (typeof window === 'undefined') return null;
   if (!ctx) {
-    const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const AC =
+      window.AudioContext ||
+      (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AC) return null;
     ctx = new AC();
     master = ctx.createGain();
-    master.gain.value = 0.18;
+    master.gain.value = muted ? 0 : MASTER_VOL;
     master.connect(ctx.destination);
+
+    bgmBus = ctx.createGain();
+    bgmBus.gain.value = BGM_VOL;
+    bgmBus.connect(master);
+
+    seBus = ctx.createGain();
+    seBus.gain.value = SE_VOL;
+    seBus.connect(master);
   }
-  if (ctx.state === 'suspended') void ctx.resume();
+  if (ctx.state === 'suspended') void ctx.resume().catch(() => {});
   return ctx;
 }
 
-function ensureBgmGain(ac: AudioContext) {
-  if (!bgmGain && master) {
-    bgmGain = ac.createGain();
-    bgmGain.gain.value = 0.0001;
-    bgmGain.connect(master);
-  }
-  return bgmGain;
-}
+/* ---------------- 檔案載入與解碼 ---------------- */
 
-const noteFreq = (root: number, semitone: number) => root * Math.pow(2, semitone / 12);
+function loadAudio(key: string, file: string): Promise<AudioBuffer | null> {
+  const cached = buffers.get(key);
+  if (cached) return Promise.resolve(cached);
+  const inflight = loading.get(key);
+  if (inflight) return inflight;
 
-function degreeToSemitone(scale: number[], idx: number) {
-  const oct = Math.floor(idx / scale.length);
-  return scale[idx % scale.length] + oct * 12;
-}
-
-function bgmNote(freq: number, dur: number, type: OscillatorType, gain: number, at: number) {
-  const ac = ctx;
-  const out = bgmGain;
-  if (!ac || !out) return;
-  const osc = ac.createOscillator();
-  const g = ac.createGain();
-  osc.type = type;
-  osc.frequency.setValueAtTime(freq, at);
-  g.gain.setValueAtTime(0.0001, at);
-  g.gain.exponentialRampToValueAtTime(gain, at + 0.04);
-  g.gain.exponentialRampToValueAtTime(0.0001, at + dur);
-  osc.connect(g).connect(out);
-  osc.start(at);
-  osc.stop(at + dur + 0.05);
-}
-
-function bgmDrum(at: number) {
-  const ac = ctx;
-  const out = bgmGain;
-  if (!ac || !out) return;
-  const osc = ac.createOscillator();
-  const g = ac.createGain();
-  osc.type = 'sine';
-  osc.frequency.setValueAtTime(130, at);
-  osc.frequency.exponentialRampToValueAtTime(48, at + 0.12);
-  g.gain.setValueAtTime(0.0001, at);
-  g.gain.exponentialRampToValueAtTime(0.55, at + 0.008);
-  g.gain.exponentialRampToValueAtTime(0.0001, at + 0.16);
-  osc.connect(g).connect(out);
-  osc.start(at);
-  osc.stop(at + 0.2);
-}
-
-function scheduleBgm() {
-  const ac = ctx;
-  if (!ac || !bgmTheme || !bgmGain) return;
-  const now = ac.currentTime;
-  while (bgmNext < now + 0.7) {
-    const idx = bgmTheme.pattern[bgmStep % bgmTheme.pattern.length];
-    if (idx >= 0) {
-      const semi = degreeToSemitone(bgmTheme.scale, idx);
-      bgmNote(noteFreq(bgmTheme.root, semi), bgmTheme.step * 1.7, bgmTheme.wave, 0.5, bgmNext);
-    }
-    if (bgmTheme.drum && bgmStep % 4 === 0) bgmDrum(bgmNext);
-    bgmStep++;
-    bgmNext += bgmTheme.step;
-  }
-}
-
-function startDrone(theme: BgmTheme) {
-  const ac = ctx;
-  const out = bgmGain;
-  if (!ac || !out) return;
-  if (droneOsc) {
+  const p = (async () => {
     try {
-      droneOsc.stop();
-    } catch {
-      /* 已經停了 */
+      const res = await fetch(`${AUDIO_DIR}${file}`);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const data = await res.arrayBuffer();
+      const ac = ensure();
+      if (!ac) return null;
+      const buf = await ac.decodeAudioData(data);
+      buffers.set(key, buf);
+      loading.delete(key);
+      return buf;
+    } catch (err) {
+      loading.delete(key);
+      console.warn(`[音訊] 無法載入 ${file}，使用合成音代替`, err);
+      return null;
     }
-    droneOsc = null;
-  }
-  if (theme.drone == null) return;
-
-  const osc = ac.createOscillator();
-  const g = ac.createGain();
-  osc.type = 'sine';
-  osc.frequency.value = noteFreq(theme.root, theme.drone);
-  g.gain.setValueAtTime(0.0001, ac.currentTime);
-  g.gain.exponentialRampToValueAtTime(0.28, ac.currentTime + 1.6);
-  osc.connect(g).connect(out);
-  osc.start();
-  droneOsc = osc;
+  })();
+  loading.set(key, p);
+  return p;
 }
 
-function startBgm(name: string) {
-  const theme = THEMES[name];
-  const ac = ensure();
-  if (!theme || !ac || ac.state !== 'running') return;
-  const g = ensureBgmGain(ac);
-  if (!g) return;
+/** 預先載入所有短音效（檔案很小），避免第一次點擊延遲 */
+function preloadSfx() {
+  for (const [name, file] of Object.entries(SE_FILES)) {
+    void loadAudio(`se:${name}`, file);
+  }
+}
 
+/* ---------------- BGM ---------------- */
+
+function fadeOutActiveBgm(fade: number) {
+  const ac = ctx;
+  if (!ac || !activeBgm) return;
+  const old = activeBgm;
+  activeBgm = null;
+  try {
+    const now = ac.currentTime;
+    old.gain.gain.cancelScheduledValues(now);
+    old.gain.gain.setValueAtTime(Math.max(0.0001, old.gain.gain.value), now);
+    old.gain.gain.linearRampToValueAtTime(0.0001, now + fade);
+  } catch {
+    /* 忽略已停止的節點 */
+  }
+  window.setTimeout(() => {
+    try {
+      old.src.stop();
+    } catch {
+      /* 已停止 */
+    }
+  }, Math.ceil(fade * 1000) + 80);
+}
+
+async function startBgm(name: string) {
+  const file = BGM_FILES[name];
+  if (!file) return;
+  const token = ++bgmToken;
   bgmName = name;
-  bgmTheme = theme;
-  bgmStep = 0;
-  bgmNext = ac.currentTime + 0.12;
-  g.gain.cancelScheduledValues(ac.currentTime);
-  g.gain.setTargetAtTime(theme.gain, ac.currentTime, 0.6);
+  const buf = await loadAudio(`bgm:${name}`, file);
+  if (token !== bgmToken) return;
+  const ac = ensure();
+  if (!ac || !bgmBus || ac.state !== 'running') return;
+  if (!buf) return;
 
-  startDrone(theme);
-  if (!bgmTimer) bgmTimer = window.setInterval(scheduleBgm, 220);
-  scheduleBgm();
+  fadeOutActiveBgm(BGM_FADE_OUT);
+
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  src.loop = true;
+  const gain = ac.createGain();
+  const now = ac.currentTime;
+  gain.gain.setValueAtTime(0.0001, now);
+  gain.gain.linearRampToValueAtTime(1, now + BGM_FADE_IN);
+  src.connect(gain).connect(bgmBus);
+  src.start();
+  activeBgm = { name, src, gain };
+  pendingBgm = name;
 }
 
 function haltBgm() {
+  bgmToken++;
   bgmName = '';
-  bgmTheme = null;
   pendingBgm = '';
-  if (bgmTimer) {
-    window.clearInterval(bgmTimer);
-    bgmTimer = 0;
-  }
-  if (ctx && bgmGain) {
-    bgmGain.gain.cancelScheduledValues(ctx.currentTime);
-    bgmGain.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.25);
-  }
-  if (droneOsc) {
-    try {
-      droneOsc.stop(ctx ? ctx.currentTime + 0.3 : 0);
-    } catch {
-      /* ignore */
-    }
-    droneOsc = null;
-  }
+  fadeOutActiveBgm(0.25);
 }
+
+/* ---------------- 合成音備援 ---------------- */
 
 interface ToneOpts {
   freq: number;
@@ -260,7 +200,7 @@ interface ToneOpts {
 
 function tone({ freq, dur, type = 'sine', gain = 0.5, slideTo, delay = 0 }: ToneOpts) {
   const ac = ensure();
-  if (!ac || !master || muted) return;
+  if (!ac || !seBus || muted) return;
   const t0 = ac.currentTime + delay;
   const osc = ac.createOscillator();
   const g = ac.createGain();
@@ -270,15 +210,15 @@ function tone({ freq, dur, type = 'sine', gain = 0.5, slideTo, delay = 0 }: Tone
   g.gain.setValueAtTime(0.0001, t0);
   g.gain.exponentialRampToValueAtTime(gain, t0 + 0.008);
   g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-  osc.connect(g).connect(master);
+  osc.connect(g).connect(seBus);
   osc.start(t0);
   osc.stop(t0 + dur + 0.02);
 }
 
 function noise(dur: number, gain = 0.4, filterFreq = 1200) {
   const ac = ensure();
-  if (!ac || !master || muted) return;
-  const len = Math.floor(ac.sampleRate * dur);
+  if (!ac || !seBus || muted) return;
+  const len = Math.max(1, Math.floor(ac.sampleRate * dur));
   const buf = ac.createBuffer(1, len, ac.sampleRate);
   const data = buf.getChannelData(0);
   for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
@@ -289,9 +229,63 @@ function noise(dur: number, gain = 0.4, filterFreq = 1200) {
   bp.frequency.value = filterFreq;
   const g = ac.createGain();
   g.gain.value = gain;
-  src.connect(bp).connect(g).connect(master);
+  src.connect(bp).connect(g).connect(seBus);
   src.start();
 }
+
+function playSynth(name: SeName) {
+  switch (name) {
+    case 'click':
+      tone({ freq: 720, dur: 0.05, type: 'triangle', gain: 0.28 });
+      break;
+    case 'confirm':
+      tone({ freq: 520, dur: 0.09, type: 'triangle', gain: 0.3 });
+      tone({ freq: 780, dur: 0.12, type: 'sine', gain: 0.24, delay: 0.05 });
+      break;
+    case 'cancel':
+      tone({ freq: 380, dur: 0.1, type: 'triangle', gain: 0.26, slideTo: 240 });
+      break;
+    case 'hit':
+      noise(0.12, 0.5, 900);
+      tone({ freq: 160, dur: 0.1, type: 'sawtooth', gain: 0.22, slideTo: 80 });
+      break;
+    case 'crit':
+      noise(0.2, 0.7, 1400);
+      tone({ freq: 220, dur: 0.22, type: 'sawtooth', gain: 0.3, slideTo: 60 });
+      break;
+    case 'heal':
+      tone({ freq: 520, dur: 0.18, type: 'sine', gain: 0.22 });
+      tone({ freq: 660, dur: 0.2, type: 'sine', gain: 0.2, delay: 0.08 });
+      tone({ freq: 880, dur: 0.26, type: 'sine', gain: 0.16, delay: 0.16 });
+      break;
+    case 'levelup':
+      [523, 659, 784, 1047].forEach((f, i) =>
+        tone({ freq: f, dur: 0.22, type: 'triangle', gain: 0.24, delay: i * 0.1 }),
+      );
+      break;
+    case 'open':
+      tone({ freq: 300, dur: 0.12, type: 'sine', gain: 0.2, slideTo: 520 });
+      break;
+    case 'step':
+      noise(0.05, 0.12, 500);
+      break;
+  }
+}
+
+function playBuffer(buf: AudioBuffer, volume: number) {
+  const ac = ensure();
+  if (!ac || !seBus || muted) return;
+  const src = ac.createBufferSource();
+  src.buffer = buf;
+  const g = ac.createGain();
+  g.gain.value = volume;
+  src.connect(g).connect(seBus);
+  src.start();
+}
+
+if (typeof window !== 'undefined') preloadSfx();
+
+/* ---------------- 對外 API ---------------- */
 
 export const audio = {
   get muted() {
@@ -299,7 +293,8 @@ export const audio = {
   },
   toggle() {
     muted = !muted;
-    if (master) master.gain.value = muted ? 0 : 0.18;
+    if (!muted) ensure();
+    if (master) master.gain.value = muted ? 0 : MASTER_VOL;
     return muted;
   },
   /** 第一次使用者互動時呼叫，解除瀏覽器自動播放限制 */
@@ -307,76 +302,52 @@ export const audio = {
     const ac = ensure();
     if (!ac) return;
     if (ac.state === 'running') {
-      if (pendingBgm && bgmName !== pendingBgm) startBgm(pendingBgm);
+      if (pendingBgm && bgmName !== pendingBgm) void startBgm(pendingBgm);
       return;
     }
-    void ac.resume().then(() => {
-      if (pendingBgm && bgmName !== pendingBgm) startBgm(pendingBgm);
-    });
+    void ac
+      .resume()
+      .then(() => {
+        if (pendingBgm && bgmName !== pendingBgm) void startBgm(pendingBgm);
+      })
+      .catch(() => {});
   },
-
   /** 切換 BGM（同曲不會重啟） */
   playBgm(name: string) {
+    const file = BGM_FILES[name];
+    if (!file) return;
     pendingBgm = name;
+    /* 先預抓檔案，讓解鎖後可立即播放 */
+    void loadAudio(`bgm:${name}`, file);
     if (bgmName === name) return;
     const ac = ensure();
     if (!ac || ac.state !== 'running') return;
-    startBgm(name);
+    void startBgm(name);
   },
-
   stopBgm() {
     haltBgm();
   },
-
   /** 切到背景時暫停整個音訊，省電 */
   suspend() {
     if (ctx && ctx.state === 'running') void ctx.suspend();
   },
-
   resume() {
     if (ctx) void ctx.resume();
   },
-
   /** 除錯用：目前音訊狀態 */
   debug() {
     return { state: ctx?.state ?? 'none', muted, bgm: bgmName, pending: pendingBgm };
   },
   play(name: SeName) {
-    switch (name) {
-      case 'click':
-        tone({ freq: 720, dur: 0.05, type: 'triangle', gain: 0.28 });
-        break;
-      case 'confirm':
-        tone({ freq: 520, dur: 0.09, type: 'triangle', gain: 0.3 });
-        tone({ freq: 780, dur: 0.12, type: 'sine', gain: 0.24, delay: 0.05 });
-        break;
-      case 'cancel':
-        tone({ freq: 380, dur: 0.1, type: 'triangle', gain: 0.26, slideTo: 240 });
-        break;
-      case 'hit':
-        noise(0.12, 0.5, 900);
-        tone({ freq: 160, dur: 0.1, type: 'sawtooth', gain: 0.22, slideTo: 80 });
-        break;
-      case 'crit':
-        noise(0.2, 0.7, 1400);
-        tone({ freq: 220, dur: 0.22, type: 'sawtooth', gain: 0.3, slideTo: 60 });
-        break;
-      case 'heal':
-        tone({ freq: 520, dur: 0.18, type: 'sine', gain: 0.22 });
-        tone({ freq: 660, dur: 0.2, type: 'sine', gain: 0.2, delay: 0.08 });
-        tone({ freq: 880, dur: 0.26, type: 'sine', gain: 0.16, delay: 0.16 });
-        break;
-      case 'levelup':
-        [523, 659, 784, 1047].forEach((f, i) =>
-          tone({ freq: f, dur: 0.22, type: 'triangle', gain: 0.24, delay: i * 0.1 }),
-        );
-        break;
-      case 'open':
-        tone({ freq: 300, dur: 0.12, type: 'sine', gain: 0.2, slideTo: 520 });
-        break;
-      case 'step':
-        noise(0.05, 0.12, 500);
-        break;
+    if (muted) return;
+    const key = `se:${name}`;
+    const buf = buffers.get(key);
+    if (buf) {
+      playBuffer(buf, SE_GAIN[name] ?? 1);
+      return;
     }
+    void loadAudio(key, SE_FILES[name]);
+    /* 尚未解碼完成時先播合成音，避免完全沒有回饋 */
+    playSynth(name);
   },
 };

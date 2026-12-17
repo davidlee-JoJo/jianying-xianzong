@@ -329,6 +329,7 @@
     ],
 
     "ch05_ending_a": [
+      { "t": "bgm", "name": "theme" },
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_a", "caption": "山高路遠，總有人等你回來。" },
       { "t": "bg", "id": "cg_ending_a" },
@@ -387,6 +388,7 @@
     ],
 
     "ch05_ending_b": [
+      { "t": "bgm", "name": "theme" },
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_b", "caption": "雪落無聲，他一個人往前走。" },
       { "t": "bg", "id": "cg_ending_b" },
@@ -436,6 +438,7 @@
     ],
 
     "ch05_ending_c": [
+      { "t": "bgm", "name": "theme" },
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_c", "caption": "樹下那個人，像是等了很久。" },
       { "t": "bg", "id": "cg_ending_c" },

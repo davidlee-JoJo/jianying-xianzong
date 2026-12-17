@@ -390,8 +390,8 @@ async function runScript(label: string): Promise<void> {
     hud.refresh();
     scene.blocked = false;
     scriptRunning = false;
-    /* 劇情暫時切換的 BGM 結束後回到目前地圖主題 */
-    audio.playBgm(bgmForMap(state.mapId));
+    /* 劇情暫時切換的 BGM 結束後回到目前地圖主題（結局回首標題時不蓋掉主題曲） */
+    if (!scriptToTitle) audio.playBgm(bgmForMap(state.mapId));
   }
 
   saveToSlot(AUTO_SLOT);
