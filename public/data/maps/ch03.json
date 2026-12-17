@@ -50,7 +50,8 @@
         "x": 0.3,
         "y": 0.55,
         "sprite": "walk_xuanzhen",
-        "script": "ch03_xuanzhen"
+        "script": "ch03_xuanzhen",
+        "hideIf": "ch03_joined"
       },
       {
         "id": "sectmaster",
@@ -216,8 +217,7 @@
         "y": 0.55,
         "kind": "chest",
         "label": "書架後的木匣",
-        "item": "map_fragment",
-        "qty": 1,
+        "script": "ch03_chest_map",
         "once": true
       },
       {
@@ -278,6 +278,14 @@
     ],
     "npcs": [],
     "objects": [
+      {
+        "id": "tomb_mural",
+        "x": 0.24,
+        "y": 0.46,
+        "kind": "point",
+        "label": "風化的石碑",
+        "script": "ch03_mural"
+      },
       {
         "id": "tomb_fight",
         "x": 0.4,

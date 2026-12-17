@@ -1,11 +1,13 @@
 {
   "labels": {
     "intro": [
+      { "t": "bg", "id": "bg_ch01_home" },
       { "t": "say", "text": "你又夢見那場火。", "narr": true },
       { "t": "bg", "id": "bg_ch01_village_fire" },
       { "t": "say", "text": "夢裡有人把一柄斷劍塞進你手裡。聲音很輕，卻壓過整片燃燒的屋瓦。", "narr": true },
       { "t": "say", "text": "「別鬆手。」", "narr": true },
       { "t": "cg", "id": "cg_ch01_awaken", "caption": "灰燼裡，他第一次握緊了劍。" },
+      { "t": "bg", "id": "bg_ch01_home" },
       { "t": "say", "text": "醒來時，掌心還留著鐵的涼意。", "narr": true },
       { "t": "say", "text": "那場火，村裡沒有人記得。只有你記得。", "narr": true },
       { "t": "say", "text": "你看不清那人的臉，只記得劍柄上纏著一圈褪色的布。", "narr": true },
@@ -19,6 +21,7 @@
       { "t": "bg", "id": "bg_ch01_well" },
       { "t": "say", "text": "井沿的苔蘚下，卡著半截生鏽的劍。劍柄上纏著一圈褪色的布——和夢裡一模一樣。", "narr": true },
       { "t": "say", "text": "你伸手握住它。鐵很冷，卻在你掌心裡輕輕震了一下。", "narr": true },
+      { "t": "cg", "id": "cg_ch01_well_sword", "caption": "井水映出一截斷劍，像等了很久。" },
       { "t": "give", "item": "broken_sword", "qty": 1 },
       { "t": "equip", "id": "chuyunche", "item": "broken_sword" },
       { "t": "say", "who": "斷劍", "text": "……別鬆手。" },
@@ -89,7 +92,6 @@
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "蜀山……？我們這小村子，哪來的蜀山。" },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "會來的。時候到了，就會來。" },
       { "t": "say", "text": "村長送他到門口，沒有再說話。", "narr": true },
-      { "t": "flag", "name": "has_letter" },
       { "t": "bg", "id": "bg_ch01_village_day" },
       { "t": "end" }
     ],
@@ -126,6 +128,14 @@
       { "t": "say", "text": "村長沉默了很久，久到霧都散了一些。", "narr": true },
       { "t": "say", "text": "他看著你腰間那柄劍，眼神像在看一個很久以前的人。", "narr": true },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "……雲澈。你也該離開這個村子了。" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "臨走前，這個你拿著。" },
+      { "t": "give", "item": "half_jade", "qty": 1 },
+      { "t": "say", "text": "那是一塊溫潤的玉佩，斷口平整得像被劍削過。", "narr": true },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "你小時候被你娘抱來村裡時，襁褓裡就縫著這半塊玉佩。她說，等你哪天要離開青石村，再交給你。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我娘……她還說過什麼？" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "她只說，另外半塊，在你該去的地方。" },
+      { "t": "flag", "name": "ch01_jade_given" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "去吧。青石村的燈，會一直替你亮著。" },
       { "t": "goto", "label": "ending_ch01" }
     ],
 

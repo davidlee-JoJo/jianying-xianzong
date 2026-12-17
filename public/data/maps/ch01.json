@@ -27,7 +27,7 @@
         "to": "ch02_dock",
         "label": "往雲夢澤",
         "at": [0.9, 0.6],
-        "needFlag": "ch01_clear"
+        "needFlag": "ch01_ending_seen"
       }
     ],
     "npcs": [

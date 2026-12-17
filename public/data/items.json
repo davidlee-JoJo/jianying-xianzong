@@ -57,7 +57,7 @@
     "id": "broken_sword",
     "name": "斷劍",
     "type": "weapon",
-    "icon": "ico_wp_iron_sword",
+    "icon": "ico_wp_broken_sword",
     "price": 0,
     "desc": "從古井裡撿到的斷劍。劍身只剩半截，劍柄上纏著一圈褪色的布。",
     "mod": { "atk": 4 }
@@ -66,7 +66,7 @@
     "id": "reforged_sword",
     "name": "斷劍・重鑄",
     "type": "weapon",
-    "icon": "ico_wp_chixiao",
+    "icon": "ico_wp_reforged_sword",
     "price": 0,
     "desc": "以天裂深處的斷刃重鑄。劍身完整，褪色的布仍纏在劍柄上。",
     "mod": { "atk": 28, "spd": 2 }
@@ -120,7 +120,7 @@
     "id": "dragon_ward",
     "name": "龍鱗護符",
     "type": "accessory",
-    "icon": "ico_mt_dragon_scale",
+    "icon": "ico_ac_dragon_ward",
     "price": 360,
     "desc": "以龍鱗為心、符紙為衣的護符，水火難侵。",
     "mod": { "def": 8, "spd": 2 }

@@ -1,6 +1,6 @@
 {
- "generated": "2026-12-16T05:33:18.943Z",
- "count": 276,
+ "generated": "2026-12-17T01:59:48.220Z",
+ "count": 290,
  "images": {
   "design_chuyunche": {
    "id": "design_chuyunche",
@@ -344,6 +344,15 @@
    "w": 2560,
    "h": 1440
   },
+  "bg_ch01_home": {
+   "id": "bg_ch01_home",
+   "code": "A33",
+   "path": "assets/bg/ch01/bg_ch01_home.webp",
+   "kind": "bg",
+   "desc": "楚雲澈的家・內景",
+   "w": 2560,
+   "h": 1440
+  },
   "cg_ch01_awaken": {
    "id": "cg_ch01_awaken",
    "code": "B01",
@@ -422,6 +431,60 @@
    "path": "assets/cg/cg_chapter_title.webp",
    "kind": "cg",
    "desc": "章節字卡底圖",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch01_well_sword": {
+   "id": "cg_ch01_well_sword",
+   "code": "B10",
+   "path": "assets/cg/cg_ch01_well_sword.webp",
+   "kind": "cg",
+   "desc": "古井拾劍",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch02_inn_night": {
+   "id": "cg_ch02_inn_night",
+   "code": "B11",
+   "path": "assets/cg/cg_ch02_inn_night.webp",
+   "kind": "cg",
+   "desc": "客棧夜談",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch03_xuanzhen_memory": {
+   "id": "cg_ch03_xuanzhen_memory",
+   "code": "B12",
+   "path": "assets/cg/cg_ch03_xuanzhen_memory.webp",
+   "kind": "cg",
+   "desc": "玄真回憶無名劍客",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch04_ritual_fox": {
+   "id": "cg_ch04_ritual_fox",
+   "code": "B13",
+   "path": "assets/cg/cg_ch04_ritual_fox.webp",
+   "kind": "cg",
+   "desc": "祭壇白狐虛影",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch05_fox_awaken": {
+   "id": "cg_ch05_fox_awaken",
+   "code": "B14",
+   "path": "assets/cg/cg_ch05_fox_awaken.webp",
+   "kind": "cg",
+   "desc": "白狐血脈覺醒",
+   "w": 2560,
+   "h": 1440
+  },
+  "cg_ch05_reforge": {
+   "id": "cg_ch05_reforge",
+   "code": "B15",
+   "path": "assets/cg/cg_ch05_reforge.webp",
+   "kind": "cg",
+   "desc": "天裂前斷劍重鑄",
    "w": 2560,
    "h": 1440
   },
@@ -602,6 +665,42 @@
    "path": "assets/char/portrait/por_suwan_fox.webp",
    "kind": "portrait",
    "desc": "蘇綰・靈狐真身",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_tieniu_sad": {
+   "id": "por_tieniu_sad",
+   "code": "C21",
+   "path": "assets/char/portrait/por_tieniu_sad.webp",
+   "kind": "portrait",
+   "desc": "鐵牛・落寞",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_liuruyan_soft": {
+   "id": "por_liuruyan_soft",
+   "code": "C22",
+   "path": "assets/char/portrait/por_liuruyan_soft.webp",
+   "kind": "portrait",
+   "desc": "柳如煙・釋然",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_xuanzhen_sad": {
+   "id": "por_xuanzhen_sad",
+   "code": "C23",
+   "path": "assets/char/portrait/por_xuanzhen_sad.webp",
+   "kind": "portrait",
+   "desc": "玄真・愧疚",
+   "w": 2048,
+   "h": 3072
+  },
+  "por_suwan_ritual_smile": {
+   "id": "por_suwan_ritual_smile",
+   "code": "C24",
+   "path": "assets/char/portrait/por_suwan_ritual_smile.webp",
+   "kind": "portrait",
+   "desc": "蘇綰・祭服・堅定微笑",
    "w": 2048,
    "h": 3072
   },
@@ -3720,6 +3819,33 @@
    "path": "assets/item/ico_qs_sword_shard.webp",
    "kind": "icon",
    "desc": "斷劍碎片",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_broken_sword": {
+   "id": "ico_wp_broken_sword",
+   "code": "G55",
+   "path": "assets/item/ico_wp_broken_sword.webp",
+   "kind": "icon",
+   "desc": "斷劍",
+   "w": 512,
+   "h": 512
+  },
+  "ico_wp_reforged_sword": {
+   "id": "ico_wp_reforged_sword",
+   "code": "G56",
+   "path": "assets/item/ico_wp_reforged_sword.webp",
+   "kind": "icon",
+   "desc": "斷劍・重鑄",
+   "w": 512,
+   "h": 512
+  },
+  "ico_ac_dragon_ward": {
+   "id": "ico_ac_dragon_ward",
+   "code": "G57",
+   "path": "assets/item/ico_ac_dragon_ward.webp",
+   "kind": "icon",
+   "desc": "龍鱗護符",
    "w": 512,
    "h": 512
   },

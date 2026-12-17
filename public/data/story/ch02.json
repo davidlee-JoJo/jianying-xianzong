@@ -353,11 +353,12 @@
     ],
 
     "ch02_inn_talk_first": [
+      { "t": "cg", "id": "cg_ch02_inn_night", "caption": "燈下，三個人第一次像一家人。" },
       { "t": "say", "text": "夜裡，客房的小桌邊點著一盞燈。鐵牛把包袱當枕頭，蘇綰在燈下整理藥瓶。", "narr": true },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "蘇姑娘，俺一直想問。妳見了血都手抖，咋還當藥師？" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_shy", "text": "……因為我娘也是藥師。她說，怕血的人才會記得止血。" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "那你呢？力氣這麼大，以前是做什麼的？" },
-      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺以前在山寨混過。別人說俺傻，只有寨主說俺力氣大，能護人。" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_sad", "text": "俺以前在山寨混過。別人說俺傻，只有寨主說俺力氣大，能護人。" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "後來寨子散了，俺就四處走。直到遇見你們，才算又有地方使力氣。" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_smile", "text": "那以後，你護人，我護你。" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_laugh", "text": "好！那俺可得多吃兩碗飯！" },

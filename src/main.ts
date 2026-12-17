@@ -63,6 +63,7 @@ let fadeEl: HTMLDivElement;
 type Mode = 'title' | 'world' | 'battle';
 let mode: Mode = 'title';
 let scriptRunning = false;
+let scriptToTitle = false;
 let titleEl: HTMLDivElement | null = null;
 
 /* ================================================================
@@ -344,6 +345,7 @@ async function handleExit(e: ExitDef) {
 async function runScript(label: string): Promise<void> {
   if (scriptRunning) return;
   scriptRunning = true;
+  scriptToTitle = false;
   scene.blocked = true;
   hud.hide();
 
@@ -390,6 +392,13 @@ async function runScript(label: string): Promise<void> {
   }
 
   saveToSlot(AUTO_SLOT);
+
+  if (scriptToTitle) {
+    scriptToTitle = false;
+    await fadeTo(1, 450);
+    showTitle();
+    await fadeTo(0, 350);
+  }
 }
 
 async function execCmd(c: StoryCmd): Promise<string | 'stop' | null> {
@@ -545,6 +554,10 @@ async function execCmd(c: StoryCmd): Promise<string | 'stop' | null> {
       await wait(320);
       return null;
     }
+
+    case 'title':
+      scriptToTitle = true;
+      return 'stop';
 
     case 'end':
       return 'stop';

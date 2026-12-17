@@ -128,6 +128,16 @@
         "script": "ch05_bats"
       },
       {
+        "id": "map_cache",
+        "x": 0.9,
+        "y": 0.46,
+        "kind": "point",
+        "label": "血池旁的石壁紋路",
+        "script": "ch05_map_cache",
+        "showIf": "has_map_fragment",
+        "hideIf": "ch05_map_cache_open"
+      },
+      {
         "id": "blood_fight",
         "x": 0.42,
         "y": 0.52,

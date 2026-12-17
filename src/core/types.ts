@@ -270,6 +270,8 @@ export type StoryCmd =
   | { t: 'shop'; id: string }
   /** 全隊回滿生命與真氣（旅店、丹房等休息點） */
   | { t: 'heal' }
+  /** 劇情結束後淡出返回標題畫面（結局用） */
+  | { t: 'title' }
   | { t: 'end' };
 
 export interface StoryFile {

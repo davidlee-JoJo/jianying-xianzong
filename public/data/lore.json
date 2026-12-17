@@ -52,7 +52,7 @@
       "id": "lore_sword",
       "category": "見聞",
       "title": "斷劍",
-      "image": "ico_wp_iron_sword",
+      "image": "ico_wp_broken_sword",
       "text": "無名劍客的佩劍。百年前那一戰折斷後，只留下一縷劍意藏在劍中，會說話、會記仇，也會在深夜想起舊事。",
       "unlockAny": ["sword_awake"]
     },
@@ -84,7 +84,7 @@
       "id": "lore_bloodline",
       "category": "見聞",
       "title": "白狐血脈",
-      "image": "por_suwan_ritual",
+      "image": "por_suwan_ritual_smile",
       "text": "雪原白狐一族的血脈。能與百年前的封印共鳴，也能化為守護他人的淨世之力。",
       "unlockAny": ["suwan_awakened"]
     },
@@ -103,6 +103,30 @@
       "image": "por_suwan_fox",
       "text": "劍光盡頭，樹下的人像是等了很久。也許這一切，並不是第一次發生。",
       "unlockAny": ["ending_c"]
+    },
+    {
+      "id": "lore_ending_a",
+      "category": "見聞",
+      "title": "結局 A・團圓",
+      "image": "cg_ending_a",
+      "text": "青石村的霧散了。藥鋪的燈、酒肆的燈、村口那盞等了很久的燈，都亮著。",
+      "unlockAny": ["ending_a"]
+    },
+    {
+      "id": "lore_ending_b",
+      "category": "見聞",
+      "title": "結局 B・獨行",
+      "image": "cg_ending_b",
+      "text": "雪落在劍鞘上，很快就化了。路還在腳下，而身邊有人願意一起走。",
+      "unlockAny": ["ending_b"]
+    },
+    {
+      "id": "lore_half_jade",
+      "category": "見聞",
+      "title": "半塊玉佩",
+      "image": "ico_qs_half_jade",
+      "text": "楚雲澈與蘇綰各執半塊的玉佩。合起來，背面刻著：劍在，燈不滅。那是百年前無名劍客與白狐族的盟約。",
+      "unlockAny": ["ch01_jade_given"]
     }
   ],
   "bonds": [

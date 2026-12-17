@@ -34,7 +34,8 @@
         "x": 0.35,
         "y": 0.55,
         "sprite": "walk_suwan",
-        "script": "ch02_suwan"
+        "script": "ch02_suwan",
+        "hideIf": "suwan_joined"
       },
       {
         "id": "merchant",
@@ -169,7 +170,8 @@
         "x": 0.32,
         "y": 0.55,
         "sprite": "walk_tieniu",
-        "script": "ch02_tieniu"
+        "script": "ch02_tieniu",
+        "hideIf": "tieniu_joined"
       },
       {
         "id": "drunk",

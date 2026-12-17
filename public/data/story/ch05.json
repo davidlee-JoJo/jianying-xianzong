@@ -11,12 +11,43 @@
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "百年前能封住蒼梧，靠的不只是劍，還有我們的血。" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "所以蠱母才非要抓妳不可？" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "是。以前我總躲著，怕血，也怕自己。現在，我不能再躲了。" },
+      { "t": "if", "flag": "ch01_jade_given", "then": "ch05_jade_reveal", "else": "ch05_jade_skip" }
+    ],
+
+    "ch05_jade_reveal": [
+      { "t": "say", "text": "你忽然想起懷裡那半塊玉佩。它正貼著胸口微微發燙。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "蘇綰，妳見過這個嗎？" },
+      { "t": "say", "text": "你取出半塊玉佩。蘇綰怔了一下，從貼身的藥囊裡拿出另外半塊。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "這是……我娘留給我的。她說，另外半塊在一個會帶著斷劍來找我的少年身上。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "她把我送到人間，自己回了雪原。這些年，我一直在找回去的路。" },
+      { "t": "say", "text": "兩半玉佩合在一起，斷口嚴絲合縫。背面刻著一行極小的字：劍在，燈不滅。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "那是百年前的盟約。無名劍客與白狐族，各執半塊。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "所以我娘……" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual_smile", "text": "她沒有拋下你。她只是把路留給你走。" },
+      { "t": "goto", "label": "ch05_jade_continue" }
+    ],
+
+    "ch05_jade_skip": [
+      { "t": "say", "text": "蘇綰的祭服上，銀線狐紋在冷風裡泛著微光。", "narr": true },
+      { "t": "goto", "label": "ch05_jade_continue" }
+    ],
+
+    "ch05_jade_continue": [
       { "t": "say", "text": "祭服上的銀紋亮起微光，順著她的指尖流向你腰間的斷劍。", "narr": true },
       { "t": "say", "who": "斷劍", "text": "……白狐的後人。原來如此。" },
       { "t": "learn", "id": "suwan", "skill": "light" },
       { "t": "flag", "name": "suwan_awakened" },
+      { "t": "cg", "id": "cg_ch05_fox_awaken", "caption": "祭服上的銀紋亮起，白狐的靈在她身後睜開了眼。" },
       { "t": "say", "text": "蘇綰閉上眼，輕輕吐出一口氣。一圈柔和的白光在眾人身邊散開。", "narr": true },
-      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "走吧。這一次，換我護著你們。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual_smile", "text": "走吧。這一次，換我護著你們。" },
+      { "t": "say", "text": "玄真在石階上生了一小堆火，柳如煙靠在牆邊擦刀。五個人圍著那點光，誰也沒有先開口。", "narr": true },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "等這趟結束，俺想在青石村開間酒館。" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "開酒館？我怕你先把自己喝垮。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "年輕人，酒館要開，記得留一罈給老夫。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual_smile", "text": "那我要在隔壁開藥鋪。誰喝醉了，就來我這裡喝醒酒湯。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "那我呢？" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual_smile", "text": "你負責把燈點亮。" },
+      { "t": "say", "who": "斷劍", "text": "……那就這麼說定了。誰都不許失約。" },
       { "t": "end" }
     ],
 
@@ -30,12 +61,13 @@
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "前輩怎麼會在這裡？" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "劍冢的劍意告訴我，蒼梧醒了。百年前沒殺成他，這次不能再失手。" },
       { "t": "say", "text": "他說這句話時，手指在葫蘆上停了很久。", "narr": true },
-      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "百年前，拿著這柄斷劍的人走進天裂前，也來找老夫喝過最後一杯。那時老夫沒攔住他。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_sad", "text": "百年前，拿著這柄斷劍的人走進天裂前，也來找老夫喝過最後一杯。那時老夫沒攔住他。" },
       { "t": "say", "who": "斷劍", "text": "玄真。那杯酒，他還欠著你。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "這次，有人等著我回來。" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "老夫守著入口。你們往裡走，別回頭。" },
       { "t": "give", "item": "supreme_pill", "qty": 1 },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "活著回來。老夫還想跟你喝一杯。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_sad", "text": "百年前，老夫欠他一句對不起。這次，你回來以後，老夫親自去跟他說。" },
       { "t": "flag", "name": "ch05_xz_gift" },
       { "t": "flag", "name": "bond_xuanzhen_2" },
       { "t": "goto", "label": "ch05_xuanzhen_shop" }
@@ -65,12 +97,47 @@
       { "t": "give", "item": "soul_crystal", "qty": 1 },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "別死。死了，就沒人替我作證了。" },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "還有，那藥師丫頭的血脈，比我想的還麻煩。進去之後，看好她。" },
+      { "t": "if", "flag": "ch03_spy_done", "then": "ch05_liuruyan_spy_extra", "else": "ch05_liuruyan_gift" }
+    ],
+
+    "ch05_liuruyan_spy_extra": [
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "天樞閣那個密探，是不是也找過你？他說的半枚令牌，就在我身上。" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_soft", "text": "哪天我死了，記得幫我丟進海裡。別讓那些人拿它去開不該開的門。" },
+      { "t": "goto", "label": "ch05_liuruyan_gift" }
+    ],
+
+    "ch05_liuruyan_gift": [
       { "t": "flag", "name": "ch05_lry_gift" },
       { "t": "end" }
     ],
 
     "ch05_liuruyan_after": [
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "還活著？那就好。往裡走吧。" },
+      { "t": "end" }
+    ],
+
+    "ch05_map_cache": [
+      { "t": "say", "text": "血池旁的石壁刻著褪色的陣紋。地圖殘卷上的線條，似乎能和這裡對上。", "narr": true },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "攤開地圖殘卷對照。", "goto": "ch05_map_cache_open" },
+          { "text": "先離開。", "goto": "ch05_map_cache_leave" }
+        ]
+      }
+    ],
+
+    "ch05_map_cache_open": [
+      { "t": "take", "item": "map_fragment", "qty": 1 },
+      { "t": "say", "text": "殘卷貼上石壁，紋路亮起。石壁無聲滑開，裡頭躺著一枚龍鱗護符與一顆魂晶。", "narr": true },
+      { "t": "give", "item": "dragon_ward", "qty": 1 },
+      { "t": "give", "item": "soul_crystal", "qty": 1 },
+      { "t": "flag", "name": "ch05_map_cache_open" },
+      { "t": "end" }
+    ],
+
+    "ch05_map_cache_leave": [
+      { "t": "say", "text": "你把石壁上的紋路記在心裡，決定之後再來。", "narr": true },
       { "t": "end" }
     ],
 
@@ -101,6 +168,8 @@
       { "t": "say", "text": "白骨沉入血池。水面平靜下來，露出一條通往王座廳的路。", "narr": true },
       { "t": "flag", "name": "ch05_blood_clear" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "這地方，俺一點都不喜歡。" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "不過只要你們在，俺就不怕。以前在山寨，俺只學會打架；現在俺知道，力氣是用來護住身邊人的。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_smile", "text": "嗯。所以我們才走到這裡。" },
       { "t": "end" }
     ],
 
@@ -141,10 +210,13 @@
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "百年了。你們人類，還是這麼喜歡打擾別人睡覺。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "妖狼王、澤主蛟龍、蠱母……都是你放出來的？" },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "牠們只是先醒來的。真正該醒的，是我。" },
-      { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "你腰間那柄斷劍，本來就是我的。還給我，我可以讓你死得痛快些。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你為什麼非要醒來？" },
+      { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "百年前，我替人間擋過天劫。他們卻嫌我太強，聯手把我封在地底，連名字都抹去。" },
+      { "t": "say", "who": "斷劍", "text": "你只說了一半。當年你以眾生為薪，想換自己長生；我們才不得不出手。" },
+      { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "成王敗寇，向來如此。你腰間那柄斷劍，本來就是我的。它裡頭有我一半的命門——還給我，我可以讓你死得痛快些。" },
       { "t": "say", "who": "斷劍", "text": "胡說。我是無名劍客的劍。百年前折斷我的，正是你。" },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "一柄斷劍，也配提那個名字？當年他寧可把自己燒成劍意，也不肯把劍交出來。" },
-      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "所以你就怕它，怕到現在還想把它奪回去。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "所以你就怕它，怕到現在還想把它奪回去。你怕的不是劍，是你自己做過的事。" },
       { "t": "say", "text": "蒼梧伸出手。你腰間的劍劇烈震動，卻沒有離開劍鞘。", "narr": true },
       { "t": "say", "text": "你握住劍柄。劍身傳來一陣很輕的震顫，像有人在笑。", "narr": true },
       { "t": "battle", "id": "ch05_boss", "win": "ch05_boss_win", "lose": "ch05_boss_lose" }
@@ -176,10 +248,14 @@
       { "t": "say", "who": "斷劍", "text": "把它給我。百年前缺的那一截，該回來了。" },
       { "t": "take", "item": "sword_shard", "qty": 1 },
       { "t": "say", "text": "碎片貼上斷劍的缺口。火光從裂縫裡透出來，斷劍重新長出完整的劍鋒。", "narr": true },
+      { "t": "cg", "id": "cg_ch05_reforge", "caption": "碎片歸位，斷劍重鑄。" },
       { "t": "give", "item": "reforged_sword", "qty": 1 },
       { "t": "equip", "id": "chuyunche", "item": "reforged_sword" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "它的劍意……完整了。" },
       { "t": "say", "who": "斷劍", "text": "走吧。這一次，讓你看看我原來的樣子。" },
+      { "t": "say", "who": "斷劍", "text": "百年前，站在這裡的除了我，還有一個人。她穿著白狐的祭服。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "……原來那不是夢。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_saint", "text": "這一次，我們一起走完。" },
       { "t": "say", "text": "天裂之下，蒼梧的真身盤踞在虛空裡。那是一團由無數斷劍組成的黑影。", "narr": true },
       { "t": "say", "who": "蒼梧", "portrait": "por_cangwu_human", "text": "來吧，持劍者。讓我看看，這百年你學到了什麼。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_saint", "text": "我學到的是——劍不是用來殺人的。" },
@@ -195,13 +271,43 @@
       { "t": "say", "text": "蒼梧的身影散進光裡，像終於放下了什麼。", "narr": true },
       { "t": "say", "text": "光塵散去。你站在虛空邊緣，身後是蘇綰、鐵牛，還有遠遠趕來的玄真與柳如煙。", "narr": true },
       { "t": "flag", "name": "ch05_clear" },
-      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "結束了。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual_smile", "text": "結束了。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_saint", "text": "嗯。結束了。" },
       { "t": "say", "text": "蘇綰走到你身邊，祭服上的銀紋已經暗了下去。她抬頭望著天裂合攏的地方，眼神忽然有些遙遠。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "那道劍光……我好像見過。很久很久以前。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_saint", "text": "我也是。好像在很久以前，我也曾站在這裡。" },
+      { "t": "say", "who": "斷劍", "text": "百年前那一戰，最後燒掉的不只是村子。還有你們沒來得及記住的臉。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_saint", "text": "我夢裡那場火……不是夢？" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "是我們上一次沒能走完的路。" },
       { "t": "say", "who": "斷劍", "text": "……別想了。先把這一世走完。" },
-      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "嗯。這一世，我們都在。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual_smile", "text": "嗯。這一世，我們都在。" },
+      { "t": "if", "flag": "trial_answer_guard", "then": "ch05_trial_echo_guard", "else": "ch05_trial_echo_check_origin" }
+    ],
+
+    "ch05_trial_echo_guard": [
+      { "t": "say", "who": "斷劍", "text": "你說過，不想再看著誰死在霧裡。今天，你做到了。" },
+      { "t": "goto", "label": "ch05_trial_choice" }
+    ],
+
+    "ch05_trial_echo_check_origin": [
+      { "t": "if", "flag": "trial_answer_origin", "then": "ch05_trial_echo_origin", "else": "ch05_trial_echo_check_strength" }
+    ],
+
+    "ch05_trial_echo_origin": [
+      { "t": "say", "who": "斷劍", "text": "你問過自己是誰。答案不在過去，在你選的這條路上。" },
+      { "t": "goto", "label": "ch05_trial_choice" }
+    ],
+
+    "ch05_trial_echo_check_strength": [
+      { "t": "if", "flag": "trial_answer_strength", "then": "ch05_trial_echo_strength", "else": "ch05_trial_choice" }
+    ],
+
+    "ch05_trial_echo_strength": [
+      { "t": "say", "who": "斷劍", "text": "你曾說想變強。現在你知道了，變強是為了護住什麼。" },
+      { "t": "goto", "label": "ch05_trial_choice" }
+    ],
+
+    "ch05_trial_choice": [
       {
         "t": "choice",
         "opts": [
@@ -241,21 +347,39 @@
 
     "ch05_ending_a_suwan": [
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_smile", "text": "藥鋪的燈，我會替你留一盞。" },
-      { "t": "goto", "label": "ch05_ending_a_finish" }
+      { "t": "goto", "label": "ch05_ending_a_check_xuanzhen" }
     ],
 
     "ch05_ending_a_check_tieniu": [
-      { "t": "if", "flag": "bond_tieniu_2", "then": "ch05_ending_a_tieniu", "else": "ch05_ending_a_finish" }
+      { "t": "if", "flag": "bond_tieniu_2", "then": "ch05_ending_a_tieniu", "else": "ch05_ending_a_check_xuanzhen" }
     ],
 
     "ch05_ending_a_tieniu": [
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_laugh", "text": "俺就說吧，跟著你準沒錯！以後誰敢欺負你，先問過俺的斧頭！" },
+      { "t": "goto", "label": "ch05_ending_a_check_xuanzhen" }
+    ],
+
+    "ch05_ending_a_check_xuanzhen": [
+      { "t": "if", "flag": "bond_xuanzhen_2", "then": "ch05_ending_a_xuanzhen", "else": "ch05_ending_a_check_liuruyan" }
+    ],
+
+    "ch05_ending_a_xuanzhen": [
+      { "t": "say", "text": "玄真在酒肆門口朝你舉了舉葫蘆。沒有說話，眼裡卻沒有醉意。", "narr": true },
+      { "t": "goto", "label": "ch05_ending_a_check_liuruyan" }
+    ],
+
+    "ch05_ending_a_check_liuruyan": [
+      { "t": "if", "flag": "bond_liuruyan_2", "then": "ch05_ending_a_liuruyan", "else": "ch05_ending_a_finish" }
+    ],
+
+    "ch05_ending_a_liuruyan": [
+      { "t": "say", "text": "柳如煙臨走前把一枚柳葉匕留在窗台上，壓著一張字條：「下次路過，記得留一罈酒。」", "narr": true },
       { "t": "goto", "label": "ch05_ending_a_finish" }
     ],
 
     "ch05_ending_a_finish": [
       { "t": "say", "text": "結局 A・團圓", "narr": true },
-      { "t": "end" }
+      { "t": "title" }
     ],
 
     "ch05_ending_b": [
@@ -273,19 +397,37 @@
         "t": "if",
         "flag": "bond_suwan_2",
         "then": "ch05_ending_b_suwan",
-        "else": "ch05_ending_b_end"
+        "else": "ch05_ending_b_check_xuanzhen"
       }
     ],
 
     "ch05_ending_b_suwan": [
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "不管下一站是哪，我都跟著。" },
+      { "t": "goto", "label": "ch05_ending_b_check_xuanzhen" }
+    ],
+
+    "ch05_ending_b_check_xuanzhen": [
+      { "t": "if", "flag": "bond_xuanzhen_2", "then": "ch05_ending_b_xuanzhen", "else": "ch05_ending_b_check_liuruyan" }
+    ],
+
+    "ch05_ending_b_xuanzhen": [
+      { "t": "say", "text": "玄真把最後一口酒灑在雪地裡：「敬百年前那位沒留下名字的劍客，也敬你。」", "narr": true },
+      { "t": "goto", "label": "ch05_ending_b_check_liuruyan" }
+    ],
+
+    "ch05_ending_b_check_liuruyan": [
+      { "t": "if", "flag": "bond_liuruyan_2", "then": "ch05_ending_b_liuruyan", "else": "ch05_ending_b_end" }
+    ],
+
+    "ch05_ending_b_liuruyan": [
+      { "t": "say", "text": "柳如煙最後一次「剛好路過」時，把半枚令牌塞給你：「留著。哪天我死了，至少還有人記得我來過。」", "narr": true },
       { "t": "goto", "label": "ch05_ending_b_end" }
     ],
 
     "ch05_ending_b_end": [
       { "t": "say", "text": "斷劍說，路還長。你說，正好。", "narr": true },
       { "t": "say", "text": "結局 B・獨行", "narr": true },
-      { "t": "end" }
+      { "t": "title" }
     ],
 
     "ch05_ending_c": [
@@ -314,10 +456,11 @@
       { "t": "say", "text": "你走過去。樹下的人抬起頭，眼裡映著一道很舊的劍光。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_fox", "text": "……你終於想起來了。" },
       { "t": "say", "text": "這一次，你沒有問她是誰。", "narr": true },
+      { "t": "say", "text": "你想起夢裡那場火，想起劍柄上褪色的布，想起有人曾對你說：別鬆手。", "narr": true },
       { "t": "say", "text": "【後來】有人說，青石村又有個採藥少年在古井裡撿到一柄斷劍；有個怕血的藥師總在別人有難時出現；有個大漢守著一盞燈；還有個嘴壞的刺客，說她只是剛好路過。", "narr": true },
       { "t": "say", "text": "劍光盡頭，是另一個開始。", "narr": true },
       { "t": "say", "text": "結局 C・輪迴", "narr": true },
-      { "t": "end" }
+      { "t": "title" }
     ]
   }
 }

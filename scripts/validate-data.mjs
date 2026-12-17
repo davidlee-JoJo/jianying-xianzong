@@ -132,6 +132,7 @@ for (const [label, cmds] of Object.entries(story)) {
         break;
       case 'fade':
       case 'heal':
+      case 'title':
       case 'end':
         break;
       default:

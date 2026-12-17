@@ -59,14 +59,13 @@
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "是。要查清楚，得進劍冢。歷代祖師的劍，都葬在那裡。" },
       { "t": "say", "text": "他的目光落在你腰間的斷劍上，停了一瞬。", "narr": true },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "你腰間那柄劍……劍柄上纏的布，是蜀山百年前的舊制。去吧，玄真會帶你進正殿。" },
-      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "劍冢之門，我已經開了。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "進劍冢前，先到正殿過我這一關。不是比劍，是問心。" },
       { "t": "flag", "name": "ch03_sectmaster_met" },
-      { "t": "flag", "name": "ch03_trial" },
       { "t": "end" }
     ],
 
     "ch03_sectmaster_after": [
-      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "劍冢之門已開。玄真在正殿等你。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "玄真在正殿等你。進劍冢前，先來正殿問心。" },
       { "t": "end" }
     ],
 
@@ -172,6 +171,10 @@
     ],
 
     "ch03_library": [
+      { "t": "if", "flag": "ch03_clear", "then": "ch03_library_clear", "else": "ch03_library_check" }
+    ],
+
+    "ch03_library_check": [
       { "t": "if", "flag": "ch03_library_read", "then": "ch03_library_after", "else": "ch03_library_first" }
     ],
 
@@ -179,6 +182,7 @@
       { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "藏經閣的殘卷，記載著百年前那一戰。" },
       { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "封印妖神的，不只是蜀山。還有苗疆的蠱師、天樞閣的刺客……以及一個沒有留下名字的劍客。" },
       { "t": "give", "item": "map_fragment", "qty": 1 },
+      { "t": "flag", "name": "has_map_fragment" },
       { "t": "say", "text": "殘卷的角落，畫著一枚斷劍的紋樣。和你在青石村看到的一模一樣。", "narr": true },
       { "t": "say", "who": "斷劍", "text": "那個人……不肯留下名字。他說，劍記得就夠了。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你認識他？" },
@@ -189,6 +193,30 @@
 
     "ch03_library_after": [
       { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "殘卷你看過了。斷劍的紋樣，和青石村那封書信一模一樣。" },
+      { "t": "end" }
+    ],
+
+    "ch03_library_clear": [
+      { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "劍冢的劍意已隨你下山。藏經閣的殘卷，往後會添上你的名字。" },
+      { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "去吧。苗疆之後，還有更深的地宮等著你。" },
+      { "t": "end" }
+    ],
+
+    "ch03_chest_map": [
+      { "t": "say", "text": "木匣上了鎖，卻沒有鎖孔。你輕輕一推，匣蓋便彈開了。", "narr": true },
+      { "t": "say", "text": "裡頭躺著一卷發黃的地圖殘卷，角落畫著一枚斷劍的紋樣。", "narr": true },
+      { "t": "give", "item": "map_fragment", "qty": 1 },
+      { "t": "flag", "name": "has_map_fragment" },
+      { "t": "end" }
+    ],
+
+    "ch03_mural": [
+      { "t": "say", "text": "劍冢入口立著一面風化的石碑。碑上刻著百年前那一戰的名字。", "narr": true },
+      { "t": "say", "text": "蜀山、苗疆、天樞閣……以及一個被人用劍刮去的名字。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "別看了。那個人說過，劍記得就夠了。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "他為什麼不願留下名字？" },
+      { "t": "say", "who": "斷劍", "text": "因為他怕後來的人，只記得他的名字，卻忘了自己為什麼拿劍。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……我會記得的。" },
       { "t": "end" }
     ],
 
@@ -268,8 +296,9 @@
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "劍冢的劍意，認你為主了。以後的路，會更難走。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "前輩，你認識我這柄劍，對嗎？" },
       { "t": "say", "text": "玄真看著你腰間的斷劍，酒意忽然退了大半。", "narr": true },
-      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "百年前，拿著這柄劍的人，連名字都沒留下。他一個人走進天裂，把蒼梧封了回去。" },
-      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "老夫答應替他守著封印。守著守著，就守成了酒鬼。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_sad", "text": "百年前，拿著這柄劍的人，連名字都沒留下。他一個人走進天裂，把蒼梧封了回去。" },
+      { "t": "cg", "id": "cg_ch03_xuanzhen_memory", "caption": "百年前，有人提著一柄斷劍，獨自走進天裂。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_sad", "text": "老夫答應替他守著封印。守著守著，就守成了酒鬼。" },
       { "t": "say", "who": "斷劍", "text": "他盡力了。你不必替他賠罪。" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "呵……連劍都這麼說。也罷，這頓酒，老夫總算能少欠一口。" },
       { "t": "say", "text": "玄真看著你，眼神清醒得不像一個醉漢。", "narr": true },
