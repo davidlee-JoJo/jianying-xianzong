@@ -4,7 +4,8 @@
 
 import { assets } from '../assets/loader';
 import { audio } from '../core/audio';
-import type { ItemDef } from '../core/types';
+import { skillIcon } from '../core/skillIcon';
+import type { ItemDef, LoreEntry, SkillDef } from '../core/types';
 import { el } from '../core/util';
 import { db, getChar, getItem, getMap } from '../data/db';
 import {
@@ -12,6 +13,7 @@ import {
   clampMember,
   equipItem,
   expToNext,
+  hasFlag,
   inventoryList,
   itemCount,
   maxHp,
@@ -31,7 +33,7 @@ export interface MenuHandlers {
   onTitle: () => void;
 }
 
-type Tab = 'status' | 'items' | 'alchemy' | 'save' | 'system';
+type Tab = 'status' | 'items' | 'alchemy' | 'lore' | 'save' | 'system';
 
 export class Menu {
   private layer: HTMLElement;
@@ -95,6 +97,7 @@ export class Menu {
       ['status', '狀態'],
       ['items', '道具'],
       ['alchemy', '煉丹'],
+      ['lore', '見聞錄'],
       ['save', '存檔'],
       ['system', '系統'],
     ];
@@ -122,6 +125,9 @@ export class Menu {
         break;
       case 'alchemy':
         this.renderAlchemy();
+        break;
+      case 'lore':
+        this.renderLore();
         break;
       case 'save':
         this.renderSave();
@@ -167,13 +173,45 @@ export class Menu {
         <div>攻擊 ${s.atk}　防禦 ${s.def}　速度 ${s.spd}　五行 ${elemName(def.element)}</div>
         <div class="d">距離下一級 ${expToNext(m.level) - m.exp} 經驗</div>
       `;
+      meta.appendChild(this.skillRow(m));
       meta.appendChild(this.equipRow(m));
 
       row.append(face, meta);
       body.appendChild(row);
     }
 
-    this.refreshAfterLoad(state.party.map((m) => getChar(m.id)?.portrait));
+    const pending = state.party.map((m) => getChar(m.id)?.portrait);
+    for (const m of state.party) {
+      for (const sid of m.skills) {
+        const sk = db.skills[sid];
+        if (sk) pending.push(skillIcon(sk));
+      }
+    }
+    this.refreshAfterLoad(pending);
+  }
+
+  /** 狀態頁技能列：小圖示 + 技能名 */
+  private skillRow(m: Member) {
+    const wrap = el('div');
+    wrap.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;margin-top:4px';
+    const learned = m.skills
+      .map((sid) => db.skills[sid])
+      .filter((sk): sk is SkillDef => !!sk);
+    if (!learned.length) {
+      wrap.appendChild(el('span', 'd', '尚未習得技能'));
+      return wrap;
+    }
+    for (const sk of learned) {
+      const chip = el('span');
+      chip.title = sk.desc;
+      chip.style.cssText =
+        'display:inline-flex;align-items:center;gap:4px;padding:1px 7px;border:1px solid rgb(200 162 74 / 25%);border-radius:999px;font-size:11px;color:#d8d2c0;background:rgb(47 93 80 / 22%)';
+      const ico = el('span');
+      ico.style.cssText = `width:16px;height:16px;flex:none;background:${assets.cssUrl(skillIcon(sk))} center/contain no-repeat`;
+      chip.append(ico, document.createTextNode(sk.name));
+      wrap.appendChild(chip);
+    }
+    return wrap;
   }
 
   /** 狀態頁的裝備列：三個欄位，點擊更換 */
@@ -412,6 +450,93 @@ export class Menu {
     ]);
   }
 
+  /* ---------------- 見聞錄／羈絆 ---------------- */
+
+  private renderLore() {
+    const body = this.body!;
+    const wrap = el('div');
+    wrap.style.cssText = 'display:flex;flex-direction:column;gap:14px';
+    const assetsToLoad: string[] = ['ui_heart_full', 'ui_heart_empty'];
+
+    const heading = (text: string) => {
+      const h = el('div', 'sub', text);
+      h.style.cssText = 'margin:0 0 6px;color:var(--gold-lt);letter-spacing:0.18em';
+      return h;
+    };
+
+    /* 羈絆 */
+    const bondBox = el('div');
+    bondBox.appendChild(heading('羈絆'));
+    const bondList = el('div');
+    bondList.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px';
+    for (const b of db.lore.bonds) {
+      const score = b.flags.filter((f) => hasFlag(f)).length;
+      const row = el('div');
+      row.style.cssText =
+        'display:flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgb(200 162 74 / 20%);border-radius:10px;background:rgb(30 38 28 / 70%)';
+      const nm = el('span', undefined, b.name);
+      nm.style.cssText = 'font-size:13px;color:var(--gold-lt);min-width:52px';
+      const hearts = el('span');
+      hearts.style.cssText = 'display:inline-flex;gap:3px';
+      for (let i = 0; i < b.max; i++) {
+        const h = el('span');
+        const filled = i < score;
+        h.style.cssText = `width:16px;height:16px;display:inline-block;background:${assets.cssUrl(filled ? 'ui_heart_full' : 'ui_heart_empty')} center/contain no-repeat;opacity:${filled ? 1 : 0.55}`;
+        hearts.appendChild(h);
+      }
+      const desc = el('span', 'd', b.desc);
+      desc.style.cssText = 'font-size:11.5px;line-height:1.5;color:#a9a695';
+      row.append(nm, hearts, desc);
+      bondList.appendChild(row);
+    }
+    bondBox.appendChild(bondList);
+    wrap.appendChild(bondBox);
+
+    const isOpen = (e: LoreEntry) => {
+      const allOk = !e.unlockAll || e.unlockAll.every((f) => hasFlag(f));
+      const anyOk = !e.unlockAny || e.unlockAny.some((f) => hasFlag(f));
+      return allOk && anyOk;
+    };
+
+    const renderEntries = (category: string) => {
+      const box = el('div');
+      box.appendChild(heading(category));
+      const list = el('div');
+      list.style.cssText = 'display:flex;flex-direction:column;gap:8px';
+      for (const e of db.lore.entries.filter((x) => x.category === category)) {
+        const open = isOpen(e);
+        const card = el('div');
+        card.style.cssText =
+          'display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px 12px;border:1px solid rgb(200 162 74 / 20%);border-radius:10px;background:rgb(30 38 28 / 70%)';
+        const thumb = el('div');
+        thumb.style.cssText =
+          'width:58px;height:72px;border:1px solid rgb(200 162 74 / 18%);border-radius:8px;background-color:rgb(16 21 15 / 70%);background-position:center;background-repeat:no-repeat;background-size:contain;display:flex;align-items:center;justify-content:center;color:#6f7a68;font-size:22px';
+        if (open && e.image) {
+          thumb.style.backgroundImage = assets.cssUrl(e.image);
+          assetsToLoad.push(e.image);
+        } else {
+          thumb.textContent = '？';
+        }
+        const info = el('div');
+        const title = el('div', undefined, open ? e.title : '？？？');
+        title.style.cssText = 'font-size:13.5px;color:var(--gold-lt);letter-spacing:0.08em;margin-bottom:4px';
+        const text = el('div', undefined, open ? e.text : '尚未知曉。繼續前行，或許會在某處找到答案。');
+        text.style.cssText = 'font-size:12.5px;line-height:1.75;color:#d8d2c0';
+        if (!open) text.style.color = '#7f8778';
+        info.append(title, text);
+        card.append(thumb, info);
+        list.appendChild(card);
+      }
+      box.appendChild(list);
+      wrap.appendChild(box);
+    };
+
+    renderEntries('人物');
+    renderEntries('見聞');
+    body.appendChild(wrap);
+    this.refreshAfterLoad(assetsToLoad);
+  }
+
   /* ---------------- 存檔 ---------------- */
 
   private renderSave() {
@@ -523,9 +648,13 @@ export class Menu {
 
     body.appendChild(wrap);
 
-    const info = el('div', 'sub', `遊戲時間 ${fmtPlay(state.playtime)}　·　金錢 ${state.gold}`);
+    const info = el('div', 'sub');
     info.style.marginTop = '18px';
+    const coin = el('span');
+    coin.style.cssText = `display:inline-block;width:14px;height:14px;margin:0 4px -2px 0;background:${assets.cssUrl('ui_coin')} center/contain no-repeat`;
+    info.append(document.createTextNode(`遊戲時間 ${fmtPlay(state.playtime)}　·　金錢 `), coin, document.createTextNode(`${state.gold}`));
     body.appendChild(info);
+    this.refreshAfterLoad(['ui_coin']);
   }
 }
 

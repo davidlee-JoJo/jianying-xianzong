@@ -75,6 +75,8 @@ export interface SkillDef {
   hits?: number;
   /** 特效 id（對應 fx_ 素材） */
   fx: string;
+  /** 技能圖示（skl_*），省略時依五行使用元素圖示 */
+  icon?: string;
   desc: string;
   status?: StatusApply;
   /** 無視防禦比例 0~1 */
@@ -119,6 +121,33 @@ export interface RecipeDef {
   qty: number;
   mats: { item: string; qty: number }[];
   gold?: number;
+}
+
+/* ---------------- 見聞錄／羈絆 ---------------- */
+
+export interface LoreEntry {
+  id: string;
+  category: string;
+  title: string;
+  text: string;
+  image?: string;
+  /** 全部满足才解锁 */
+  unlockAll?: string[];
+  /** 任一满足即解锁 */
+  unlockAny?: string[];
+}
+
+export interface BondDef {
+  id: string;
+  name: string;
+  max: number;
+  flags: string[];
+  desc: string;
+}
+
+export interface LoreFile {
+  entries: LoreEntry[];
+  bonds: BondDef[];
 }
 
 /* ---------------- 敵人 ---------------- */
@@ -218,6 +247,16 @@ export type StoryCmd =
   | { t: 'choice'; opts: { text: string; goto: string; setFlag?: string }[] }
   | { t: 'flag'; name: string; value?: boolean }
   | { t: 'give'; item: string; qty?: number }
+  /** 交出／扣除道具（任務道具） */
+  | { t: 'take'; item: string; qty?: number }
+  /** 劇情中自動裝備背包裡的道具；id 省略為楚雲澈 */
+  | { t: 'equip'; id?: string; item: string }
+  /** 劇情中更換場景背景（換地圖或再次指定時才會改變） */
+  | { t: 'bg'; id: string }
+  /** 劇情中切換 BGM；劇情結束後恢復地圖 BGM */
+  | { t: 'bgm'; name: string }
+  /** 指定角色（含暫時離隊者）習得技能 */
+  | { t: 'learn'; id: string; skill: string }
   | { t: 'battle'; id: string; win?: string; lose?: string }
   | { t: 'join'; id: string; level?: number }
   | { t: 'leave'; id: string }
@@ -275,6 +314,8 @@ export interface MemberSave {
   hp: number;
   qi: number;
   equip: { weapon?: string; armor?: string; accessory?: string };
+  /** 已習得技能（舊存檔沒有時由角色預設帶入） */
+  skills?: string[];
 }
 
 export interface SaveData {

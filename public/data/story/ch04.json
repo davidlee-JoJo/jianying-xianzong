@@ -3,12 +3,9 @@
     "ch04_enter": [
       { "t": "say", "text": "苗疆的雨說下就下。山路兩旁的圖騰被雨水沖得發亮。", "narr": true },
       { "t": "say", "text": "你還沒進寨，就聞到了火把和草藥混在一起的氣味。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "苗疆的蠱，比劍上的鏽還會纏人。小心。" },
       { "t": "card", "id": "ui_chapter_04", "title": "第四章", "sub": "苗疆蠱禍" },
       { "t": "end" }
-    ],
-
-    "ch04_chief": [
-      { "t": "if", "flag": "ch04_joined", "then": "ch04_chief_after", "else": "ch04_chief_first" }
     ],
 
     "ch04_chief_first": [
@@ -17,15 +14,22 @@
       { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "你們來晚了。蠱母抓走了那位白衣姑娘。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_sad", "text": "蘇綰？！" },
       { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "蠱母要用她的血，解開百年前的封印。祭壇已經開始了。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_angry", "text": "她若少一根頭髮，我不會放過她。" },
       { "t": "say", "text": "阿蠻的哭聲忽然停了。她抬頭看著你，眼睛紅得嚇人。", "narr": true },
       { "t": "say", "text": "一個黑衣女子從屋簷上落下，落地時沒有聲音。", "narr": true },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "蠱母的老巢在蠱洞。我帶路，你們負責打。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你是誰？為什麼幫我們？" },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "我欠蘇綰一條命。就這麼簡單。" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "還有，她的血不普通。蠱母要的不是血，是血裡睡著的東西。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "什麼東西？" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "路上說。再拖下去，就只剩收屍的份了。" },
       { "t": "leave", "id": "suwan" },
       { "t": "join", "id": "liuruyan", "level": 8 },
       { "t": "flag", "name": "ch04_joined" },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "祭壇在東邊。動作快，蠱母不等人的。" },
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "等等。帶上這枚苗寨令牌。祭壇外圍的蠱陣認得它，能讓你們靠近陣眼。" },
+      { "t": "give", "item": "token", "qty": 1 },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "收好。到了祭壇，它只能替你擋一次。" },
       { "t": "end" }
     ],
 
@@ -38,8 +42,34 @@
       { "t": "end" }
     ],
 
+    "ch04_chief": [
+      { "t": "if", "flag": "ch04_clear", "then": "ch04_chief_clear", "else": "ch04_chief_check" }
+    ],
+
+    "ch04_chief_check": [
+      { "t": "if", "flag": "ch04_joined", "then": "ch04_chief_after", "else": "ch04_chief_first" }
+    ],
+
+    "ch04_chief_clear": [
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "祭壇的陣法散了，寨裡的霧也退了。你們救了阿蠻的蘇姐姐，就是苗寨的恩人。" },
+      { "t": "say", "who": "苗寨族長", "portrait": "por_npc_miao_chief", "text": "往幽冥地宮的路不好走。把藥帶足，別逞強。" },
+      { "t": "heal" },
+      { "t": "shop", "id": "ch04_miao" },
+      { "t": "end" }
+    ],
+
     "ch04_girl": [
+      { "t": "if", "flag": "ch04_clear", "then": "ch04_girl_clear", "else": "ch04_girl_check" }
+    ],
+
+    "ch04_girl_check": [
       { "t": "if", "flag": "ch04_girl_gift", "then": "ch04_girl_after", "else": "ch04_girl_first" }
+    ],
+
+    "ch04_girl_clear": [
+      { "t": "say", "who": "阿蠻", "portrait": "por_npc_miao_girl", "text": "蘇姐姐沒事了！她剛才還教我認草藥呢。" },
+      { "t": "say", "who": "阿蠻", "portrait": "por_npc_miao_girl", "text": "大哥哥，你要平安回來。阿蠻把你的份也一起等。" },
+      { "t": "end" }
     ],
 
     "ch04_girl_first": [
@@ -62,12 +92,39 @@
 
     "ch04_altar_first": [
       { "t": "cg", "id": "cg_ch04_altar", "caption": "祭壇中央，蠱陣已經開始轉動。" },
+      { "t": "say", "text": "你腰間的苗寨令牌忽然發燙，裂成兩半。祭壇外圍的蠱陣讓開了一道縫。", "narr": true },
+      { "t": "take", "item": "token", "qty": 1 },
       { "t": "say", "text": "祭壇的石縫裡滲著暗紅色的光。空氣又濕又甜，像腐爛的花。", "narr": true },
-      { "t": "say", "text": "祭壇中央畫著巨大的蠱陣。蘇綰被綁在陣眼，臉色蒼白。", "narr": true },
+      { "t": "say", "text": "祭壇中央畫著巨大的蠱陣。蘇綰被綁在陣眼，已換上苗疆祭服，臉色蒼白。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "雲澈……別過來……" },
+      { "t": "say", "text": "火光映在她身後，隱約浮出一道雪白的獸影，一閃而逝。", "narr": true },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "別衝動。陣還沒完成，硬闖會觸發蠱蟲。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_sad", "text": "那怎麼辦？" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "她的血在回應陣眼。再拖下去，封印會先從她身上裂開。" },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "先拆陣眼。看到那些爬來爬去的蟲了嗎？" },
       { "t": "say", "text": "柳如煙拔出一對柳葉匕，刀身在火光下薄得幾乎透明。", "narr": true },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "先替蘇綰解開束縛。", "goto": "ch04_altar_save" },
+          { "text": "先破陣眼。", "goto": "ch04_altar_break" }
+        ]
+      }
+    ],
+
+    "ch04_altar_save": [
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "別碰她！陣紋還連在她身上，硬解會先傷到她。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "……聽她的。先破陣。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_sad", "text": "……我知道了。撐住。" },
+      { "t": "flag", "name": "bond_suwan_2" },
+      { "t": "flag", "name": "ch04_altar_seen" },
+      { "t": "say", "text": "你握緊劍，走向祭壇中央。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch04_altar_break": [
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "聰明。先斷陣根，再救人。" },
+      { "t": "flag", "name": "bond_liuruyan_2" },
       { "t": "flag", "name": "ch04_altar_seen" },
       { "t": "say", "text": "你握緊劍，走向祭壇中央。", "narr": true },
       { "t": "end" }
@@ -156,7 +213,7 @@
       { "t": "say", "text": "蠱母站起來時，地上的蟲殼跟著一起浮起，像一件會呼吸的甲。", "narr": true },
       { "t": "say", "who": "蠱母", "portrait": "por_npc_miao_chief", "text": "百年前，你們把我封在地底。現在，該輪到我了。" },
       { "t": "say", "text": "她的聲音有很多層，像無數隻蟲在同時說話。", "narr": true },
-      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "雲澈……別管我……快走……" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_ritual", "text": "雲澈……別管我……快走……" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我來帶妳回去。" },
       { "t": "battle", "id": "ch04_boss", "win": "ch04_boss_win", "lose": "ch04_boss_lose" }
     ],
@@ -166,14 +223,22 @@
       { "t": "say", "text": "你割斷蘇綰身上的繩子。她的手很冷，但還在發抖。", "narr": true },
       { "t": "say", "text": "你扶起蘇綰時，她的藥箱還掛在腰間，裡頭的藥瓶碎了一半。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "你……怎麼這麼慢。" },
-      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "路上有點堵。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_smile", "text": "路上有點堵。" },
       { "t": "say", "text": "她笑了一下，眼淚卻先掉了下來。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "在陣眼裡，我一直聽見有人在唱歌……很古老，像從雪原那邊傳來。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "雪原？" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "大概是夢吧。" },
       { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "行了，別在我面前演。蠱母死了，封印也撐不了多久。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_shy", "text": "柳姑娘……三年前我救妳時，妳還說下次見面要殺我滅口。" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_smirk", "text": "我這不是來了？還順手救了妳。扯平。" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺以前在山寨聽過妳的名號。那時候的柳如煙，可不會為了別人拼命。妳變了。" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_serious", "text": "人總會變的。尤其欠了命之後。" },
       { "t": "leave", "id": "liuruyan" },
       { "t": "join", "id": "suwan", "level": 9 },
-      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "我還有自己的帳要算。天裂的時候，我會再出現。" },
+      { "t": "say", "who": "柳如煙", "portrait": "por_liuruyan_normal", "text": "我還有自己的帳要算。天裂的時候……我大概又會剛好路過。" },
       { "t": "give", "item": "gu_worm", "qty": 2 },
       { "t": "flag", "name": "ch04_clear" },
+      { "t": "flag", "name": "bond_liuruyan" },
       { "t": "say", "text": "蠱洞東側，一條向下的石階通往幽冥地宮。", "narr": true },
       { "t": "end" }
     ],

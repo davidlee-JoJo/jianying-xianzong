@@ -18,6 +18,10 @@
       {
         "item": "demon_core",
         "chance": 0.25
+      },
+      {
+        "item": "wolf_fang",
+        "chance": 0.4
       }
     ]
   },
@@ -86,6 +90,10 @@
     "drops": [
       {
         "item": "demon_core",
+        "chance": 1
+      },
+      {
+        "item": "wolf_fang",
         "chance": 1
       }
     ]
@@ -307,6 +315,10 @@
       {
         "item": "snake_gall",
         "chance": 0.3
+      },
+      {
+        "item": "spider_silk",
+        "chance": 0.7
       }
     ]
   },
@@ -477,10 +489,6 @@
       {
         "item": "soul_crystal",
         "chance": 1
-      },
-      {
-        "item": "sword_shard",
-        "chance": 0.5
       }
     ]
   },

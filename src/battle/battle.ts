@@ -9,6 +9,7 @@
 
 import { assets } from '../assets/loader';
 import { audio } from '../core/audio';
+import { skillIcon } from '../core/skillIcon';
 import type {
   Combatant,
   Element,
@@ -157,6 +158,10 @@ export class Battle {
       if (!d) continue;
       ids.push(d.portrait);
       for (const a of ['idle', 'attack', 'cast', 'hurt']) ids.push(`${d.battle}_${a}`);
+      for (const sid of m.skills) {
+        const sk = getSkill(sid);
+        if (sk) ids.push(skillIcon(sk));
+      }
     }
     for (const id of enc.enemies) {
       const e = getEnemy(id);
@@ -635,14 +640,25 @@ export class Battle {
     const list = el('div');
     list.style.cssText = 'display:flex;flex-direction:column;gap:6px';
 
-    for (const sid of def?.skills ?? []) {
+    const learned = memberOf(slot.c.defId)?.skills ?? def?.skills ?? [];
+    for (const sid of learned) {
       const sk = getSkill(sid);
       if (!sk) continue;
       const can = slot.c.qi >= sk.qi;
       const b = el('button', 'cmd');
       b.style.justifyContent = 'space-between';
       b.disabled = !can;
-      b.innerHTML = `<span>${sk.name}　<span style="color:${ELEMENT_COLOR[sk.element]};font-size:11px">${ELEM_NAME[sk.element]}</span></span><span style="color:#9aa;font-size:11px">${sk.qi} 氣</span>`;
+      const left = el('span');
+      left.style.cssText = 'display:flex;align-items:center;gap:8px;min-width:0';
+      const ico = el('span', 'ico');
+      ico.style.backgroundImage = assets.cssUrl(skillIcon(sk));
+      const nm = el('span', undefined, sk.name);
+      const elm = el('span', undefined, ELEM_NAME[sk.element]);
+      elm.style.cssText = `color:${ELEMENT_COLOR[sk.element]};font-size:11px`;
+      left.append(ico, nm, elm);
+      const cost = el('span', undefined, `${sk.qi} 氣`);
+      cost.style.cssText = 'color:#9aa;font-size:11px;flex:none';
+      b.append(left, cost);
       b.title = sk.desc;
       b.addEventListener('click', () => {
         audio.play('confirm');

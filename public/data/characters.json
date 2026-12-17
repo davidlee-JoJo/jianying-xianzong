@@ -30,7 +30,6 @@
     "joinLevel": 1,
     "bio": "青石村的採藥少年。撿到一把會說話的斷劍後，人生被徹底改寫。",
     "defaultEquip": {
-      "weapon": "iron_sword",
       "armor": "cloth_robe"
     }
   },
@@ -125,7 +124,8 @@
     "skills": [
       "poison_mist",
       "wind_step",
-      "dagger_flurry"
+      "dagger_flurry",
+      "wind"
     ],
     "portrait": "por_liuruyan_normal",
     "battle": "bat_liuruyan",
@@ -159,7 +159,8 @@
     "skills": [
       "wanjian",
       "fire_talisman",
-      "shield"
+      "shield",
+      "thunder"
     ],
     "portrait": "por_xuanzhen_drunk",
     "battle": "bat_xuanzhen",

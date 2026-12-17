@@ -59,6 +59,16 @@
         "y": 0.52,
         "sprite": "walk_sectmaster",
         "script": "ch03_sectmaster"
+      },
+      {
+        "id": "spy",
+        "name": "天樞密探",
+        "x": 0.52,
+        "y": 0.56,
+        "sprite": "walk_spy",
+        "script": "ch03_spy",
+        "showIf": "ch02_clear",
+        "hideIf": "ch03_spy_done"
       }
     ],
     "objects": [
@@ -71,6 +81,14 @@
         "item": "talisman_paper",
         "qty": 2,
         "once": true
+      },
+      {
+        "id": "mountain_golem",
+        "x": 0.8,
+        "y": 0.46,
+        "kind": "point",
+        "label": "山道上的石像",
+        "script": "ch03_golem"
       }
     ]
   },

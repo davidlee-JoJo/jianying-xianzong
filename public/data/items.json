@@ -53,6 +53,24 @@
     "desc": "尋常鐵劍，聊勝於無。",
     "mod": { "atk": 4 }
   },
+  "broken_sword": {
+    "id": "broken_sword",
+    "name": "斷劍",
+    "type": "weapon",
+    "icon": "ico_wp_iron_sword",
+    "price": 0,
+    "desc": "從古井裡撿到的斷劍。劍身只剩半截，劍柄上纏著一圈褪色的布。",
+    "mod": { "atk": 4 }
+  },
+  "reforged_sword": {
+    "id": "reforged_sword",
+    "name": "斷劍・重鑄",
+    "type": "weapon",
+    "icon": "ico_wp_chixiao",
+    "price": 0,
+    "desc": "以天裂深處的斷刃重鑄。劍身完整，褪色的布仍纏在劍柄上。",
+    "mod": { "atk": 28, "spd": 2 }
+  },
   "qingfeng": {
     "id": "qingfeng",
     "name": "青鋒劍",
@@ -89,6 +107,24 @@
     "desc": "溫潤的玉，讓腳步輕盈些。",
     "mod": { "spd": 2 }
   },
+  "charm": {
+    "id": "charm",
+    "name": "護身符",
+    "type": "accessory",
+    "icon": "ico_ac_charm",
+    "price": 120,
+    "desc": "以符紙與藥草縫成的護身符，能安神定心。",
+    "mod": { "def": 4, "spd": 1 }
+  },
+  "dragon_ward": {
+    "id": "dragon_ward",
+    "name": "龍鱗護符",
+    "type": "accessory",
+    "icon": "ico_mt_dragon_scale",
+    "price": 360,
+    "desc": "以龍鱗為心、符紙為衣的護符，水火難侵。",
+    "mod": { "def": 8, "spd": 2 }
+  },
   "demon_core": {
     "id": "demon_core",
     "name": "妖丹",
@@ -96,6 +132,22 @@
     "icon": "ico_mt_demon_core",
     "price": 30,
     "desc": "妖物體內凝結的濁氣結晶。"
+  },
+  "wolf_fang": {
+    "id": "wolf_fang",
+    "name": "狼牙",
+    "type": "material",
+    "icon": "ico_mt_wolf_fang",
+    "price": 25,
+    "desc": "野狼的犬齒，堅硬銳利，可入藥或製符。"
+  },
+  "spider_silk": {
+    "id": "spider_silk",
+    "name": "蛛絲",
+    "type": "material",
+    "icon": "ico_mt_spider_silk",
+    "price": 45,
+    "desc": "毒蛛吐出的絲，韌而帶毒，是煉符的好材料。"
   },
   "letter": {
     "id": "letter",

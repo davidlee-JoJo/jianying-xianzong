@@ -9,19 +9,24 @@ import { Battle } from './battle/battle';
 import { audio } from './core/audio';
 import type { ExitDef, StoryCmd } from './core/types';
 import { clamp, el, wait } from './core/util';
-import { getChar, getItem, getScript, loadData } from './data/db';
+import { getChar, getItem, getScript, getSkill, loadData } from './data/db';
 import { FX } from './fx/fx';
 import {
   addItem,
   addMember,
+  clampMember,
+  equipItem,
   hasFlag,
+  learnSkill,
   leaveMember,
+  memberOf,
   newGame,
   rejoinMember,
+  removeItem,
   setFlag,
   state,
-  clampMember,
   statsOf,
+  type EquipSlot,
 } from './game/state';
 import { AUTO_SLOT, hasAnySave, latestSlot, loadFromSlot, saveToSlot, setThumbProvider } from './save';
 import { Cinematic } from './ui/cinematic';
@@ -380,6 +385,8 @@ async function runScript(label: string): Promise<void> {
     hud.refresh();
     scene.blocked = false;
     scriptRunning = false;
+    /* 劇情暫時切換的 BGM 結束後回到目前地圖主題 */
+    audio.playBgm(bgmForMap(state.mapId));
   }
 
   saveToSlot(AUTO_SLOT);
@@ -408,6 +415,53 @@ async function execCmd(c: StoryCmd): Promise<string | 'stop' | null> {
       hud.toast(`獲得 ${name} ×${c.qty ?? 1}`);
       audio.play('confirm');
       await wait(200);
+      return null;
+    }
+
+    case 'take': {
+      const qty = c.qty ?? 1;
+      if (removeItem(c.item, qty)) {
+        const name = getItem(c.item)?.name ?? c.item;
+        hud.toast(`交出 ${name} ×${qty}`);
+        audio.play('click');
+        await wait(150);
+      }
+      return null;
+    }
+
+    case 'equip': {
+      const m = memberOf(c.id ?? 'chuyunche');
+      const it = getItem(c.item);
+      if (m && it && (it.type === 'weapon' || it.type === 'armor' || it.type === 'accessory')) {
+        if (equipItem(m, it.type as EquipSlot, c.item)) {
+          const cname = getChar(m.id)?.name ?? m.id;
+          hud.toast(`${cname} 裝備了 ${it.name}`);
+          audio.play('confirm');
+          await wait(180);
+        }
+      }
+      return null;
+    }
+
+    case 'bg': {
+      await assets.ensure(c.id);
+      scene.setBgOverride(c.id);
+      return null;
+    }
+
+    case 'bgm': {
+      audio.playBgm(c.name);
+      return null;
+    }
+
+    case 'learn': {
+      if (learnSkill(c.id, c.skill)) {
+        const cname = getChar(c.id)?.name ?? c.id;
+        const sname = getSkill(c.skill)?.name ?? c.skill;
+        hud.toast(`${cname} 習得「${sname}」`);
+        audio.play('levelup');
+        await wait(240);
+      }
       return null;
     }
 
@@ -548,7 +602,8 @@ async function interactWith(t: Interactable) {
 
   if (t.kind === 'object' && t.object) {
     const o = t.object;
-    if (o.kind === 'chest') {
+    /* 有 script 的寶箱（如上鎖的鐵箱）交給劇情處理；一般寶箱自動發道具 */
+    if (o.kind === 'chest' && !o.script) {
       const itemId = o.item ?? 'wound_salve';
       const qty = o.qty ?? 1;
       addItem(itemId, qty);

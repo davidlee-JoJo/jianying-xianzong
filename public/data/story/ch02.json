@@ -2,6 +2,7 @@
   "labels": {
     "ch02_enter": [
       { "t": "say", "text": "離開青石村的那天，你沒有回頭。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "不回頭也好。路在前頭。" },
       { "t": "say", "text": "山路走了三天。霧一直跟著你，像一件脫不下的濕衣。", "narr": true },
       { "t": "card", "id": "ui_chapter_02", "title": "第二章", "sub": "雲夢澤" },
       { "t": "cg", "id": "cg_ch02_boat", "caption": "一葉扁舟，載著兩個不該同路的人。" },
@@ -34,6 +35,7 @@
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_shy", "text": "……謝謝。我叫蘇綰。接下來，請多指教。" },
       { "t": "say", "text": "她把藥箱往肩上提了提，動作很輕，像怕驚動什麼。", "narr": true },
       { "t": "join", "id": "suwan", "level": 3 },
+      { "t": "flag", "name": "bond_suwan" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "往東是蘆葦迷宮。澤主蛟龍就在最深處。牠怕土屬性的術法。" },
       { "t": "say", "text": "蘇綰把一枚小小的藥囊塞進你手裡。", "narr": true },
       { "t": "give", "item": "qi_pill", "qty": 2 },
@@ -52,7 +54,18 @@
     ],
 
     "ch02_merchant": [
+      { "t": "if", "flag": "ch02_clear", "then": "ch02_merchant_clear", "else": "ch02_merchant_check" }
+    ],
+
+    "ch02_merchant_check": [
       { "t": "if", "flag": "ch02_merchant_gift", "then": "ch02_merchant_after", "else": "ch02_merchant_first" }
+    ],
+
+    "ch02_merchant_clear": [
+      { "t": "say", "who": "神秘商人", "portrait": "por_npc_merchant", "text": "澤主蛟龍都讓你放倒了？這筆生意，我賺得安心。" },
+      { "t": "say", "who": "神秘商人", "portrait": "por_npc_merchant", "text": "往蜀山去，山道上有牠的同類——石傀儡。怕火，也怕你的劍。" },
+      { "t": "shop", "id": "ch02_merchant" },
+      { "t": "end" }
     ],
 
     "ch02_merchant_first": [
@@ -80,12 +93,13 @@
       { "t": "say", "text": "客棧門口，一個鐵塔般的大漢正被幾個潑皮圍著。", "narr": true },
       { "t": "say", "text": "那幾個潑皮手裡拿著木棍，卻沒有一個人敢先上前。", "narr": true },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_angry", "text": "俺說了，俺沒錢！再過來，俺可不客氣了！" },
-      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "幾位，欺負一個老實人，不太好吧。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_angry", "text": "幾位，欺負一個老實人，不太好吧。" },
       { "t": "say", "text": "潑皮看了看你腰間的劍，罵了幾句，散了。", "narr": true },
       { "t": "say", "text": "鐵牛撿起地上的包袱，拍了拍灰，笑得像什麼都沒發生。", "narr": true },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_laugh", "text": "好兄弟！俺叫鐵牛。你這是要去蘆葦迷宮？帶上俺！" },
       { "t": "join", "id": "tieniu", "level": 3 },
       { "t": "flag", "name": "tieniu_joined" },
+      { "t": "flag", "name": "bond_tieniu" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺力氣大，皮也厚。水裡那條長蟲，交給俺來擋！" },
       { "t": "end" }
     ],
@@ -96,14 +110,38 @@
     ],
 
     "ch02_drunk": [
+      { "t": "if", "flag": "ch02_clear", "then": "ch02_drunk_clear", "else": "ch02_drunk_first" }
+    ],
+
+    "ch02_drunk_first": [
       { "t": "say", "who": "醉漢", "portrait": "por_npc_drunk", "text": "嗝……年輕人，別去蘆葦深處。那條蛟龍……會學人說話。" },
       { "t": "say", "who": "醉漢", "portrait": "por_npc_drunk", "text": "牠上一回開口，說的是『下一個』。你說，下一個是誰？" },
       { "t": "say", "text": "醉漢說完，伏在桌上睡著了。", "narr": true },
       { "t": "end" }
     ],
 
+    "ch02_drunk_clear": [
+      { "t": "say", "who": "醉漢", "portrait": "por_npc_drunk", "text": "嗯？水鬼不鬧了……那條蛟龍呢？" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "沉回水底了。牠最後說了一句話。" },
+      { "t": "say", "who": "醉漢", "portrait": "por_npc_drunk", "text": "嗝……別告訴我。我膽子小，只想喝酒。" },
+      { "t": "say", "text": "他嘴上這麼說，卻悄悄把酒碗往你這邊推了推。", "narr": true },
+      { "t": "end" }
+    ],
+
     "ch02_inn": [
+      { "t": "if", "flag": "ch02_clear", "then": "ch02_inn_clear", "else": "ch02_inn_check" }
+    ],
+
+    "ch02_inn_check": [
       { "t": "if", "flag": "ch02_inn_gift", "then": "ch02_inn_after", "else": "ch02_inn_first" }
+    ],
+
+    "ch02_inn_clear": [
+      { "t": "say", "who": "客棧掌櫃", "portrait": "por_npc_innkeeper", "text": "水澤的霧散了，店裡的生意也回來了。這杯茶我請。" },
+      { "t": "say", "who": "客棧掌櫃", "portrait": "por_npc_innkeeper", "text": "要去蜀山？山路遠，先在樓上歇夠了再走。" },
+      { "t": "heal" },
+      { "t": "shop", "id": "ch02_innkeeper" },
+      { "t": "end" }
     ],
 
     "ch02_inn_first": [
@@ -137,6 +175,11 @@
       { "t": "say", "text": "水鬼沉回澤底。蘆葦重新合攏，像什麼都沒發生。", "narr": true },
       { "t": "flag", "name": "ch02_reed_clear" },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "牠們不是野獸……是被什麼東西驅使的。" },
+      { "t": "say", "text": "她走過來替你處理手臂上的傷口。棉布才剛按上去，看見血，她的手指忽然僵住，藥粉灑了半瓶。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "妳怎麼了？" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_shy", "text": "……沒事。我只是……不太習慣看見血。" },
+      { "t": "say", "text": "她深吸一口氣，重新拿起藥瓶。這一次，她的手沒有再抖。", "narr": true },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "醫術是娘教的。她說，怕血的人才會記得止血。" },
       { "t": "end" }
     ],
 
@@ -195,6 +238,9 @@
       { "t": "say", "who": "澤主蛟龍", "portrait": "por_cangwu_human", "text": "……又來了。帶著劍的，總是這麼年輕。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你會說話？" },
       { "t": "say", "who": "澤主蛟龍", "portrait": "por_cangwu_human", "text": "會說話的，從來不只是人。" },
+      { "t": "say", "who": "斷劍", "text": "澤主。百年前你守著澤眼，如今怎麼替蒼梧看門？" },
+      { "t": "say", "who": "澤主蛟龍", "portrait": "por_cangwu_human", "text": "……那柄斷劍。你竟然還沒散。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你們認識？" },
       { "t": "say", "text": "牠的聲音從水底傳來，像很多人在同時低語。", "narr": true },
       { "t": "battle", "id": "ch02_boss", "win": "ch02_boss_win", "lose": "ch02_boss_lose" }
     ],
@@ -203,12 +249,14 @@
       { "t": "say", "text": "蛟龍沉入水底。霧氣像退潮一樣散去。", "narr": true },
       { "t": "say", "text": "龍鱗上的劍紋在月光下泛著冷光。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_sad", "text": "牠的鱗片上……有同樣的劍紋。和村長信上的封蠟一樣。" },
+      { "t": "say", "who": "斷劍", "text": "那是封印的邊。牠只是被拴在門外的一條看門狗。" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺不懂那些。但俺知道，這事還沒完。" },
       { "t": "give", "item": "dragon_scale", "qty": 1 },
       { "t": "flag", "name": "ch02_clear" },
       { "t": "say", "text": "水鄉東邊的山道，通往蜀山。", "narr": true },
       { "t": "say", "text": "鐵牛把龍鱗舉起來看了看，又默默塞回你手裡。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "去蜀山吧。掌門應該知道些什麼。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_smile", "text": "嗯。至少這次，不是只有我一個人走。" },
       { "t": "end" }
     ],
 
@@ -216,6 +264,131 @@
       { "t": "say", "text": "水面翻湧。你被巨浪拍上岸，眼前一黑。", "narr": true },
       { "t": "fade", "ms": 900 },
       { "t": "say", "text": "醒來時，你躺在客棧客房裡。蘇綰坐在床邊，沒有說話。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_spy": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "楚公子，留步。天樞閣向來不做白工，只賣消息。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "天樞閣？" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "百年前封印蒼梧的，不只蜀山。我們天樞閣也出了一把刀——只是那把刀後來跟魔教走了。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你說柳如煙？" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "魔教叛徒，柳如煙。她追殺蒼梧十年，你以為只是為了仇？她沒告訴你，蒼梧手裡有她要的東西。" },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "把你知道的都說出來。", "goto": "ch02_spy_ask" },
+          { "text": "我不想聽你挑撥。", "goto": "ch02_spy_leave" }
+        ]
+      }
+    ],
+
+    "ch02_spy_ask": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "柳如煙曾是我們安在魔教的刀。她叛教時，帶走了魔教的機密，也帶走了天樞閣的半枚令牌。" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "蒼梧要的，從來不只是復仇。他要的是那半枚令牌能開的東西。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "這些話，你該去問她。" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "我會的。不過在那之前——天樞閣今夜要收回叛徒的命。你若擋路，連你一起。" },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "要打就打。", "goto": "ch02_spy_fight" },
+          { "text": "你走吧。", "goto": "ch02_spy_spared" }
+        ]
+      }
+    ],
+
+    "ch02_spy_leave": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "可惜。柳如煙的過去，可比你手裡的劍重多了。" },
+      { "t": "say", "text": "密探退入人群，像一滴墨融進水裡。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_spy_fight": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "敬酒不吃。那便看看你的劍，夠不夠快。" },
+      { "t": "battle", "id": "ch02_spy", "win": "ch02_spy_win", "lose": "ch02_spy_lose" }
+    ],
+
+    "ch02_spy_win": [
+      { "t": "say", "text": "密探踉蹌後退，手裡短刃斷成兩截。", "narr": true },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "咳……果然和傳聞一樣。天樞閣不會放過叛徒，也不會放過你。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "回去告訴你們閣主，柳如煙的帳，讓她自己算。" },
+      { "t": "say", "text": "密探捂著傷口退走，臨走前看了你腰間的斷劍一眼。", "narr": true },
+      { "t": "give", "item": "soul_crystal", "qty": 1 },
+      { "t": "flag", "name": "ch02_spy_done" },
+      { "t": "flag", "name": "ch02_spy_fought" },
+      { "t": "end" }
+    ],
+
+    "ch02_spy_lose": [
+      { "t": "say", "text": "短刃貼著你的喉嚨掠過。你被逼退數步，撞在牆邊。", "narr": true },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "命留下，消息我也帶走。下次再會。" },
+      { "t": "say", "text": "等你站穩腳跟，那身黑衣已經消失在街角。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_spy_spared": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "……你放我走？" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你只是賣消息的。真正的帳，我會找該算的人算。" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "有意思。那我也送你一句不要錢的——柳如煙追的不是仇，是贖罪。" },
+      { "t": "say", "text": "密探收起短刃，很快消失在人群裡。", "narr": true },
+      { "t": "flag", "name": "ch02_spy_done" },
+      { "t": "flag", "name": "ch02_spy_spared" },
+      { "t": "end" }
+    ],
+
+    "ch02_inn_talk": [
+      { "t": "if", "flag": "suwan_joined", "then": "ch02_inn_talk_check", "else": "ch02_inn_talk_wait" }
+    ],
+
+    "ch02_inn_talk_check": [
+      { "t": "if", "flag": "tieniu_joined", "then": "ch02_inn_talk_seen_check", "else": "ch02_inn_talk_wait" }
+    ],
+
+    "ch02_inn_talk_wait": [
+      { "t": "say", "text": "窗外水聲很遠。桌邊的燈還亮著，像在等誰回來。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch02_inn_talk_seen_check": [
+      { "t": "if", "flag": "ch02_inn_talk_seen", "then": "ch02_inn_talk_after", "else": "ch02_inn_talk_first" }
+    ],
+
+    "ch02_inn_talk_first": [
+      { "t": "say", "text": "夜裡，客房的小桌邊點著一盞燈。鐵牛把包袱當枕頭，蘇綰在燈下整理藥瓶。", "narr": true },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "蘇姑娘，俺一直想問。妳見了血都手抖，咋還當藥師？" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_shy", "text": "……因為我娘也是藥師。她說，怕血的人才會記得止血。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "那你呢？力氣這麼大，以前是做什麼的？" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺以前在山寨混過。別人說俺傻，只有寨主說俺力氣大，能護人。" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "後來寨子散了，俺就四處走。直到遇見你們，才算又有地方使力氣。" },
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_smile", "text": "那以後，你護人，我護你。" },
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_laugh", "text": "好！那俺可得多吃兩碗飯！" },
+      { "t": "say", "text": "燈花爆了一聲。窗外水聲很遠，夜卻沒有那麼冷了。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "……好久沒見過這樣的燈了。" },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "「蘇姑娘的藥，往後多拜託了。」", "goto": "ch02_inn_talk_suwan", "setFlag": "bond_suwan_2" },
+          { "text": "「鐵牛，以後背後就交給你了。」", "goto": "ch02_inn_talk_tieniu", "setFlag": "bond_tieniu_2" }
+        ]
+      }
+    ],
+
+    "ch02_inn_talk_suwan": [
+      { "t": "say", "who": "蘇綰", "portrait": "por_suwan_smile", "text": "……嗯。我會把藥備好。你們也別總讓我擔心。" },
+      { "t": "goto", "label": "ch02_inn_talk_done" }
+    ],
+
+    "ch02_inn_talk_tieniu": [
+      { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_laugh", "text": "哈哈！好！誰想動你，先問過俺的斧頭！" },
+      { "t": "goto", "label": "ch02_inn_talk_done" }
+    ],
+
+    "ch02_inn_talk_done": [
+      { "t": "flag", "name": "ch02_inn_talk_seen" },
+      { "t": "end" }
+    ],
+
+    "ch02_inn_talk_after": [
+      { "t": "say", "text": "燈還亮著。蘇綰的藥瓶排得整整齊齊，鐵牛已經靠著牆打起了鼾。", "narr": true },
       { "t": "end" }
     ]
   }

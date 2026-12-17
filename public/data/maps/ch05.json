@@ -120,6 +120,14 @@
     "npcs": [],
     "objects": [
       {
+        "id": "blood_bats",
+        "x": 0.25,
+        "y": 0.52,
+        "kind": "point",
+        "label": "血池上方的暗影",
+        "script": "ch05_bats"
+      },
+      {
         "id": "blood_fight",
         "x": 0.42,
         "y": 0.52,

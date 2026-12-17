@@ -92,6 +92,16 @@
         "once": true
       },
       {
+        "id": "chest_locked",
+        "x": 0.4,
+        "y": 0.56,
+        "kind": "chest",
+        "label": "藤蔓後的鐵箱",
+        "script": "ch01_locked_chest",
+        "hideIf": "ch01_locked_open",
+        "showIf": "obj_chest_bamboo"
+      },
+      {
         "id": "bamboo_wolves",
         "x": 0.52,
         "y": 0.57,

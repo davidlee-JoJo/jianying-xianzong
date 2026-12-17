@@ -7,6 +7,7 @@
     "qi": 6,
     "target": "enemy",
     "fx": "fx_sword_qi",
+    "icon": "skl_yujian",
     "desc": "以真氣駕馭劍鋒，隔空傷敵。"
   },
   "pokong": {
@@ -17,6 +18,7 @@
     "qi": 10,
     "target": "enemy",
     "fx": "fx_slash_a",
+    "icon": "skl_pokong",
     "desc": "凝聚劍意的一擊，無視部分防禦。",
     "pierce": 0.25
   },
@@ -38,6 +40,7 @@
     "qi": 20,
     "target": "allEnemies",
     "fx": "fx_rune_metal",
+    "icon": "skl_wanjian",
     "desc": "萬劍齊發，蜀山不傳之秘。"
   },
   "heal": {
@@ -49,6 +52,7 @@
     "qi": 8,
     "target": "ally",
     "fx": "fx_heal",
+    "icon": "skl_heal",
     "desc": "以草木之氣療癒傷勢。"
   },
   "ice": {
@@ -58,7 +62,7 @@
     "power": 1.25,
     "qi": 8,
     "target": "enemy",
-    "fx": "fx_ice",
+    "fx": "fx_snow",
     "desc": "凝水成冰，有機會凍住敵人。",
     "status": {
       "id": "freeze",
@@ -74,6 +78,7 @@
     "qi": 5,
     "target": "ally",
     "fx": "fx_heal",
+    "icon": "skl_detox",
     "desc": "驅散毒性與異常狀態。",
     "status": {
       "id": "poison",
@@ -89,6 +94,7 @@
     "qi": 18,
     "target": "deadAlly",
     "fx": "fx_heal",
+    "icon": "skl_revive",
     "desc": "喚回瀕死的同伴。"
   },
   "fire_talisman": {
@@ -98,7 +104,7 @@
     "power": 1.4,
     "qi": 9,
     "target": "enemy",
-    "fx": "fx_explosion",
+    "fx": "fx_rune_fire",
     "desc": "擲出符紙，爆裂成火。",
     "status": {
       "id": "burn",
@@ -113,7 +119,7 @@
     "power": 1.3,
     "qi": 8,
     "target": "enemy",
-    "fx": "fx_explosion",
+    "fx": "fx_rune_earth",
     "desc": "引動地脈，落石砸下。"
   },
   "wind_step": {
@@ -124,6 +130,7 @@
     "qi": 6,
     "target": "self",
     "fx": "fx_spark",
+    "icon": "skl_haste",
     "desc": "身法如風，提升行動速度。",
     "status": {
       "id": "haste",
@@ -138,6 +145,7 @@
     "qi": 7,
     "target": "ally",
     "fx": "fx_heal",
+    "icon": "skl_shield",
     "desc": "真氣護體，減輕傷害。",
     "status": {
       "id": "shield",
@@ -151,7 +159,7 @@
     "power": 1,
     "qi": 9,
     "target": "allEnemies",
-    "fx": "fx_shadow",
+    "fx": "fx_smoke",
     "desc": "袖中散出毒霧，全體中毒。",
     "status": {
       "id": "poison",
@@ -236,7 +244,7 @@
     "power": 1.2,
     "qi": 7,
     "target": "enemy",
-    "fx": "fx_leaves",
+    "fx": "fx_rune_wood",
     "desc": "召來青藤纏住敵人，有機會中毒。",
     "status": {
       "id": "poison",
@@ -251,7 +259,7 @@
     "power": 1.7,
     "qi": 0,
     "target": "allEnemies",
-    "fx": "fx_water_splash",
+    "fx": "fx_rune_water",
     "desc": "澤主蛟龍的吐息，全體受創並可能凍結。",
     "status": {
       "id": "freeze",
@@ -277,6 +285,7 @@
     "qi": 24,
     "target": "allEnemies",
     "fx": "fx_rune_metal",
+    "icon": "skl_tiangang",
     "desc": "天罡三十六劍，劍陣齊發。"
   },
   "meteor": {
@@ -287,6 +296,7 @@
     "qi": 16,
     "target": "enemy",
     "fx": "fx_slash_b",
+    "icon": "skl_meteor",
     "desc": "劍光如流星，一閃即至。",
     "pierce": 0.3
   },
@@ -298,6 +308,7 @@
     "qi": 12,
     "target": "self",
     "fx": "fx_spark",
+    "icon": "skl_jianxin",
     "desc": "劍心澄澈，身法與出劍速度大幅提升。",
     "status": {
       "id": "haste",
@@ -312,6 +323,7 @@
     "qi": 20,
     "target": "allEnemies",
     "fx": "fx_lightning",
+    "icon": "skl_thunder",
     "desc": "引五雷天火，全體受創並可能麻痺。",
     "status": {
       "id": "paralyze",
@@ -327,6 +339,7 @@
     "qi": 14,
     "target": "allEnemies",
     "fx": "fx_leaves",
+    "icon": "skl_wind",
     "desc": "罡風如刃，削減敵人的攻勢。",
     "status": {
       "id": "weak",
@@ -343,6 +356,7 @@
     "qi": 22,
     "target": "allAllies",
     "fx": "fx_heal",
+    "icon": "skl_light",
     "desc": "梵音迴盪，全體恢復生命。"
   },
   "gu_burst": {

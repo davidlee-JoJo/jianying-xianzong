@@ -24,6 +24,7 @@ const enemies = read('enemies.json');
 const encounters = read('encounters.json');
 const shops = read('shops.json');
 const recipes = read('recipes.json');
+const lore = read('lore.json');
 
 const mapFiles = ['ch01', 'ch02', 'ch03', 'ch04', 'ch05'];
 const maps = {};
@@ -50,6 +51,15 @@ const usedFlags = new Set();
 const addSet = (f) => f && setFlags.add(f);
 const addUsed = (f) => f && usedFlags.add(f);
 
+for (const e of lore.entries ?? []) {
+  if (e.image && !assetIds.has(e.image)) err(`見聞錄 ${e.id}: 圖片不存在「${e.image}」`);
+  for (const f of e.unlockAll ?? []) addUsed(f);
+  for (const f of e.unlockAny ?? []) addUsed(f);
+}
+for (const b of lore.bonds ?? []) {
+  for (const f of b.flags ?? []) addUsed(f);
+}
+
 for (const [label, cmds] of Object.entries(story)) {
   if (!Array.isArray(cmds)) {
     err(`劇情節點 ${label} 不是陣列`);
@@ -75,7 +85,29 @@ for (const [label, cmds] of Object.entries(story)) {
         }
         break;
       case 'give':
-        if (!has(items, c.item)) err(`${label}: give 不存在的道具「${c.item}」`);
+      case 'take':
+        if (!has(items, c.item)) err(`${label}: ${c.t} 不存在的道具「${c.item}」`);
+        break;
+      case 'equip': {
+        const it = items[c.item];
+        if (!it) err(`${label}: equip 不存在的道具「${c.item}」`);
+        else if (!['weapon', 'armor', 'accessory'].includes(it.type)) {
+          err(`${label}: equip 的道具「${c.item}」不是裝備`);
+        }
+        if (c.id && !has(chars, c.id)) err(`${label}: equip 不存在的角色「${c.id}」`);
+        break;
+      }
+      case 'bg':
+        if (!has(manifest.images, c.id)) err(`${label}: bg 不存在的素材「${c.id}」`);
+        break;
+      case 'bgm':
+        if (!['title', 'village', 'water', 'sword', 'gu', 'void', 'battle'].includes(c.name)) {
+          err(`${label}: bgm 不存在的曲目「${c.name}」`);
+        }
+        break;
+      case 'learn':
+        if (!has(chars, c.id)) err(`${label}: learn 不存在的角色「${c.id}」`);
+        if (!has(skills, c.skill)) err(`${label}: learn 不存在的技能「${c.skill}」`);
         break;
       case 'join':
       case 'leave':
@@ -94,6 +126,10 @@ for (const [label, cmds] of Object.entries(story)) {
         if (!has(shops, c.id)) err(`${label}: shop 不存在的商店「${c.id}」`);
         break;
       case 'say':
+        if (c.portrait && !has(manifest.images, c.portrait)) {
+          err(`${label}: say 不存在的立繪「${c.portrait}」`);
+        }
+        break;
       case 'fade':
       case 'heal':
       case 'end':

@@ -40,7 +40,8 @@
         "at": [
           0.08,
           0.6
-        ]
+        ],
+        "needFlag": "ch04_joined"
       }
     ],
     "npcs": [
@@ -185,6 +186,16 @@
     ],
     "npcs": [],
     "objects": [
+      {
+        "id": "chest_cave",
+        "x": 0.48,
+        "y": 0.64,
+        "kind": "chest",
+        "label": "纏滿蛛絲的舊箱",
+        "item": "spider_silk",
+        "qty": 2,
+        "once": true
+      },
       {
         "id": "cave_fight",
         "x": 0.35,

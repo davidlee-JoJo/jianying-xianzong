@@ -13,6 +13,8 @@ export interface Member {
   hp: number;
   qi: number;
   equip: { weapon?: string; armor?: string; accessory?: string };
+  /** 已習得技能（建立時帶入角色預設，劇情可再傳授） */
+  skills: string[];
 }
 
 export interface GameState {
@@ -96,6 +98,7 @@ export function createMember(id: string, level = 1): Member {
     hp: 1,
     qi: 1,
     equip: { ...(def?.defaultEquip ?? {}) },
+    skills: [...(def?.skills ?? [])],
   };
   const s = statsOf(m);
   m.hp = s.hp;
@@ -114,6 +117,15 @@ export function addMember(id: string, level?: number): Member | null {
 
 export function memberOf(id: string) {
   return state.party.find((m) => m.id === id);
+}
+
+/** 讓角色（隊伍或暫時離隊）習得技能；已學會則回傳 false */
+export function learnSkill(id: string, skillId: string): boolean {
+  const m = memberOf(id) ?? state.reserve.get(id);
+  if (!m) return false;
+  if (m.skills.includes(skillId)) return false;
+  m.skills.push(skillId);
+  return true;
 }
 
 /** 暫時離隊：保留等級與裝備，之後可原樣歸隊 */
@@ -276,6 +288,7 @@ export function toSave(): SaveData {
       hp: m.hp,
       qi: m.qi,
       equip: { ...m.equip },
+      skills: [...m.skills],
     })),
     reserve: [...state.reserve.values()].map<MemberSave>((m) => ({
       id: m.id,
@@ -284,6 +297,7 @@ export function toSave(): SaveData {
       hp: m.hp,
       qi: m.qi,
       equip: { ...m.equip },
+      skills: [...m.skills],
     })),
     inventory: [...state.inventory.entries()].map(([id, qty]) => ({ id, qty })),
     gold: state.gold,
@@ -293,6 +307,8 @@ export function toSave(): SaveData {
 }
 
 export function fromSave(d: SaveData) {
+  const restoreSkills = (m: MemberSave) =>
+    m.skills ? [...m.skills] : [...(getChar(m.id)?.skills ?? [])];
   state.party = d.party.map((m) => ({
     id: m.id,
     level: m.level,
@@ -300,6 +316,7 @@ export function fromSave(d: SaveData) {
     hp: m.hp,
     qi: m.qi,
     equip: { ...m.equip },
+    skills: restoreSkills(m),
   }));
   state.reserve = new Map(
     (d.reserve ?? []).map((m) => [
@@ -311,6 +328,7 @@ export function fromSave(d: SaveData) {
         hp: m.hp,
         qi: m.qi,
         equip: { ...m.equip },
+        skills: restoreSkills(m),
       },
     ]),
   );

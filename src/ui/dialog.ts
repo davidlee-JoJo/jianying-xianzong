@@ -39,6 +39,10 @@ export class Dialog {
     const name = el('div', 'dialog-name');
     const text = el('div', 'dialog-text');
     const next = el('div', 'dialog-next');
+    next.style.backgroundImage = assets.cssUrl('ui_dialog_arrow');
+    void assets.ensure('ui_dialog_arrow').then(() => {
+      if (this.nextEl) this.nextEl.style.backgroundImage = assets.cssUrl('ui_dialog_arrow');
+    });
     const choices = el('div', 'dialog-choices');
 
     body.append(name, text, choices);

@@ -32,6 +32,8 @@ export class Scene {
   private ctx: CanvasRenderingContext2D;
 
   map: MapDef | null = null;
+  /** 劇情暫時覆寫的背景；換地圖時清除 */
+  bgOverride: string | null = null;
   player = { x: 0.5, y: 0.8, dir: 'down' as Dir, moving: false, animT: 0 };
   blocked = false;
   focus: Interactable | null = null;
@@ -63,6 +65,11 @@ export class Scene {
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   }
 
+  /** 劇情換背景；傳 null 恢復地圖預設背景 */
+  setBgOverride(id: string | null) {
+    this.bgOverride = id;
+  }
+
   get w() {
     return this.canvas.width / Math.min(window.devicePixelRatio || 1, 2);
   }
@@ -79,6 +86,7 @@ export class Scene {
       return;
     }
     this.map = map;
+    this.bgOverride = null;
     state.mapId = mapId;
     state.chapter = map.chapter;
 
@@ -606,7 +614,7 @@ export class Scene {
       return;
     }
 
-    assets.drawCover(g, this.map.bg, 0, 0, W, H);
+    assets.drawCover(g, this.bgOverride ?? this.map.bg, 0, 0, W, H);
 
     /* 場景暗角，讓角色更突出 */
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, H * 0.95);

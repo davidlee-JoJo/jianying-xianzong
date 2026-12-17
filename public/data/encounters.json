@@ -57,6 +57,17 @@
     "gold": 360,
     "flee": false
   },
+  "ch02_spy": {
+    "id": "ch02_spy",
+    "name": "天樞追命",
+    "enemies": [
+      "assassin"
+    ],
+    "bg": "bt_bg_mountain",
+    "exp": 180,
+    "gold": 70,
+    "flee": true
+  },
   "ch03_guardians": {
     "id": "ch03_guardians",
     "name": "劍靈攔路",
@@ -79,6 +90,17 @@
     "exp": 900,
     "gold": 600,
     "flee": false
+  },
+  "ch03_golem": {
+    "id": "ch03_golem",
+    "name": "山道石傀儡",
+    "enemies": [
+      "golem"
+    ],
+    "bg": "bt_bg_mountain",
+    "exp": 120,
+    "gold": 50,
+    "flee": true
   },
   "ch04_swarm": {
     "id": "ch04_swarm",
@@ -125,6 +147,18 @@
     "bg": "bt_bg_palace",
     "exp": 420,
     "gold": 140,
+    "flee": true
+  },
+  "ch05_bats": {
+    "id": "ch05_bats",
+    "name": "血池血蝠",
+    "enemies": [
+      "bat",
+      "bat"
+    ],
+    "bg": "bt_bg_palace",
+    "exp": 220,
+    "gold": 70,
     "flee": true
   },
   "ch05_boss": {

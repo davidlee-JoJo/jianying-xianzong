@@ -7,6 +7,7 @@ import type {
   EnemyDef,
   EncounterDef,
   ItemDef,
+  LoreFile,
   MapDef,
   RecipeDef,
   ShopDef,
@@ -33,6 +34,7 @@ export interface DB {
   story: Record<string, StoryCmd[]>;
   shops: Record<string, ShopDef>;
   recipes: Record<string, RecipeDef>;
+  lore: LoreFile;
 }
 
 export const db: DB = {
@@ -45,13 +47,14 @@ export const db: DB = {
   story: {},
   shops: {},
   recipes: {},
+  lore: { entries: [], bonds: [] },
 };
 
 const MAP_FILES = ['maps/ch01.json', 'maps/ch02.json', 'maps/ch03.json', 'maps/ch04.json', 'maps/ch05.json'];
 const STORY_FILES = ['story/ch01.json', 'story/ch02.json', 'story/ch03.json', 'story/ch04.json', 'story/ch05.json'];
 
 export async function loadData(): Promise<void> {
-  const [characters, skills, items, enemies, encounters, shops, recipes] = await Promise.all([
+  const [characters, skills, items, enemies, encounters, shops, recipes, lore] = await Promise.all([
     getJson<Record<string, CharacterDef>>('characters.json'),
     getJson<Record<string, SkillDef>>('skills.json'),
     getJson<Record<string, ItemDef>>('items.json'),
@@ -59,6 +62,7 @@ export async function loadData(): Promise<void> {
     getJson<Record<string, EncounterDef>>('encounters.json'),
     getJson<Record<string, ShopDef>>('shops.json'),
     getJson<Record<string, RecipeDef>>('recipes.json'),
+    getJson<LoreFile>('lore.json'),
   ]);
 
   db.characters = characters;
@@ -68,6 +72,7 @@ export async function loadData(): Promise<void> {
   db.encounters = encounters;
   db.shops = shops;
   db.recipes = recipes;
+  db.lore = lore;
 
   const mapSets = await Promise.all(MAP_FILES.map((f) => getJson<Record<string, MapDef>>(f)));
   for (const set of mapSets) Object.assign(db.maps, set);

@@ -1,0 +1,138 @@
+{
+  "entries": [
+    {
+      "id": "char_chuyunche",
+      "category": "人物",
+      "title": "楚雲澈",
+      "image": "por_chuyunche_normal",
+      "text": "青石村的採藥少年。在村口古井裡撿到一柄會說話的斷劍後，人生被徹底改寫。",
+      "unlockAny": ["intro_done"]
+    },
+    {
+      "id": "char_suwan",
+      "category": "人物",
+      "title": "蘇綰",
+      "image": "por_suwan_normal",
+      "text": "醫術高明卻怕血的流浪藥師，總在別人有難時出現。她的血裡，流著雪原白狐的靈。",
+      "unlockAny": ["suwan_joined"]
+    },
+    {
+      "id": "char_tieniu",
+      "category": "人物",
+      "title": "鐵牛",
+      "image": "por_tieniu_normal",
+      "text": "力大無窮的憨厚大漢，山賊出身。認定的朋友，命都可以給。",
+      "unlockAny": ["tieniu_joined"]
+    },
+    {
+      "id": "char_liuruyan",
+      "category": "人物",
+      "title": "柳如煙",
+      "image": "por_liuruyan_normal",
+      "text": "嘴很壞的刺客，曾是魔教叛徒，也曾是天樞閣安在魔教的一把刀。總在關鍵時刻出現，然後說是剛好路過。",
+      "unlockAny": ["ch04_joined"]
+    },
+    {
+      "id": "char_xuanzhen",
+      "category": "人物",
+      "title": "玄真",
+      "image": "por_xuanzhen_drunk",
+      "text": "終日醉醺醺的蜀山長老。百年前封印妖神的人是他；沒能留住無名劍客的人，也是他。",
+      "unlockAny": ["ch03_joined"]
+    },
+    {
+      "id": "char_cangwu",
+      "category": "人物",
+      "title": "蒼梧",
+      "image": "por_cangwu_human",
+      "text": "百年前被封印的妖神。他恨那柄斷劍，也怕它——怕到百年後仍想把它奪回去。",
+      "unlockAny": ["ch05_cangwu_down"]
+    },
+    {
+      "id": "lore_sword",
+      "category": "見聞",
+      "title": "斷劍",
+      "image": "ico_wp_iron_sword",
+      "text": "無名劍客的佩劍。百年前那一戰折斷後，只留下一縷劍意藏在劍中，會說話、會記仇，也會在深夜想起舊事。",
+      "unlockAny": ["sword_awake"]
+    },
+    {
+      "id": "lore_seal",
+      "category": "見聞",
+      "title": "百年前的封印",
+      "image": "ico_qs_letter",
+      "text": "百年前，蜀山、苗疆蠱師、天樞閣與一位沒有留下名字的劍客，合力把蒼梧封進幽冥地宮。封印的紋路，刻在劍、骨與龍鱗上。",
+      "unlockAny": ["ch03_library_read", "ch03_sectmaster_met"]
+    },
+    {
+      "id": "lore_spy",
+      "category": "見聞",
+      "title": "天樞閣",
+      "image": "por_npc_spy",
+      "text": "專門買賣消息的組織。百年前出了一把刀，後來那把刀跟魔教走了——她的名字叫柳如煙。",
+      "unlockAny": ["ch02_spy_done", "ch03_spy_done"]
+    },
+    {
+      "id": "lore_miao",
+      "category": "見聞",
+      "title": "苗疆蠱禍",
+      "image": "ico_mt_gu_worm",
+      "text": "苗疆以蠱術聞名。蠱母想用白狐後人的血解開百年前的封印，卻在祭壇與蠱洞之戰中敗落。",
+      "unlockAny": ["ch04_joined"]
+    },
+    {
+      "id": "lore_bloodline",
+      "category": "見聞",
+      "title": "白狐血脈",
+      "image": "por_suwan_ritual",
+      "text": "雪原白狐一族的血脈。能與百年前的封印共鳴，也能化為守護他人的淨世之力。",
+      "unlockAny": ["suwan_awakened"]
+    },
+    {
+      "id": "lore_tianlie",
+      "category": "見聞",
+      "title": "天裂",
+      "image": "cg_ch05_final",
+      "text": "幽冥地宮盡頭的虛空裂口。蒼梧的真身藏在那裡，無數斷劍像雨一樣停在半空。",
+      "unlockAny": ["ch05_entered"]
+    },
+    {
+      "id": "lore_reincarnation",
+      "category": "見聞",
+      "title": "輪迴",
+      "image": "por_suwan_fox",
+      "text": "劍光盡頭，樹下的人像是等了很久。也許這一切，並不是第一次發生。",
+      "unlockAny": ["ending_c"]
+    }
+  ],
+  "bonds": [
+    {
+      "id": "suwan",
+      "name": "蘇綰",
+      "max": 2,
+      "flags": ["bond_suwan", "bond_suwan_2"],
+      "desc": "從渡口同行，到藥鋪燈下。"
+    },
+    {
+      "id": "tieniu",
+      "name": "鐵牛",
+      "max": 2,
+      "flags": ["bond_tieniu", "bond_tieniu_2"],
+      "desc": "山賊出身，卻把背後交給了你。"
+    },
+    {
+      "id": "xuanzhen",
+      "name": "玄真",
+      "max": 2,
+      "flags": ["bond_xuanzhen", "bond_xuanzhen_2"],
+      "desc": "百年前的舊酒，總算有人陪他喝。"
+    },
+    {
+      "id": "liuruyan",
+      "name": "柳如煙",
+      "max": 2,
+      "flags": ["bond_liuruyan", "bond_liuruyan_2"],
+      "desc": "她說只是剛好路過，卻總在關鍵時出現。"
+    }
+  ]
+}

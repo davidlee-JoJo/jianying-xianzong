@@ -2,16 +2,32 @@
   "labels": {
     "intro": [
       { "t": "say", "text": "你又夢見那場火。", "narr": true },
+      { "t": "bg", "id": "bg_ch01_village_fire" },
       { "t": "say", "text": "夢裡有人把一柄斷劍塞進你手裡。聲音很輕，卻壓過整片燃燒的屋瓦。", "narr": true },
       { "t": "say", "text": "「別鬆手。」", "narr": true },
       { "t": "cg", "id": "cg_ch01_awaken", "caption": "灰燼裡，他第一次握緊了劍。" },
       { "t": "say", "text": "醒來時，掌心還留著鐵的涼意。", "narr": true },
       { "t": "say", "text": "那場火，村裡沒有人記得。只有你記得。", "narr": true },
       { "t": "say", "text": "你看不清那人的臉，只記得劍柄上纏著一圈褪色的布。", "narr": true },
+      { "t": "bg", "id": "bg_ch01_village_day" },
       { "t": "card", "id": "ui_chapter_01", "title": "第一章", "sub": "青石村" },
       { "t": "say", "text": "青石村，秋。天還沒亮，霧已經先醒了。", "narr": true },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "又是採藥的一天。" },
       { "t": "say", "text": "你摸了摸腰間。那裡空空的，只有一截舊布帶。", "narr": true },
+      { "t": "say", "text": "你忽然想起夢裡那柄劍，和劍柄上那圈褪色的布。", "narr": true },
+      { "t": "say", "text": "天還沒亮透，你披上外衣，鬼使神差地走向村口那口古井。", "narr": true },
+      { "t": "bg", "id": "bg_ch01_well" },
+      { "t": "say", "text": "井沿的苔蘚下，卡著半截生鏽的劍。劍柄上纏著一圈褪色的布——和夢裡一模一樣。", "narr": true },
+      { "t": "say", "text": "你伸手握住它。鐵很冷，卻在你掌心裡輕輕震了一下。", "narr": true },
+      { "t": "give", "item": "broken_sword", "qty": 1 },
+      { "t": "equip", "id": "chuyunche", "item": "broken_sword" },
+      { "t": "say", "who": "斷劍", "text": "……別鬆手。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "誰？！" },
+      { "t": "say", "text": "四下無人。只有井水晃了一下，映出你腰間那截斷劍。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "別找了。我在這裡。記住我的聲音——以後，你會常聽見。" },
+      { "t": "say", "text": "你握緊劍柄。褪色的布帶貼著掌心，竟有一點熟悉。", "narr": true },
+      { "t": "flag", "name": "sword_awake" },
+      { "t": "bg", "id": "bg_ch01_village_day" },
       { "t": "say", "text": "你背起竹簍，推開門。門軸發出很輕的一聲響，像有人在遠處嘆氣。", "narr": true },
       { "t": "say", "text": "門外，霧正從山腳一寸一寸爬上來。", "narr": true },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……最近山裡，總覺得不太對。" },
@@ -24,12 +40,38 @@
     ],
 
     "chief_first": [
+      { "t": "bg", "id": "bg_ch01_chief_house" },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "雲澈啊，你來得正好。" },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "昨夜後山又有妖物出沒。張家、李家、王家，三戶的雞全被叼走了。" },
       { "t": "say", "text": "他說話的時候，手指一直摩挲著菸斗，像在數什麼。", "narr": true },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "妖物？這幾年不是一直很太平嗎？" },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "誰知道呢……近來山裡的霧，不太對勁。太濃了，濃得不像霧。" },
       { "t": "say", "text": "屋裡很靜。靜得能聽見霧水滴在門檻上的聲音。", "narr": true },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "把古井裡拔出斷劍的事告訴村長。", "goto": "chief_first_told", "setFlag": "told_chief_sword" },
+          { "text": "先不提斷劍的事。", "goto": "chief_first_quiet" }
+        ]
+      }
+    ],
+
+    "chief_first_told": [
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "村長，我今天在村口古井裡，撿到了這個。" },
+      { "t": "say", "text": "你把斷劍放到桌上。村長的菸斗停在半空。", "narr": true },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "這柄劍……你從井裡拔出來的？" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "它……還會說話。" },
+      { "t": "say", "text": "村長沒有笑。他看了那柄劍很久，久得像在認一個故人。", "narr": true },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "有些東西，不是我們這小村子留得住的。你帶著它，或許是天意。" },
+      { "t": "goto", "label": "chief_ask" }
+    ],
+
+    "chief_first_quiet": [
+      { "t": "say", "text": "你摸了摸腰間的斷劍，沒有開口。井水裡那聲「別鬆手」還留在耳邊。", "narr": true },
+      { "t": "goto", "label": "chief_ask" }
+    ],
+
+    "chief_ask": [
       {
         "t": "choice",
         "opts": [
@@ -48,25 +90,35 @@
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "會來的。時候到了，就會來。" },
       { "t": "say", "text": "村長送他到門口，沒有再說話。", "narr": true },
       { "t": "flag", "name": "has_letter" },
+      { "t": "bg", "id": "bg_ch01_village_day" },
       { "t": "end" }
     ],
 
     "chief_wait": [
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "不急。想清楚了再來找我。" },
       { "t": "say", "text": "村長轉身，把菸斗在門框上敲了兩下。", "narr": true },
+      { "t": "bg", "id": "bg_ch01_village_day" },
       { "t": "end" }
     ],
 
     "chief_after": [
-      { "t": "if", "flag": "ch01_clear", "then": "chief_clear", "else": "chief_remind" }
+      { "t": "if", "flag": "ch01_clear", "then": "chief_clear_check", "else": "chief_remind" }
+    ],
+
+    "chief_clear_check": [
+      { "t": "if", "flag": "ch01_ending_seen", "then": "chief_postclear", "else": "chief_clear" }
     ],
 
     "chief_remind": [
+      { "t": "bg", "id": "bg_ch01_chief_house" },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "往東走就是竹林。霧裡頭，別走散了。" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "還有，腰間那柄斷劍，別輕易離身。" },
+      { "t": "bg", "id": "bg_ch01_village_day" },
       { "t": "end" }
     ],
 
     "chief_clear": [
+      { "t": "bg", "id": "bg_ch01_chief_house" },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "你回來了……而且還是你贏了。" },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "那東西不是野獸。牠眼睛裡有人話。" },
       { "t": "say", "text": "村長把菸斗熄了。這是他第一次在你面前熄火。", "narr": true },
@@ -77,11 +129,54 @@
       { "t": "goto", "label": "ending_ch01" }
     ],
 
+    "chief_postclear": [
+      { "t": "bg", "id": "bg_ch01_chief_house" },
+      { "t": "if", "flag": "ch01_jade_given", "then": "chief_postclear_after", "else": "chief_postclear_first" }
+    ],
+
+    "chief_postclear_first": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "要走了？也對。山外的霧，比青石村濃得多。" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "臨走前，這個你拿著。" },
+      { "t": "give", "item": "half_jade", "qty": 1 },
+      { "t": "say", "text": "那是一塊溫潤的玉佩，斷口平整得像被劍削過。", "narr": true },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "你小時候被你娘抱來村裡時，襁褓裡就縫著這半塊玉佩。她說，等你哪天要離開青石村，再交給你。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我娘……她還說過什麼？" },
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "她只說，另外半塊，在你該去的地方。" },
+      { "t": "flag", "name": "ch01_jade_given" },
+      { "t": "goto", "label": "chief_postclear_after" }
+    ],
+
+    "chief_postclear_after": [
+      { "t": "say", "text": "村長把熄了的菸斗收進袖裡，望向門外那條通往山外的路。", "narr": true },
+      { "t": "if", "flag": "told_chief_sword", "then": "chief_postclear_sword", "else": "chief_postclear_plain" }
+    ],
+
+    "chief_postclear_sword": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "那柄斷劍，既然選了你，就別讓它孤單。" },
+      { "t": "goto", "label": "chief_postclear_end" }
+    ],
+
+    "chief_postclear_plain": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "路上若聽見有人喊你，先別急著回頭。看清楚是誰，再應。" },
+      { "t": "goto", "label": "chief_postclear_end" }
+    ],
+
+    "chief_postclear_end": [
+      { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "去吧。青石村的燈，會一直替你亮著。" },
+      { "t": "bg", "id": "bg_ch01_village_dusk" },
+      { "t": "end" }
+    ],
+
     "herbalist": [
+      { "t": "if", "flag": "ch01_clear", "then": "herbalist_clear", "else": "herbalist_pre" }
+    ],
+
+    "herbalist_pre": [
       { "t": "if", "flag": "ch01_herb_gift", "then": "herbalist_shop", "else": "herbalist_first" }
     ],
 
     "herbalist_first": [
+      { "t": "bg", "id": "bg_ch01_herb_shop" },
       { "t": "say", "text": "藥鋪裡有一股苦味，混著陳年木頭的氣味。", "narr": true },
       { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "小夥子，臉色不太好啊。" },
       { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "這瓶金創藥拿著，別客氣。就當……預付的診金。" },
@@ -89,16 +184,32 @@
       { "t": "say", "text": "他的手抖了一下，藥瓶在櫃面上磕出很輕的一聲。", "narr": true },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "預付？我還沒病。" },
       { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "山裡那東西，不是普通野獸。你信我。" },
-      { "t": "say", "text": "他把藥推過來，手有點抖。", "narr": true },
+      { "t": "say", "text": "老闆把藥推過來，又壓低聲音，像是自言自語。", "narr": true },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "前些日子有個白衣姑娘路過，醫術好得嚇人，見了血卻手抖得連藥瓶都拿不穩。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "怕血還能當大夫？" },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "她說，正因為怕，才知道血有多重。" },
       { "t": "flag", "name": "ch01_herb_gift" },
       { "t": "goto", "label": "herbalist_shop" }
     ],
 
     "herbalist_shop": [
+      { "t": "bg", "id": "bg_ch01_herb_shop" },
       { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "先坐下，我幫你把傷口處理一下。" },
       { "t": "heal" },
       { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "還缺什麼，櫃上自己挑。" },
       { "t": "shop", "id": "ch01_herbalist" },
+      { "t": "bg", "id": "bg_ch01_village_day" },
+      { "t": "end" }
+    ],
+
+    "herbalist_clear": [
+      { "t": "bg", "id": "bg_ch01_herb_shop" },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "聽說你把竹林裡那東西收拾了？好啊，總算能睡個安穩覺。" },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "村長說你要出遠門。外頭的藥，未必有青石村這樣齊，多帶一些。" },
+      { "t": "heal" },
+      { "t": "say", "who": "藥鋪老闆", "portrait": "por_npc_herbalist", "text": "櫃上的東西，自己挑吧。" },
+      { "t": "shop", "id": "ch01_herbalist" },
+      { "t": "bg", "id": "bg_ch01_village_dusk" },
       { "t": "end" }
     ],
 
@@ -108,6 +219,9 @@
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……什麼人？" },
       { "t": "say", "text": "霧裡亮起三隻眼睛。不是兩隻。", "narr": true },
       { "t": "say", "text": "其中兩隻在看你，第三隻在看你腰間的劍。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "小心。牠在找的不是你，是我。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……你認識牠？" },
+      { "t": "say", "who": "斷劍", "text": "百年前見過。牠的骨頭，還記得我的劍氣。" },
       { "t": "say", "who": "？？？", "portrait": "por_cangwu_human", "text": "（低吼）" },
       { "t": "battle", "id": "ch01_boss", "win": "boss_win", "lose": "boss_lose" }
     ],
@@ -120,6 +234,7 @@
       { "t": "give", "item": "demon_core", "qty": 2 },
       { "t": "flag", "name": "ch01_clear" },
       { "t": "say", "text": "你忽然想起夢裡那句話——別鬆手。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "別鬆手。這一次，也別。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "得把這件事告訴村長。" },
       { "t": "end" }
     ],
@@ -127,7 +242,10 @@
     "boss_lose": [
       { "t": "say", "text": "視線模糊。你最後看見的，是三隻眼睛慢慢靠近。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch01_well" },
       { "t": "say", "text": "……再睜開眼時，你躺在村口的古井旁。有人把你拖了回來。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "還活著？那就起來。牠還沒走遠。" },
+      { "t": "bg", "id": "bg_ch01_bamboo" },
       { "t": "end" }
     ],
 
@@ -152,12 +270,43 @@
     ],
 
     "ending_ch01": [
+      { "t": "bg", "id": "bg_ch01_village_dusk" },
+      { "t": "bgm", "name": "title" },
       { "t": "fade", "ms": 900 },
+      { "t": "flag", "name": "ch01_ending_seen" },
       { "t": "say", "text": "你回頭看了一眼。村口的燈還亮著，像一粒沒熄的星。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "捨不得？" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_smile", "text": "有一點。" },
+      { "t": "say", "who": "斷劍", "text": "那就記住這盞燈。走遠了，才找得回來。" },
       { "t": "say", "text": "那一年，青石村的霧散了。", "narr": true },
       { "t": "say", "text": "而山外的世界，才剛剛開始起霧。", "narr": true },
       { "t": "say", "text": "你把斷劍往背上挪了挪，走進了霧裡。", "narr": true },
       { "t": "say", "text": "第一章・青石村　完", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch01_locked_chest": [
+      { "t": "say", "text": "藤蔓後頭卡著一只鐵箱，鎖孔上生著一層青鏽。", "narr": true },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "用青銅鑰匙打開。", "goto": "ch01_locked_open" },
+          { "text": "先不管它。", "goto": "ch01_locked_leave" }
+        ]
+      }
+    ],
+
+    "ch01_locked_open": [
+      { "t": "take", "item": "bronze_key", "qty": 1 },
+      { "t": "say", "text": "鑰匙轉動，鐵箱彈開。裡頭躺著一枚護身符，還有一小瓶金創藥。", "narr": true },
+      { "t": "give", "item": "charm", "qty": 1 },
+      { "t": "give", "item": "wound_salve", "qty": 1 },
+      { "t": "flag", "name": "ch01_locked_open" },
+      { "t": "end" }
+    ],
+
+    "ch01_locked_leave": [
+      { "t": "say", "text": "你把藤蔓撥回原位。鐵箱還在那裡，等著一把鑰匙。", "narr": true },
       { "t": "end" }
     ]
   }

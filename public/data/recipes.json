@@ -84,5 +84,29 @@
       { "item": "soul_crystal", "qty": 1 }
     ],
     "gold": 150
+  },
+  "brew_charm": {
+    "id": "brew_charm",
+    "name": "護身符",
+    "result": "charm",
+    "qty": 1,
+    "mats": [
+      { "item": "wolf_fang", "qty": 1 },
+      { "item": "spider_silk", "qty": 1 },
+      { "item": "talisman_paper", "qty": 1 }
+    ],
+    "gold": 30
+  },
+  "brew_dragon_ward": {
+    "id": "brew_dragon_ward",
+    "name": "龍鱗護符",
+    "result": "dragon_ward",
+    "qty": 1,
+    "mats": [
+      { "item": "dragon_scale", "qty": 1 },
+      { "item": "charm", "qty": 1 },
+      { "item": "talisman_paper", "qty": 1 }
+    ],
+    "gold": 80
   }
 }

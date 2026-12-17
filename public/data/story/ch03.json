@@ -3,6 +3,7 @@
     "ch03_enter": [
       { "t": "say", "text": "蜀山在雲上。石階一級一級，像通往另一個世間。", "narr": true },
       { "t": "say", "text": "你走到山門時，背上的劍忽然輕輕震了一下。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "……山上的石頭，還記得我。" },
       { "t": "card", "id": "ui_chapter_03", "title": "第三章", "sub": "蜀山劍冢" },
       { "t": "end" }
     ],
@@ -20,7 +21,12 @@
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "小子，你的劍……有點意思。讓老夫看看，你配不配進劍冢。" },
       { "t": "say", "text": "玄真伸出一根手指，輕輕一彈。你腰間的劍自己出鞘三寸，又落回去。", "narr": true },
       { "t": "say", "text": "劍鳴很短，像一聲沒說完的話。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "這老道士……百年前見過我。" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "……罷了。老夫陪你走一趟。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "小子，進劍冢前，老夫傳你一句口訣。劍心通明，別讓霧迷了眼。" },
+      { "t": "learn", "id": "chuyunche", "skill": "jianxin" },
+      { "t": "say", "text": "玄真並指點在你眉心。一股清涼的劍意順著經脈散開。", "narr": true },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "……謝謝前輩。" },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺留在山門看著。你們小心。" },
       { "t": "leave", "id": "tieniu" },
       { "t": "join", "id": "xuanzhen", "level": 7 },
@@ -35,18 +41,48 @@
     ],
 
     "ch03_sectmaster": [
+      { "t": "if", "flag": "ch03_clear", "then": "ch03_sectmaster_clear", "else": "ch03_sectmaster_check" }
+    ],
+
+    "ch03_sectmaster_check": [
+      { "t": "if", "flag": "ch03_sectmaster_met", "then": "ch03_sectmaster_after", "else": "ch03_sectmaster_first" }
+    ],
+
+    "ch03_sectmaster_first": [
       { "t": "say", "text": "正殿裡供著一柄沒有劍鋒的斷劍。香煙繞著它，久久不散。", "narr": true },
+      { "t": "say", "text": "你把村長的信遞了過去。掌門拆開封蠟，看了很久。", "narr": true },
+      { "t": "take", "item": "letter", "qty": 1 },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "青石村的孩子？……村長的信，我收到了。" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "百年前，我們封印了一個東西。如今封印鬆動，牠的爪牙已經伸到山下。" },
       { "t": "say", "text": "掌門的聲音很平，卻讓殿裡的燭火同時晃了一下。", "narr": true },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "那隻妖狼王、澤主蛟龍……都是牠的爪牙？" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "是。要查清楚，得進劍冢。歷代祖師的劍，都葬在那裡。" },
-      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "去吧。讓玄真帶你進正殿。劍冢之門，我已經開了。" },
+      { "t": "say", "text": "他的目光落在你腰間的斷劍上，停了一瞬。", "narr": true },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "你腰間那柄劍……劍柄上纏的布，是蜀山百年前的舊制。去吧，玄真會帶你進正殿。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "劍冢之門，我已經開了。" },
+      { "t": "flag", "name": "ch03_sectmaster_met" },
       { "t": "flag", "name": "ch03_trial" },
       { "t": "end" }
     ],
 
+    "ch03_sectmaster_after": [
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "劍冢之門已開。玄真在正殿等你。" },
+      { "t": "end" }
+    ],
+
+    "ch03_sectmaster_clear": [
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "你回來了。劍冢的萬劍之心，已經跟著你下山。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "百年前，那位劍客也是這樣走進劍冢，又這樣走進天裂。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "他沒有留下名字。這次，我會記得回來。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "去吧。苗疆的蠱，比劍更會騙人。" },
+      { "t": "end" }
+    ],
+
     "ch03_trial": [
+      { "t": "if", "flag": "ch03_clear", "then": "ch03_trial_clear", "else": "ch03_trial_check" }
+    ],
+
+    "ch03_trial_check": [
       { "t": "if", "flag": "ch03_trial", "then": "ch03_trial_after", "else": "ch03_trial_first" }
     ],
 
@@ -57,7 +93,35 @@
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "問心？" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "你為什麼拿劍？想清楚了，劍冢的門自然會開。" },
       { "t": "say", "text": "你沉默了很久。", "narr": true },
+      {
+        "t": "choice",
+        "opts": [
+          { "text": "我不想再看著誰死在霧裡。", "goto": "ch03_trial_guard", "setFlag": "trial_answer_guard" },
+          { "text": "我想弄清楚，自己究竟是誰。", "goto": "ch03_trial_origin", "setFlag": "trial_answer_origin" },
+          { "text": "我想變強，不再任人欺負。", "goto": "ch03_trial_strength", "setFlag": "trial_answer_strength" }
+        ]
+      }
+    ],
+
+    "ch03_trial_guard": [
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我不想再看著誰死在霧裡。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "守心。劍在手中，人在劍後。好。" },
+      { "t": "goto", "label": "ch03_trial_pass" }
+    ],
+
+    "ch03_trial_origin": [
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我想弄清楚，自己究竟是誰。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "問來處，也問去處。劍會替你記著。好。" },
+      { "t": "goto", "label": "ch03_trial_pass" }
+    ],
+
+    "ch03_trial_strength": [
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我想變強，不再任人欺負。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "求強不是錯。只要記得，強者也會有想護住的人。好。" },
+      { "t": "goto", "label": "ch03_trial_pass" }
+    ],
+
+    "ch03_trial_pass": [
       { "t": "say", "text": "掌門看著你，最後點了點頭。", "narr": true },
       { "t": "flag", "name": "ch03_trial" },
       { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "去吧。劍冢在正殿之後。" },
@@ -69,8 +133,26 @@
       { "t": "end" }
     ],
 
+    "ch03_trial_clear": [
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "劍冢之門已開，往苗疆的路也已經替你問明。" },
+      { "t": "say", "who": "蜀山掌門", "portrait": "por_npc_sectmaster", "text": "記住你的答案。山路再長，也別把初心走丟了。" },
+      { "t": "end" }
+    ],
+
     "ch03_elder": [
+      { "t": "if", "flag": "ch03_clear", "then": "ch03_elder_clear", "else": "ch03_elder_check" }
+    ],
+
+    "ch03_elder_check": [
       { "t": "if", "flag": "ch03_elder_gift", "then": "ch03_elder_shop", "else": "ch03_elder_first" }
+    ],
+
+    "ch03_elder_clear": [
+      { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "劍冢的動靜，掌門都告訴我了。你身上有百年前那位劍客的劍意。" },
+      { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "劍意認主，是福也是擔。路上多保重。" },
+      { "t": "heal" },
+      { "t": "shop", "id": "ch03_elder" },
+      { "t": "end" }
     ],
 
     "ch03_elder_first": [
@@ -98,6 +180,9 @@
       { "t": "say", "who": "傳功長老", "portrait": "por_npc_elder", "text": "封印妖神的，不只是蜀山。還有苗疆的蠱師、天樞閣的刺客……以及一個沒有留下名字的劍客。" },
       { "t": "give", "item": "map_fragment", "qty": 1 },
       { "t": "say", "text": "殘卷的角落，畫著一枚斷劍的紋樣。和你在青石村看到的一模一樣。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "那個人……不肯留下名字。他說，劍記得就夠了。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你認識他？" },
+      { "t": "say", "who": "斷劍", "text": "我就是他留在世上的那一部分。" },
       { "t": "flag", "name": "ch03_library_read" },
       { "t": "end" }
     ],
@@ -112,6 +197,7 @@
       { "t": "say", "text": "劍冢深處，插滿了斷劍。劍鋒忽然一起震動。", "narr": true },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "是劍靈。別用蠻力，找牠們的劍心。" },
       { "t": "say", "text": "你踩過碎石，聽見劍鳴從腳底一路傳上來。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "這些劍，都是百年前折在這裡的。別糟蹋它們。" },
       { "t": "battle", "id": "ch03_guardians", "win": "ch03_tomb_win", "lose": "ch03_tomb_lose" }
     ],
 
@@ -168,6 +254,7 @@
       { "t": "say", "text": "萬劍之心是一柄插在石台上的巨劍。劍身佈滿裂痕，卻仍在呼吸。", "narr": true },
       { "t": "say", "who": "劍冢守護者", "portrait": "por_xuanzhen_serious", "text": "……持劍者，報上你的道。" },
       { "t": "say", "text": "它的聲音不是從劍裡傳來，而是從你心裡。", "narr": true },
+      { "t": "say", "who": "斷劍", "text": "別怕。牠問的不是道，是你的心。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "我沒有道。我只是想弄清楚，這一切到底是怎麼回事。" },
       { "t": "say", "who": "劍冢守護者", "portrait": "por_xuanzhen_serious", "text": "……好。那就用劍回答。" },
       { "t": "battle", "id": "ch03_boss", "win": "ch03_boss_win", "lose": "ch03_boss_lose" }
@@ -179,13 +266,20 @@
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "……原來如此。牠選了你。" },
       { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "選我？" },
       { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "劍冢的劍意，認你為主了。以後的路，會更難走。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "前輩，你認識我這柄劍，對嗎？" },
+      { "t": "say", "text": "玄真看著你腰間的斷劍，酒意忽然退了大半。", "narr": true },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "百年前，拿著這柄劍的人，連名字都沒留下。他一個人走進天裂，把蒼梧封了回去。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "老夫答應替他守著封印。守著守著，就守成了酒鬼。" },
+      { "t": "say", "who": "斷劍", "text": "他盡力了。你不必替他賠罪。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_drunk", "text": "呵……連劍都這麼說。也罷，這頓酒，老夫總算能少欠一口。" },
       { "t": "say", "text": "玄真看著你，眼神清醒得不像一個醉漢。", "narr": true },
-      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "老夫留在這裡守著。苗疆那邊，你得自己去了。" },
+      { "t": "say", "who": "玄真", "portrait": "por_xuanzhen_serious", "text": "老夫留在這裡守著。別讓百年前的事，再重來一次。" },
       { "t": "leave", "id": "xuanzhen" },
       { "t": "join", "id": "tieniu", "level": 7 },
       { "t": "say", "who": "鐵牛", "portrait": "por_tieniu_normal", "text": "俺在山門等到花都謝了！走，俺跟你去苗疆！" },
       { "t": "give", "item": "chixiao", "qty": 1 },
       { "t": "flag", "name": "ch03_clear" },
+      { "t": "flag", "name": "bond_xuanzhen" },
       { "t": "say", "text": "劍冢東側，一條古老的山道通往苗疆。", "narr": true },
       { "t": "end" }
     ],
@@ -194,6 +288,56 @@
       { "t": "say", "text": "巨劍落下。你最後聽見的，是玄真的一聲嘆息。", "narr": true },
       { "t": "fade", "ms": 900 },
       { "t": "say", "text": "醒來時，你躺在正殿。玄真說，劍冢的門又關上了。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch03_spy": [
+      { "t": "if", "flag": "ch02_spy_spared", "then": "ch03_spy_spared", "else": "ch03_spy_check_fought" }
+    ],
+
+    "ch03_spy_check_fought": [
+      { "t": "if", "flag": "ch02_spy_fought", "then": "ch03_spy_fought", "else": "ch03_spy_first" }
+    ],
+
+    "ch03_spy_first": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "楚公子，天樞閣向來不做白工，只賣消息。" },
+      { "t": "goto", "label": "ch03_spy_main" }
+    ],
+
+    "ch03_spy_fought": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "上次的傷還沒好。天樞閣的人，記性都很好。" },
+      { "t": "goto", "label": "ch03_spy_main" }
+    ],
+
+    "ch03_spy_spared": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "上次你放我一馬。這次我也只帶話，不動手。" },
+      { "t": "goto", "label": "ch03_spy_main" }
+    ],
+
+    "ch03_spy_main": [
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "百年前封印蒼梧的那一戰，天樞閣也出了一把刀。那把刀後來跟魔教走了，名叫柳如煙。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "柳如煙？" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "魔教叛徒。她追殺蒼梧十年，不是為了仇，是為了贖罪。" },
+      { "t": "say", "who": "楚雲澈", "portrait": "por_chuyunche_normal", "text": "你為什麼告訴我這些？" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "因為她壞了規矩。你若真要走這條路，遲早會在天裂之下遇見她。" },
+      { "t": "say", "who": "天樞密探", "portrait": "por_npc_spy", "text": "到時替我問她一句：那半枚令牌，她還記不記得。" },
+      { "t": "say", "text": "密探說完，身影一晃，已經退到山道轉角。", "narr": true },
+      { "t": "flag", "name": "ch03_spy_done" },
+      { "t": "end" }
+    ],
+
+    "ch03_golem": [
+      { "t": "say", "text": "山道旁的石像忽然動了。石屑從牠肩上剝落，露出一雙沒有瞳孔的石眼。", "narr": true },
+      { "t": "battle", "id": "ch03_golem", "win": "ch03_golem_win", "lose": "ch03_golem_lose" }
+    ],
+
+    "ch03_golem_win": [
+      { "t": "say", "text": "石傀儡碎成一地石塊，裡頭滾出一小塊泛著冷光的寒鐵。", "narr": true },
+      { "t": "end" }
+    ],
+
+    "ch03_golem_lose": [
+      { "t": "say", "text": "你被石拳震退數步，只好先退回山門前。石傀儡沒有追來。", "narr": true },
       { "t": "end" }
     ]
   }

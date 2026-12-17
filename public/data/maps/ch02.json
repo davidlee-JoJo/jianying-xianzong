@@ -178,6 +178,16 @@
         "y": 0.52,
         "sprite": "walk_drunk",
         "script": "ch02_drunk"
+      },
+      {
+        "id": "spy",
+        "name": "天樞密探",
+        "x": 0.85,
+        "y": 0.54,
+        "sprite": "walk_spy",
+        "script": "ch02_spy",
+        "showIf": "ch02_clear",
+        "hideIf": "ch02_spy_done"
       }
     ],
     "objects": [
@@ -252,6 +262,14 @@
     ],
     "npcs": [],
     "objects": [
+      {
+        "id": "inn_talk",
+        "x": 0.32,
+        "y": 0.52,
+        "kind": "point",
+        "label": "窗邊的燈",
+        "script": "ch02_inn_talk"
+      },
       {
         "id": "chest_room",
         "x": 0.7,
