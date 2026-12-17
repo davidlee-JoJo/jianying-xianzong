@@ -18,6 +18,7 @@ export class Shop {
   private tab: 'buy' | 'sell' = 'buy';
   private body: HTMLDivElement | null = null;
   private goldEl: HTMLElement | null = null;
+  private tip: HTMLDivElement | null = null;
   private resolve: (() => void) | null = null;
   private keyHandler: ((e: KeyboardEvent) => void) | null = null;
 
@@ -69,6 +70,10 @@ export class Shop {
       panel.appendChild(actions);
 
       overlay.appendChild(panel);
+      const tip = el('div', 'shop-tooltip');
+      tip.style.display = 'none';
+      overlay.appendChild(tip);
+      this.tip = tip;
       this.layer.appendChild(overlay);
       this.root = overlay;
 
@@ -112,6 +117,7 @@ export class Shop {
 
   private render() {
     if (!this.body || !this.shop) return;
+    this.hideTip();
     if (this.goldEl) {
       this.goldEl.innerHTML = `金錢 <b>${state.gold}</b> 文`;
     }
@@ -209,8 +215,86 @@ export class Shop {
     btn.disabled = o.disabled;
     btn.addEventListener('click', () => o.onAction());
 
+    /* 滑鼠移過或鍵盤聚焦時顯示完整效果與屬性 */
+    row.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'touch') this.showTip(def, e.clientX, e.clientY);
+    });
+    row.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'touch' && this.tip?.style.display !== 'none') {
+        this.positionTip(e.clientX, e.clientY);
+      }
+    });
+    row.addEventListener('pointerleave', () => this.hideTip());
+    row.addEventListener('focusin', () => {
+      const r = row.getBoundingClientRect();
+      this.showTip(def, r.left + 24, r.bottom - 4);
+    });
+    row.addEventListener('focusout', () => this.hideTip());
+
     row.append(ico, info, price, btn);
     return row;
+  }
+
+  private showTip(def: ItemDef, x: number, y: number) {
+    const tip = this.tip;
+    if (!tip) return;
+    tip.innerHTML = '';
+
+    const head = el('div', 'shop-tip-head');
+    head.append(el('div', 'shop-tip-name', def.name), el('div', 'shop-tip-type', itemTypeName(def.type)));
+
+    const desc = el('div', 'shop-tip-desc', def.desc);
+    tip.append(head, desc);
+
+    const lines: { label: string; value: string; good?: boolean }[] = [];
+    if (def.mod) {
+      if (def.mod.atk) lines.push({ label: '攻擊', value: signed(def.mod.atk), good: def.mod.atk > 0 });
+      if (def.mod.def) lines.push({ label: '防禦', value: signed(def.mod.def), good: def.mod.def > 0 });
+      if (def.mod.spd) lines.push({ label: '速度', value: signed(def.mod.spd), good: def.mod.spd > 0 });
+    }
+    if (def.effect) {
+      if (def.effect.hp) lines.push({ label: '恢復生命', value: `+${def.effect.hp}` });
+      if (def.effect.qi) lines.push({ label: '恢復真氣', value: `+${def.effect.qi}` });
+      if (def.effect.revive) {
+        lines.push({ label: '倒下復甦', value: `${Math.round(def.effect.revive * 100)}% 生命` });
+      }
+      if (def.effect.cure?.length) {
+        lines.push({ label: '解除異常', value: def.effect.cure.map(statusName).join('、') });
+      }
+    }
+    if (lines.length) {
+      const stats = el('div', 'shop-tip-stats');
+      for (const line of lines) {
+        const item = el('div', 'shop-tip-stat');
+        const val = el('b', line.good === false ? 'bad' : undefined, line.value);
+        item.append(el('span', undefined, line.label), val);
+        stats.appendChild(item);
+      }
+      tip.appendChild(stats);
+    }
+
+    tip.style.display = 'block';
+    this.positionTip(x, y);
+  }
+
+  private positionTip(x: number, y: number) {
+    const tip = this.tip;
+    if (!tip || tip.style.display === 'none') return;
+    const w = tip.offsetWidth;
+    const h = tip.offsetHeight;
+    const pad = 12;
+    let left = x + 18;
+    let top = y + 18;
+    if (left + w > window.innerWidth - pad) left = x - w - 18;
+    if (top + h > window.innerHeight - pad) top = y - h - 18;
+    left = Math.max(pad, Math.min(left, window.innerWidth - w - pad));
+    top = Math.max(pad, Math.min(top, window.innerHeight - h - pad));
+    tip.style.left = `${left}px`;
+    tip.style.top = `${top}px`;
+  }
+
+  private hideTip() {
+    if (this.tip) this.tip.style.display = 'none';
   }
 
   hide() {
@@ -222,8 +306,41 @@ export class Shop {
     this.shop = null;
     this.body = null;
     this.goldEl = null;
+    this.tip = null;
     const r = this.resolve;
     this.resolve = null;
     r?.();
   }
+}
+
+const TYPE_NAMES: Record<ItemDef['type'], string> = {
+  consumable: '消耗品',
+  weapon: '武器',
+  armor: '防具',
+  accessory: '飾品',
+  material: '材料',
+  quest: '任務道具',
+};
+
+const STATUS_NAMES: Record<string, string> = {
+  poison: '中毒',
+  paralyze: '麻痺',
+  burn: '燃燒',
+  freeze: '冰凍',
+  seal: '封印',
+  shield: '護盾',
+  haste: '加速',
+  weak: '虛弱',
+};
+
+function itemTypeName(type: ItemDef['type']) {
+  return TYPE_NAMES[type] ?? type;
+}
+
+function statusName(id: string) {
+  return STATUS_NAMES[id] ?? id;
+}
+
+function signed(n: number) {
+  return `${n > 0 ? '+' : ''}${n}`;
 }

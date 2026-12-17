@@ -1276,6 +1276,86 @@ img.title-logo {
   background: rgb(47 93 80 / 14%);
   border: 1px solid rgb(200 162 74 / 18%);
   border-radius: 8px;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.shop-row:hover,
+.shop-row:focus-within {
+  background: rgb(47 93 80 / 28%);
+  border-color: rgb(200 162 74 / 55%);
+}
+
+/* 商店物品懸停詳情 */
+.shop-tooltip {
+  position: fixed;
+  z-index: 95;
+  width: min(290px, calc(100vw - 24px));
+  padding: 12px 14px;
+  pointer-events: none;
+  color: var(--paper);
+  background: linear-gradient(180deg, rgb(28 36 26 / 98%), rgb(14 18 13 / 99%));
+  border: 1px solid rgb(200 162 74 / 55%);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgb(0 0 0 / 60%);
+}
+
+.shop-tip-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid rgb(200 162 74 / 20%);
+}
+
+.shop-tip-name {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--gold-lt);
+}
+
+.shop-tip-type {
+  flex: none;
+  padding: 1px 8px;
+  font-size: 11px;
+  color: #cfd7c2;
+  background: rgb(47 93 80 / 40%);
+  border: 1px solid rgb(200 162 74 / 25%);
+  border-radius: 999px;
+}
+
+.shop-tip-desc {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: rgb(246 241 228 / 72%);
+}
+
+.shop-tip-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid rgb(200 162 74 / 20%);
+}
+
+.shop-tip-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 12px;
+  color: rgb(246 241 228 / 65%);
+}
+
+.shop-tip-stat b {
+  font-weight: 600;
+  color: #a8e6b4;
+}
+
+.shop-tip-stat b.bad {
+  color: #e29a9a;
 }
 
 .shop-ico {
