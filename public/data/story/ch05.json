@@ -176,6 +176,7 @@
     "ch05_blood_lose": [
       { "t": "say", "text": "血池翻湧，無數隻手把你往下拖。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch05_entrance" },
       { "t": "say", "text": "醒來時，你躺在入口的石階上。玄真在旁邊守著。", "narr": true },
       { "t": "end" }
     ],
@@ -191,6 +192,7 @@
     ],
 
     "ch05_grind_lose": [
+      { "t": "bg", "id": "bg_ch05_entrance" },
       { "t": "say", "text": "你拖著受傷的身子退回石階。玄真遞來一口酒。", "narr": true },
       { "t": "end" }
     ],
@@ -321,6 +323,7 @@
     "ch05_final_lose": [
       { "t": "say", "text": "黑影吞沒了最後一絲天光。你握緊劍，卻再也抬不起手。", "narr": true },
       { "t": "fade", "ms": 1200 },
+      { "t": "bg", "id": "bg_ch05_entrance" },
       { "t": "say", "text": "……再一次睜眼時，你躺在幽冥地宮的入口。玄真說，天裂還在。", "narr": true },
       { "t": "end" }
     ],
@@ -328,6 +331,7 @@
     "ch05_ending_a": [
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_a", "caption": "山高路遠，總有人等你回來。" },
+      { "t": "bg", "id": "cg_ending_a" },
       { "t": "say", "text": "你們回到青石村。村長在村口等著，菸斗已經熄了。", "narr": true },
       { "t": "say", "text": "蘇綰在村口停下，回頭看了你一眼。她沒有說話，只是笑了。", "narr": true },
       { "t": "say", "who": "村長", "portrait": "por_npc_chief", "text": "回來就好。回來就好。" },
@@ -385,6 +389,7 @@
     "ch05_ending_b": [
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_b", "caption": "雪落無聲，他一個人往前走。" },
+      { "t": "bg", "id": "cg_ending_b" },
       { "t": "say", "text": "你沒有回青石村。劍還在背上，路還在腳下。", "narr": true },
       { "t": "say", "text": "蘇綰把藥箱換到另一邊肩上，跟在你身後半步。", "narr": true },
       { "t": "say", "who": "蘇綰", "portrait": "por_suwan_normal", "text": "下一站去哪？" },
@@ -433,6 +438,7 @@
     "ch05_ending_c": [
       { "t": "fade", "ms": 900 },
       { "t": "cg", "id": "cg_ending_c", "caption": "樹下那個人，像是等了很久。" },
+      { "t": "bg", "id": "cg_ending_c" },
       { "t": "say", "text": "你追著那道劍光，走進了沒有人走過的地方。", "narr": true },
       {
         "t": "if",

@@ -239,6 +239,7 @@
     "ch03_tomb_lose": [
       { "t": "say", "text": "萬劍齊鳴。你被劍氣掀飛，撞在石壁上。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch03_hall" },
       { "t": "say", "text": "醒來時，你躺在正殿的蒲團上。玄真在旁邊喝酒。", "narr": true },
       { "t": "end" }
     ],
@@ -316,6 +317,7 @@
     "ch03_boss_lose": [
       { "t": "say", "text": "巨劍落下。你最後聽見的，是玄真的一聲嘆息。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch03_hall" },
       { "t": "say", "text": "醒來時，你躺在正殿。玄真說，劍冢的門又關上了。", "narr": true },
       { "t": "end" }
     ],

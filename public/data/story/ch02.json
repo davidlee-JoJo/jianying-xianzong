@@ -186,6 +186,7 @@
     "ch02_reed_lose": [
       { "t": "say", "text": "你被水鬼拖進蘆葦叢。最後看見的，是蘇綰伸過來的手。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch02_inn_room" },
       { "t": "say", "text": "再醒來時，你躺在客棧客房裡。窗外天已經黑了。", "narr": true },
       { "t": "end" }
     ],
@@ -263,6 +264,7 @@
     "ch02_boss_lose": [
       { "t": "say", "text": "水面翻湧。你被巨浪拍上岸，眼前一黑。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch02_inn_room" },
       { "t": "say", "text": "醒來時，你躺在客棧客房裡。蘇綰坐在床邊，沒有說話。", "narr": true },
       { "t": "end" }
     ],

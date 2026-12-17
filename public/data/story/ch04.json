@@ -169,6 +169,7 @@
     "ch04_altar_lose": [
       { "t": "say", "text": "蠱蟲爬上你的手臂。你眼前一黑。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch04_village" },
       { "t": "say", "text": "醒來時，你躺在苗寨的竹樓裡。阿蠻正在換藥。", "narr": true },
       { "t": "end" }
     ],
@@ -189,6 +190,7 @@
     "ch04_cave_lose": [
       { "t": "say", "text": "蛛絲纏住你的手腳。你聽見柳如煙在遠處罵了一句。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch04_altar" },
       { "t": "say", "text": "再醒來時，你躺在祭壇邊。柳如煙靠在牆上，身上都是血。", "narr": true },
       { "t": "end" }
     ],
@@ -264,6 +266,7 @@
     "ch04_boss_lose": [
       { "t": "say", "text": "黑蟲遮住了視線。你最後看見的，是蘇綰閉上的眼睛。", "narr": true },
       { "t": "fade", "ms": 900 },
+      { "t": "bg", "id": "bg_ch04_village" },
       { "t": "say", "text": "醒來時，你躺在苗寨廣場。族長說，蠱母帶著蘇綰退回了洞底。", "narr": true },
       { "t": "end" }
     ]
